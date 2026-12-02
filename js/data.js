@@ -8547,5 +8547,67 @@ export const BACKLOG = {
         ]
       ]
     }
+  },
+  "2026-12": {
+    "daily": [
+      {
+        "date": "2026-12-01",
+        "open": 16,
+        "snoozed": 1,
+        "total": 17
+      }
+    ],
+    "categories": {
+      "2026-12-01": [
+        [
+          "Technical Issue / Suspected Bug",
+          2,
+          2,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          1,
+          1,
+          0
+        ],
+        [
+          "Integrations / API",
+          7,
+          6,
+          1
+        ],
+        [
+          "Account / Access",
+          2,
+          2,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          3,
+          3,
+          0
+        ],
+        [
+          "Feature Request",
+          1,
+          1,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          1,
+          1,
+          0
+        ]
+      ]
+    }
   }
 };
