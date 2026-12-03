@@ -2078,7 +2078,7 @@ export const DATA = {
       {
         "agent": "Andrés Barraza",
         "rating": "Amazing",
-        "remark": "Excelente Andres, no solo clarisimo si no que hizo re rapido y m explico, un genio barbaro",
+        "remark": "Andrés was excellent! He got it done really quickly and explained everything very clearly. He’s an absolute rock star.",
         "company": "Warner Bros. Discovery LatAm",
         "customer": "Tiara Piazza"
       },
@@ -2099,14 +2099,14 @@ export const DATA = {
       {
         "agent": "Alejandro Mendoza",
         "rating": "Amazing",
-        "remark": "Muy atento como siempre y tomó nota del requerimiento para gestionarlo",
+        "remark": "Alejandro was very attentive as always. He took note of the request so he could follow up on it.",
         "company": "MediaPro Arg",
         "customer": "Guillermo Deruyck"
       },
       {
         "agent": "Alejandro Mendoza",
         "rating": "Amazing",
-        "remark": "Muy resolutivo",
+        "remark": "Alejandro was very good at getting things resolved.",
         "company": "Telered Imagen SA (TyC Sports)",
         "customer": "Constanza Cejas"
       }
