@@ -64,6 +64,10 @@ export const MONTHS = [
   {
     "key": "2026-10",
     "label": "Oct 2026"
+  },
+  {
+    "key": "2026-11",
+    "label": "Nov 2026"
   }
 ];
 
@@ -83,7 +87,8 @@ export const OPS_DATA = {
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
   ],
   "labels": [
     "Aug 2025",
@@ -100,7 +105,8 @@ export const OPS_DATA = {
     "Jul 2026",
     "Aug 2026",
     "Sep 2026",
-    "Oct 2026"
+    "Oct 2026",
+    "Nov 2026"
   ],
   "metrics": {
     "frt": [
@@ -118,7 +124,8 @@ export const OPS_DATA = {
       2.68,
       3.15,
       5.83,
-      3.8
+      3.8,
+      2.73
     ],
     "resTime": [
       5.77,
@@ -135,7 +142,8 @@ export const OPS_DATA = {
       4.23,
       3.62,
       11.98,
-      9.18
+      9.18,
+      7.47
     ],
     "newCases": [
       201,
@@ -152,7 +160,8 @@ export const OPS_DATA = {
       172,
       216,
       168,
-      248
+      248,
+      157
     ],
     "closedConv": [
       210,
@@ -169,7 +178,8 @@ export const OPS_DATA = {
       173,
       234,
       176,
-      269
+      269,
+      182
     ],
     "resRate": [
       1,
@@ -186,7 +196,8 @@ export const OPS_DATA = {
       1,
       1.1,
       1,
-      1.1
+      1.1,
+      1.2
     ],
     "email": [
       41,
@@ -203,7 +214,8 @@ export const OPS_DATA = {
       32,
       29,
       30,
-      29
+      29,
+      18
     ],
     "chat": [
       160,
@@ -220,7 +232,8 @@ export const OPS_DATA = {
       140,
       187,
       138,
-      219
+      219,
+      139
     ],
     "reopened": [
       45,
@@ -237,7 +250,8 @@ export const OPS_DATA = {
       33,
       53,
       44,
-      54
+      54,
+      26
     ],
     "workload": [
       246,
@@ -254,7 +268,8 @@ export const OPS_DATA = {
       205,
       269,
       212,
-      302
+      302,
+      183
     ],
     "reopenRate": [
       22.39,
@@ -271,7 +286,8 @@ export const OPS_DATA = {
       19.19,
       24.54,
       26.19,
-      21.77
+      21.77,
+      16.56
     ],
     "chatPct": [
       79.6,
@@ -288,7 +304,8 @@ export const OPS_DATA = {
       81.4,
       86.6,
       82.1,
-      88.3
+      88.3,
+      88.5
     ],
     "surveysSent": [
       150,
@@ -305,7 +322,8 @@ export const OPS_DATA = {
       115,
       167,
       168,
-      179
+      179,
+      108
     ],
     "convRated": [
       48,
@@ -322,7 +340,8 @@ export const OPS_DATA = {
       43,
       63,
       34,
-      50
+      50,
+      39
     ],
     "responseRate": [
       32,
@@ -339,7 +358,8 @@ export const OPS_DATA = {
       37.4,
       37.7,
       20.2,
-      27.9
+      27.9,
+      36.1
     ],
     "csatScore": [
       91.7,
@@ -356,7 +376,8 @@ export const OPS_DATA = {
       93.6,
       98.4,
       100,
-      100
+      100,
+      97.8
     ],
     "kbViews": [
       1439,
@@ -373,7 +394,8 @@ export const OPS_DATA = {
       1488,
       1099,
       1143,
-      825
+      825,
+      1342
     ],
     "activeUsers": [
       null,
@@ -390,7 +412,8 @@ export const OPS_DATA = {
       1069,
       1078,
       1247,
-      1035
+      1035,
+      1101
     ]
   }
 };
@@ -2011,6 +2034,92 @@ export const DATA = {
       }
     ],
     "detractors": []
+  },
+  "2026-11": {
+    "label": "Nov 2026",
+    "total": 39,
+    "positive": 38,
+    "negative": 1,
+    "fin": 0,
+    "avg": 4.9,
+    "csat": 97.8,
+    "agents": [
+      {
+        "name": "Alejandro Mendoza",
+        "total": 17,
+        "csat": 100,
+        "avg": 5
+      },
+      {
+        "name": "Andrés Barraza",
+        "total": 3,
+        "csat": 66.7,
+        "avg": 4.33
+      },
+      {
+        "name": "Emilio Ferraez",
+        "total": 15,
+        "csat": 100,
+        "avg": 4.87
+      },
+      {
+        "name": "Shivani Kundra",
+        "total": 4,
+        "csat": 100,
+        "avg": 5
+      }
+    ],
+    "ratings": {
+      "Amazing": 36,
+      "Great": 2,
+      "Neutral": 1
+    },
+    "remarks": [
+      {
+        "agent": "Andrés Barraza",
+        "rating": "Amazing",
+        "remark": "Excelente Andres, no solo clarisimo si no que hizo re rapido y m explico, un genio barbaro",
+        "company": "Warner Bros. Discovery LatAm",
+        "customer": "Tiara Piazza"
+      },
+      {
+        "agent": "Andrés Barraza",
+        "rating": "Neutral",
+        "remark": "OK",
+        "company": "LiveMode (CazeTV)",
+        "customer": "Flowics 2"
+      },
+      {
+        "agent": "Emilio Ferraez",
+        "rating": "Amazing",
+        "remark": "Quick response and it worked",
+        "company": "Woodbridge Television",
+        "customer": "Joseph Fernandes"
+      },
+      {
+        "agent": "Alejandro Mendoza",
+        "rating": "Amazing",
+        "remark": "Muy atento como siempre y tomó nota del requerimiento para gestionarlo",
+        "company": "MediaPro Arg",
+        "customer": "Guillermo Deruyck"
+      },
+      {
+        "agent": "Alejandro Mendoza",
+        "rating": "Amazing",
+        "remark": "Muy resolutivo",
+        "company": "Telered Imagen SA (TyC Sports)",
+        "customer": "Constanza Cejas"
+      }
+    ],
+    "detractors": [
+      {
+        "agent": "Andrés Barraza",
+        "rating": "Neutral",
+        "remark": "OK",
+        "company": "LiveMode (CazeTV)",
+        "customer": "Flowics 2"
+      }
+    ]
   }
 };
 
