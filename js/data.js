@@ -8676,6 +8676,12 @@ export const BACKLOG = {
         "open": 17,
         "snoozed": 2,
         "total": 19
+      },
+      {
+        "date": "2026-12-06",
+        "open": 18,
+        "snoozed": 1,
+        "total": 19
       }
     ],
     "categories": {
@@ -8797,6 +8803,56 @@ export const BACKLOG = {
           9,
           7,
           2
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          4,
+          4,
+          0
+        ],
+        [
+          "Feature Request",
+          1,
+          1,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          1,
+          1,
+          0
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
+      ],
+      "2026-12-06": [
+        [
+          "Technical Issue / Suspected Bug",
+          3,
+          3,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          5,
+          5,
+          0
+        ],
+        [
+          "Integrations / API",
+          5,
+          4,
+          1
         ],
         [
           "Account / Access",
