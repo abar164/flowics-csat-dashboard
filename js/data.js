@@ -68,6 +68,10 @@ export const MONTHS = [
   {
     "key": "2026-11",
     "label": "Nov 2026"
+  },
+  {
+    "key": "2026-12",
+    "label": "Dec 2026"
   }
 ];
 
@@ -88,7 +92,8 @@ export const OPS_DATA = {
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "labels": [
     "Aug 2025",
@@ -106,7 +111,8 @@ export const OPS_DATA = {
     "Aug 2026",
     "Sep 2026",
     "Oct 2026",
-    "Nov 2026"
+    "Nov 2026",
+    "Dec 2026"
   ],
   "metrics": {
     "frt": [
@@ -125,7 +131,8 @@ export const OPS_DATA = {
       3.15,
       5.83,
       3.8,
-      2.73
+      2.73,
+      null
     ],
     "resTime": [
       5.77,
@@ -143,7 +150,8 @@ export const OPS_DATA = {
       3.62,
       11.98,
       9.18,
-      7.47
+      7.47,
+      null
     ],
     "newCases": [
       201,
@@ -161,7 +169,8 @@ export const OPS_DATA = {
       216,
       168,
       248,
-      157
+      157,
+      null
     ],
     "closedConv": [
       210,
@@ -179,7 +188,8 @@ export const OPS_DATA = {
       234,
       176,
       269,
-      182
+      182,
+      null
     ],
     "resRate": [
       1,
@@ -197,7 +207,8 @@ export const OPS_DATA = {
       1.1,
       1,
       1.1,
-      1.2
+      1.2,
+      null
     ],
     "email": [
       41,
@@ -215,7 +226,8 @@ export const OPS_DATA = {
       29,
       30,
       29,
-      18
+      18,
+      null
     ],
     "chat": [
       160,
@@ -233,7 +245,8 @@ export const OPS_DATA = {
       187,
       138,
       219,
-      139
+      139,
+      null
     ],
     "reopened": [
       45,
@@ -251,7 +264,8 @@ export const OPS_DATA = {
       53,
       44,
       54,
-      26
+      26,
+      null
     ],
     "workload": [
       246,
@@ -269,7 +283,8 @@ export const OPS_DATA = {
       269,
       212,
       302,
-      183
+      183,
+      null
     ],
     "reopenRate": [
       22.39,
@@ -287,7 +302,8 @@ export const OPS_DATA = {
       24.54,
       26.19,
       21.77,
-      16.56
+      16.56,
+      null
     ],
     "chatPct": [
       79.6,
@@ -305,7 +321,8 @@ export const OPS_DATA = {
       86.6,
       82.1,
       88.3,
-      88.5
+      88.5,
+      null
     ],
     "surveysSent": [
       150,
@@ -323,7 +340,8 @@ export const OPS_DATA = {
       167,
       168,
       179,
-      108
+      108,
+      null
     ],
     "convRated": [
       48,
@@ -341,7 +359,8 @@ export const OPS_DATA = {
       63,
       34,
       50,
-      39
+      42,
+      17
     ],
     "responseRate": [
       32,
@@ -359,7 +378,8 @@ export const OPS_DATA = {
       37.7,
       20.2,
       27.9,
-      36.1
+      38.9,
+      null
     ],
     "csatScore": [
       91.7,
@@ -377,7 +397,8 @@ export const OPS_DATA = {
       98.4,
       100,
       100,
-      97.8
+      97.6,
+      100
     ],
     "kbViews": [
       1439,
@@ -395,7 +416,8 @@ export const OPS_DATA = {
       1099,
       1143,
       825,
-      1342
+      1342,
+      null
     ],
     "activeUsers": [
       null,
@@ -413,7 +435,8 @@ export const OPS_DATA = {
       1078,
       1247,
       1035,
-      1101
+      1101,
+      null
     ]
   }
 };
@@ -2037,18 +2060,18 @@ export const DATA = {
   },
   "2026-11": {
     "label": "Nov 2026",
-    "total": 39,
-    "positive": 38,
+    "total": 42,
+    "positive": 41,
     "negative": 1,
     "fin": 0,
-    "avg": 4.9,
-    "csat": 97.8,
+    "avg": 4.86,
+    "csat": 97.6,
     "agents": [
       {
         "name": "Alejandro Mendoza",
-        "total": 17,
+        "total": 19,
         "csat": 100,
-        "avg": 5
+        "avg": 4.95
       },
       {
         "name": "Andrés Barraza",
@@ -2064,14 +2087,14 @@ export const DATA = {
       },
       {
         "name": "Shivani Kundra",
-        "total": 4,
+        "total": 5,
         "csat": 100,
-        "avg": 5
+        "avg": 4.8
       }
     ],
     "ratings": {
-      "Amazing": 36,
-      "Great": 2,
+      "Amazing": 37,
+      "Great": 4,
       "Neutral": 1
     },
     "remarks": [
@@ -2120,6 +2143,49 @@ export const DATA = {
         "customer": "Flowics 2"
       }
     ]
+  },
+  "2026-12": {
+    "label": "Dec 2026",
+    "total": 17,
+    "positive": 17,
+    "negative": 0,
+    "fin": 0,
+    "avg": 4.82,
+    "csat": 100,
+    "agents": [
+      {
+        "name": "Alejandro Mendoza",
+        "total": 4,
+        "csat": 100,
+        "avg": 4.75
+      },
+      {
+        "name": "Emilio Ferraez",
+        "total": 8,
+        "csat": 100,
+        "avg": 4.88
+      },
+      {
+        "name": "Shivani Kundra",
+        "total": 5,
+        "csat": 100,
+        "avg": 4.8
+      }
+    ],
+    "ratings": {
+      "Amazing": 14,
+      "Great": 3
+    },
+    "remarks": [
+      {
+        "agent": "Emilio Ferraez",
+        "rating": "Amazing",
+        "remark": "thank you!",
+        "company": "Warner Bros. Discovery LatAm",
+        "customer": "Francisco Vargas"
+      }
+    ],
+    "detractors": []
   }
 };
 
@@ -8712,6 +8778,42 @@ export const BACKLOG = {
         "open": 16,
         "snoozed": 5,
         "total": 21
+      },
+      {
+        "date": "2026-12-12",
+        "open": 16,
+        "snoozed": 4,
+        "total": 20
+      },
+      {
+        "date": "2026-12-13",
+        "open": 17,
+        "snoozed": 4,
+        "total": 21
+      },
+      {
+        "date": "2026-12-14",
+        "open": 17,
+        "snoozed": 3,
+        "total": 20
+      },
+      {
+        "date": "2026-12-15",
+        "open": 15,
+        "snoozed": 3,
+        "total": 18
+      },
+      {
+        "date": "2026-12-16",
+        "open": 14,
+        "snoozed": 2,
+        "total": 16
+      },
+      {
+        "date": "2026-12-17",
+        "open": 15,
+        "snoozed": 2,
+        "total": 17
       }
     ],
     "categories": {
@@ -9163,6 +9265,306 @@ export const BACKLOG = {
           2,
           2,
           0
+        ]
+      ],
+      "2026-12-12": [
+        [
+          "Technical Issue / Suspected Bug",
+          6,
+          5,
+          1
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          3,
+          0
+        ],
+        [
+          "Integrations / API",
+          10,
+          7,
+          3
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
+      ],
+      "2026-12-13": [
+        [
+          "Technical Issue / Suspected Bug",
+          8,
+          8,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          4,
+          3,
+          1
+        ],
+        [
+          "Integrations / API",
+          8,
+          5,
+          3
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
+      ],
+      "2026-12-14": [
+        [
+          "Technical Issue / Suspected Bug",
+          6,
+          6,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          2,
+          1
+        ],
+        [
+          "Integrations / API",
+          7,
+          5,
+          2
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          3,
+          3,
+          0
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
+      ],
+      "2026-12-15": [
+        [
+          "Technical Issue / Suspected Bug",
+          4,
+          4,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          4,
+          3,
+          1
+        ],
+        [
+          "Integrations / API",
+          7,
+          5,
+          2
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          1,
+          1,
+          0
+        ],
+        [
+          "Other",
+          1,
+          1,
+          0
+        ]
+      ],
+      "2026-12-16": [
+        [
+          "Technical Issue / Suspected Bug",
+          5,
+          5,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          2,
+          1,
+          1
+        ],
+        [
+          "Integrations / API",
+          7,
+          6,
+          1
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          1,
+          1,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
+      ],
+      "2026-12-17": [
+        [
+          "Technical Issue / Suspected Bug",
+          5,
+          5,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          1,
+          1,
+          0
+        ],
+        [
+          "Integrations / API",
+          6,
+          5,
+          1
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          1,
+          1,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          1,
+          1,
+          0
+        ],
+        [
+          "Other",
+          2,
+          1,
+          1
         ]
       ]
     }
