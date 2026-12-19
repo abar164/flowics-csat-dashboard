@@ -132,7 +132,7 @@ export const OPS_DATA = {
       5.83,
       3.8,
       2.73,
-      null
+      2.62
     ],
     "resTime": [
       5.77,
@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      null
+      8.5
     ],
     "newCases": [
       201,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      null
+      86
     ],
     "closedConv": [
       210,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      null
+      87
     ],
     "resRate": [
       1,
@@ -208,7 +208,7 @@ export const OPS_DATA = {
       1,
       1.1,
       1.2,
-      null
+      1
     ],
     "email": [
       41,
@@ -227,7 +227,7 @@ export const OPS_DATA = {
       30,
       29,
       18,
-      null
+      16
     ],
     "chat": [
       160,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      null
+      70
     ],
     "reopened": [
       45,
@@ -265,7 +265,7 @@ export const OPS_DATA = {
       44,
       54,
       26,
-      null
+      20
     ],
     "workload": [
       246,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      null
+      106
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      null
+      23.26
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      null
+      81.4
     ],
     "surveysSent": [
       150,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      null
+      52
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      null
+      32.7
     ],
     "csatScore": [
       91.7,
