@@ -132,7 +132,7 @@ export const OPS_DATA = {
       5.83,
       3.8,
       2.73,
-      2.62
+      2.55
     ],
     "resTime": [
       5.77,
@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      8.5
+      8.28
     ],
     "newCases": [
       201,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      86
+      87
     ],
     "closedConv": [
       210,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      87
+      88
     ],
     "resRate": [
       1,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      70
+      71
     ],
     "reopened": [
       45,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      106
+      107
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      23.26
+      22.99
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      81.4
+      81.6
     ],
     "surveysSent": [
       150,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      52
+      53
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      32.7
+      32.1
     ],
     "csatScore": [
       91.7,
@@ -8820,6 +8820,12 @@ export const BACKLOG = {
         "open": 15,
         "snoozed": 4,
         "total": 19
+      },
+      {
+        "date": "2026-12-19",
+        "open": 15,
+        "snoozed": 4,
+        "total": 19
       }
     ],
     "categories": {
@@ -9608,6 +9614,56 @@ export const BACKLOG = {
           "Feature Request",
           1,
           1,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          2,
+          1,
+          1
+        ]
+      ],
+      "2026-12-19": [
+        [
+          "Technical Issue / Suspected Bug",
+          7,
+          6,
+          1
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          3,
+          0
+        ],
+        [
+          "Integrations / API",
+          6,
+          4,
+          2
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
           0
         ],
         [
