@@ -132,7 +132,7 @@ export const OPS_DATA = {
       5.83,
       3.8,
       2.73,
-      2.55
+      2.53
     ],
     "resTime": [
       5.77,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      87
+      90
     ],
     "closedConv": [
       210,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      71
+      74
     ],
     "reopened": [
       45,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      107
+      110
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      22.99
+      22.22
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      81.6
+      82.2
     ],
     "surveysSent": [
       150,
@@ -8826,6 +8826,12 @@ export const BACKLOG = {
         "open": 15,
         "snoozed": 4,
         "total": 19
+      },
+      {
+        "date": "2026-12-20",
+        "open": 19,
+        "snoozed": 3,
+        "total": 22
       }
     ],
     "categories": {
@@ -9652,6 +9658,56 @@ export const BACKLOG = {
           "Account / Access",
           0,
           0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          2,
+          1,
+          1
+        ]
+      ],
+      "2026-12-20": [
+        [
+          "Technical Issue / Suspected Bug",
+          6,
+          6,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          3,
+          0
+        ],
+        [
+          "Integrations / API",
+          9,
+          7,
+          2
+        ],
+        [
+          "Account / Access",
+          1,
+          1,
           0
         ],
         [
