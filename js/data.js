@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      8.28
+      8.06
     ],
     "newCases": [
       201,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      90
+      92
     ],
     "closedConv": [
       210,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      88
+      89
     ],
     "resRate": [
       1,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      74
+      76
     ],
     "reopened": [
       45,
@@ -265,7 +265,7 @@ export const OPS_DATA = {
       44,
       54,
       26,
-      20
+      21
     ],
     "workload": [
       246,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      110
+      113
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      22.22
+      22.83
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      82.2
+      82.6
     ],
     "surveysSent": [
       150,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      53
+      54
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      32.1
+      31.5
     ],
     "csatScore": [
       91.7,
@@ -9735,6 +9735,993 @@ export const BACKLOG = {
           1
         ]
       ]
+    }
+  }
+};
+
+// ============================================================
+// OPS_EXTRA — Fin, P90, on-air, reasons, agents and same-period
+// comparison (Ops Raw), backlog age snapshots (Backlog Aging),
+// rolling 90-day CSAT and Fin CSAT (Historical).
+// ============================================================
+export const OPS_EXTRA = {
+  "generatedAt": "2026-12-21T23:47:02.646Z",
+  "months": {
+    "2026-12": {
+      "finParticipated": 37,
+      "finResolved": 21,
+      "finEscalated": 15,
+      "finOnlyClosed": 10,
+      "frtP90": 24.47,
+      "resP90": 252.64,
+      "onairCases": 3,
+      "onairFrt": 1.02,
+      "reasons": {
+        "Sin clasificar (abierto)": 18,
+        "How-to / Question": 31,
+        "Not working": 11,
+        "Other / Unknown": 4,
+        "Resuelto por Fin": 4,
+        "Feature request": 4,
+        "Data discrepancy": 1,
+        "Spam": 3,
+        "Bug confirmed": 4,
+        "Access / Permissions": 6,
+        "Performance / Latency": 1,
+        "Configuration": 5
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 37,
+          "assigned": 41,
+          "frtMin": 3.92
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 33,
+          "assigned": 23,
+          "frtMin": 0.88
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 14,
+          "assigned": 13,
+          "frtMin": 3.72
+        }
+      ],
+      "newCases": 92,
+      "prevMtd": {
+        "newCases": 110,
+        "closed": 137,
+        "frt": 2.58,
+        "resTime": 16.1,
+        "surveys": 85
+      },
+      "periodDays": 20.8,
+      "updatedAt": "2026-12-21T23:31:18.336Z"
+    },
+    "2026-11": {
+      "finParticipated": 75,
+      "finResolved": 33,
+      "finEscalated": 36,
+      "finOnlyClosed": 21,
+      "frtP90": 48.2,
+      "resP90": 282.16,
+      "onairCases": 11,
+      "onairFrt": 2.9,
+      "reasons": {
+        "Data discrepancy": 6,
+        "Integration issue": 3,
+        "Not working": 24,
+        "Bug suspected": 10,
+        "Account / Administrative": 3,
+        "Configuration": 19,
+        "How-to / Question": 48,
+        "Sin clasificar (abierto)": 1,
+        "Billing / Commercial": 4,
+        "Access / Permissions": 9,
+        "Spam": 9,
+        "Resuelto por Fin": 5,
+        "Feature request": 5,
+        "Bug confirmed": 8,
+        "User Error": 1,
+        "Performance / Latency": 3
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 77,
+          "assigned": 61,
+          "frtMin": 2.52
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 68,
+          "assigned": 44,
+          "frtMin": 1.63
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 18,
+          "assigned": 10,
+          "frtMin": 11.52
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 13,
+          "assigned": 16,
+          "frtMin": 2.67
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 30,
+      "updatedAt": "2026-12-21T23:34:59.397Z"
+    },
+    "2026-07": {
+      "finParticipated": 85,
+      "finResolved": 59,
+      "finEscalated": 25,
+      "finOnlyClosed": 25,
+      "frtP90": 82.67,
+      "resP90": 85.13,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Sin clasificar": 143,
+        "Resuelto por Fin": 25
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 98,
+          "assigned": 74,
+          "frtMin": 2.53
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 39,
+          "assigned": 37,
+          "frtMin": 1.6
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 12,
+          "assigned": 4,
+          "frtMin": 5.03
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 5,
+          "assigned": 17,
+          "frtMin": 10.17
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:35:49.312Z"
+    },
+    "2026-06": {
+      "finParticipated": 155,
+      "finResolved": 104,
+      "finEscalated": 33,
+      "finOnlyClosed": 38,
+      "frtP90": 22.47,
+      "resP90": 62.86,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "How-to / Question": 1,
+        "Bug suspected": 1,
+        "Configuration": 2,
+        "Bug confirmed": 1,
+        "Sin clasificar": 232,
+        "Resuelto por Fin": 38
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 130,
+          "assigned": 123,
+          "frtMin": 3.5
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 101,
+          "assigned": 80,
+          "frtMin": 1.06
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 11,
+          "assigned": 6,
+          "frtMin": 5.78
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 11,
+          "assigned": 18,
+          "frtMin": 4.74
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 30,
+      "updatedAt": "2026-12-21T23:35:49.911Z"
+    },
+    "2026-02": {
+      "finParticipated": 141,
+      "finResolved": 104,
+      "finEscalated": 32,
+      "finOnlyClosed": 53,
+      "frtP90": 179.78,
+      "resP90": 40.22,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Sin clasificar": 161,
+        "How-to / Question": 1,
+        "Resuelto por Fin": 52
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 97,
+          "assigned": 76,
+          "frtMin": 6.03
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 26,
+          "assigned": 12,
+          "frtMin": 0.74
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 4,
+          "assigned": 60,
+          "frtMin": 9.55
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 28,
+      "updatedAt": "2026-12-21T23:37:13.741Z"
+    },
+    "2026-01": {
+      "finParticipated": 122,
+      "finResolved": 94,
+      "finEscalated": 23,
+      "finOnlyClosed": 23,
+      "frtP90": 25.02,
+      "resP90": 29.78,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Not working": 1,
+        "Integration issue": 1,
+        "Sin clasificar": 215,
+        "Resuelto por Fin": 23
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 101,
+          "assigned": 109,
+          "frtMin": 2.95
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 65,
+          "assigned": 56,
+          "frtMin": 3.22
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 0,
+          "assigned": 41,
+          "frtMin": 3.46
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:37:14.352Z"
+    },
+    "2025-12": {
+      "finParticipated": 64,
+      "finResolved": 49,
+      "finEscalated": 14,
+      "finOnlyClosed": 12,
+      "frtP90": 22.42,
+      "resP90": 28.83,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Data discrepancy": 1,
+        "Sin clasificar": 109,
+        "Resuelto por Fin": 12
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 51,
+          "assigned": 46,
+          "frtMin": 2.38
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 48,
+          "assigned": 37,
+          "frtMin": 1.08
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 1,
+          "assigned": 17,
+          "frtMin": 1.37
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:39:09.203Z"
+    },
+    "2025-11": {
+      "finParticipated": 94,
+      "finResolved": 66,
+      "finEscalated": 23,
+      "finOnlyClosed": 13,
+      "frtP90": 39.32,
+      "resP90": 46.11,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Sin clasificar": 155,
+        "Resuelto por Fin": 13
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 77,
+          "assigned": 79,
+          "frtMin": 2.63
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 53,
+          "assigned": 43,
+          "frtMin": 1.52
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 0,
+          "assigned": 22,
+          "frtMin": 2.94
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 30,
+      "updatedAt": "2026-12-21T23:39:09.205Z"
+    },
+    "2025-08": {
+      "finParticipated": 114,
+      "finResolved": 69,
+      "finEscalated": 26,
+      "finOnlyClosed": 22,
+      "frtP90": 91.57,
+      "resP90": 32.72,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Not working": 1,
+        "Sin clasificar": 175,
+        "Resuelto por Fin": 22
+      },
+      "agents": [
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 96,
+          "assigned": 71,
+          "frtMin": 1.7
+        },
+        {
+          "name": "Emilio Ferraez",
+          "closed": 50,
+          "assigned": 63,
+          "frtMin": 3.02
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 8,
+          "assigned": 33,
+          "frtMin": 3.28
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:39:10.271Z"
+    },
+    "2025-09": {
+      "finParticipated": 130,
+      "finResolved": 76,
+      "finEscalated": 31,
+      "finOnlyClosed": 25,
+      "frtP90": 37.48,
+      "resP90": 30.97,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Feature request": 1,
+        "Sin clasificar": 189,
+        "Resuelto por Fin": 25
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 91,
+          "assigned": 102,
+          "frtMin": 2.46
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 55,
+          "assigned": 42,
+          "frtMin": 2.04
+        },
+        {
+          "name": "Leandro",
+          "closed": 0,
+          "assigned": 1,
+          "frtMin": 351.67
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 0,
+          "assigned": 34,
+          "frtMin": 2.23
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 30,
+      "updatedAt": "2026-12-21T23:39:09.721Z"
+    },
+    "2026-10": {
+      "finParticipated": 145,
+      "finResolved": 79,
+      "finEscalated": 61,
+      "finOnlyClosed": 44,
+      "frtP90": 113.53,
+      "resP90": 185.42,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Not working": 28,
+        "Bug suspected": 17,
+        "Feature request": 10,
+        "Bug confirmed": 32,
+        "How-to / Question": 81,
+        "Configuration": 8,
+        "Performance / Latency": 9,
+        "Resuelto por Fin": 16,
+        "Spam": 19,
+        "Access / Permissions": 4,
+        "Billing / Commercial": 5,
+        "Account / Administrative": 4,
+        "Integration issue": 1,
+        "Other / Unknown": 6,
+        "Authentication": 1,
+        "Data discrepancy": 1
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 155,
+          "assigned": 118,
+          "frtMin": 2.7
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 53,
+          "assigned": 40,
+          "frtMin": 4.97
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 28,
+          "assigned": 26,
+          "frtMin": 7.44
+        },
+        {
+          "name": "Carlos Martinez",
+          "closed": 5,
+          "assigned": 5,
+          "frtMin": 4.93
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:40:08.295Z"
+    },
+    "2026-09": {
+      "finParticipated": 137,
+      "finResolved": 56,
+      "finEscalated": 30,
+      "finOnlyClosed": 77,
+      "frtP90": 70.03,
+      "resP90": 127.49,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "How-to / Question": 21,
+        "Account / Administrative": 7,
+        "Outage / Service disruption": 1,
+        "Bug suspected": 3,
+        "Configuration": 11,
+        "Not working": 3,
+        "Bug confirmed": 5,
+        "Access / Permissions": 6,
+        "Feature request": 4,
+        "Performance / Latency": 1,
+        "Authentication": 2,
+        "Sin clasificar": 75,
+        "Billing / Commercial": 3,
+        "Spam": 38,
+        "Resuelto por Fin": 37
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 98,
+          "assigned": 69,
+          "frtMin": 5.02
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 52,
+          "assigned": 8,
+          "frtMin": 5.18
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 35,
+          "assigned": 37,
+          "frtMin": 1.98
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 6,
+          "assigned": 21,
+          "frtMin": 10.63
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 30,
+      "updatedAt": "2026-12-21T23:40:45.138Z"
+    },
+    "2026-08": {
+      "finParticipated": 122,
+      "finResolved": 65,
+      "finEscalated": 56,
+      "finOnlyClosed": 22,
+      "frtP90": 139.32,
+      "resP90": 156.74,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Performance / Latency": 2,
+        "Account / Administrative": 1,
+        "How-to / Question": 1,
+        "Bug confirmed": 2,
+        "Sin clasificar": 184,
+        "Billing / Commercial": 1,
+        "Resuelto por Fin": 22
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 104,
+          "assigned": 88,
+          "frtMin": 3.53
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 54,
+          "assigned": 34,
+          "frtMin": 3.14
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 43,
+          "assigned": 40,
+          "frtMin": 1.43
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 19,
+          "assigned": 21,
+          "frtMin": 5.98
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:41:02.095Z"
+    },
+    "2026-05": {
+      "finParticipated": 115,
+      "finResolved": 63,
+      "finEscalated": 28,
+      "finOnlyClosed": 40,
+      "frtP90": 55.88,
+      "resP90": 59.42,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Data discrepancy": 1,
+        "Access / Permissions": 1,
+        "Billing / Commercial": 1,
+        "Sin clasificar": 145,
+        "Resuelto por Fin": 40
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 54,
+          "assigned": 67,
+          "frtMin": 2.9
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 49,
+          "assigned": 49,
+          "frtMin": 1.85
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 25,
+          "assigned": 23,
+          "frtMin": 3.15
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 4,
+          "assigned": 5,
+          "frtMin": 3.97
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:41:28.472Z"
+    },
+    "2026-04": {
+      "finParticipated": 109,
+      "finResolved": 84,
+      "finEscalated": 24,
+      "finOnlyClosed": 32,
+      "frtP90": 49.68,
+      "resP90": 56.05,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Sin clasificar": 184,
+        "Resuelto por Fin": 32
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 94,
+          "assigned": 89,
+          "frtMin": 3.32
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 66,
+          "assigned": 40,
+          "frtMin": 5.28
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 11,
+          "assigned": 19,
+          "frtMin": 5.93
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 1,
+          "assigned": 25,
+          "frtMin": 4.97
+        },
+        {
+          "name": "Carlos Martinez",
+          "closed": 0,
+          "assigned": 1,
+          "frtMin": 2.23
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 30,
+      "updatedAt": "2026-12-21T23:42:03.886Z"
+    },
+    "2026-03": {
+      "finParticipated": 121,
+      "finResolved": 90,
+      "finEscalated": 27,
+      "finOnlyClosed": 42,
+      "frtP90": 132.7,
+      "resP90": 78.63,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Not working": 2,
+        "Bug confirmed": 2,
+        "Bug suspected": 1,
+        "Sin clasificar": 178,
+        "Resuelto por Fin": 42
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 129,
+          "assigned": 105,
+          "frtMin": 4.47
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 66,
+          "assigned": 43,
+          "frtMin": 2.92
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 1,
+          "assigned": 15,
+          "frtMin": 9.73
+        },
+        {
+          "name": "Shivani Kundra",
+          "closed": 0,
+          "assigned": 2,
+          "frtMin": 131.18
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:43:48.503Z"
+    },
+    "2025-10": {
+      "finParticipated": 84,
+      "finResolved": 52,
+      "finEscalated": 21,
+      "finOnlyClosed": 14,
+      "frtP90": 50.3,
+      "resP90": 25.95,
+      "onairCases": 0,
+      "onairFrt": null,
+      "reasons": {
+        "Sin clasificar": 153,
+        "Resuelto por Fin": 14
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 86,
+          "assigned": 85,
+          "frtMin": 3.27
+        },
+        {
+          "name": "Alejandro Mendoza",
+          "closed": 54,
+          "assigned": 42,
+          "frtMin": 1.58
+        },
+        {
+          "name": "Andrés Barraza",
+          "closed": 0,
+          "assigned": 20,
+          "frtMin": 3.45
+        }
+      ],
+      "newCases": null,
+      "prevMtd": null,
+      "periodDays": 31,
+      "updatedAt": "2026-12-21T23:44:12.382Z"
+    }
+  },
+  "aging": [
+    {
+      "date": "2026-12-20",
+      "total": 24,
+      "open": 21,
+      "snoozed": 3,
+      "over7": 13,
+      "over30": 2,
+      "jira": 5,
+      "medianAge": 7.3
+    }
+  ],
+  "csat90": {
+    "2025-08": {
+      "from": "2025-06-03",
+      "to": "2025-08-31",
+      "rated": 48,
+      "csat": 91.7
+    },
+    "2025-09": {
+      "from": "2025-07-03",
+      "to": "2025-09-30",
+      "rated": 110,
+      "csat": 96.4
+    },
+    "2025-10": {
+      "from": "2025-08-03",
+      "to": "2025-10-31",
+      "rated": 154,
+      "csat": 97.4
+    },
+    "2025-11": {
+      "from": "2025-09-02",
+      "to": "2025-11-30",
+      "rated": 154,
+      "csat": 100
+    },
+    "2025-12": {
+      "from": "2025-10-03",
+      "to": "2025-12-31",
+      "rated": 123,
+      "csat": 99.2
+    },
+    "2026-01": {
+      "from": "2025-11-03",
+      "to": "2026-01-31",
+      "rated": 146,
+      "csat": 97.9
+    },
+    "2026-02": {
+      "from": "2025-12-01",
+      "to": "2026-02-28",
+      "rated": 167,
+      "csat": 98.2
+    },
+    "2026-03": {
+      "from": "2026-01-01",
+      "to": "2026-03-31",
+      "rated": 175,
+      "csat": 98.3
+    },
+    "2026-04": {
+      "from": "2026-01-31",
+      "to": "2026-04-30",
+      "rated": 172,
+      "csat": 98.3
+    },
+    "2026-05": {
+      "from": "2026-03-03",
+      "to": "2026-05-31",
+      "rated": 144,
+      "csat": 97.2
+    },
+    "2026-06": {
+      "from": "2026-04-02",
+      "to": "2026-06-30",
+      "rated": 162,
+      "csat": 96.3
+    },
+    "2026-07": {
+      "from": "2026-05-03",
+      "to": "2026-07-31",
+      "rated": 156,
+      "csat": 95.5
+    },
+    "2026-08": {
+      "from": "2026-06-03",
+      "to": "2026-08-31",
+      "rated": 173,
+      "csat": 96
+    },
+    "2026-09": {
+      "from": "2026-07-03",
+      "to": "2026-09-30",
+      "rated": 135,
+      "csat": 97.8
+    },
+    "2026-10": {
+      "from": "2026-08-03",
+      "to": "2026-10-31",
+      "rated": 147,
+      "csat": 99.3
+    },
+    "2026-11": {
+      "from": "2026-09-02",
+      "to": "2026-11-30",
+      "rated": 125,
+      "csat": 99.2
+    },
+    "2026-12": {
+      "from": "2026-09-23",
+      "to": "2026-12-21",
+      "rated": 118,
+      "csat": 99.2
+    }
+  },
+  "finCsat": {
+    "2025-08": {
+      "rated": 3,
+      "csat": 100
+    },
+    "2025-09": {
+      "rated": 4,
+      "csat": 100
+    },
+    "2025-10": {
+      "rated": 3,
+      "csat": 100
+    },
+    "2025-11": {
+      "rated": 1,
+      "csat": 100
+    },
+    "2025-12": {
+      "rated": 1,
+      "csat": 0
+    },
+    "2026-01": {
+      "rated": 6,
+      "csat": 100
+    },
+    "2026-02": {
+      "rated": 9,
+      "csat": 100
+    },
+    "2026-03": {
+      "rated": 4,
+      "csat": 75
+    },
+    "2026-04": {
+      "rated": 2,
+      "csat": 50
+    },
+    "2026-05": {
+      "rated": 2,
+      "csat": 100
+    },
+    "2026-06": {
+      "rated": 1,
+      "csat": 100
+    },
+    "2026-07": {
+      "rated": 5,
+      "csat": 80
+    },
+    "2026-08": {
+      "rated": 1,
+      "csat": 100
+    },
+    "2026-09": {
+      "rated": 1,
+      "csat": 100
+    },
+    "2026-10": {
+      "rated": 3,
+      "csat": 100
+    },
+    "2026-11": {
+      "rated": 0,
+      "csat": null
+    },
+    "2026-12": {
+      "rated": 0,
+      "csat": null
     }
   }
 };
