@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-std.min.css">
   <link rel="stylesheet" href="css/styles.css?v=5">
-  <link rel="stylesheet" href="css/additions.css?v=7">
+  <link rel="stylesheet" href="css/additions.css?v=8">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
       <h1 class="topbar__title">Support Performance</h1>
     </div>
     <div class="topbar__right">
-      <span id="liveBadge" class="live"><span class="live__dot"></span>Live</span>
+      <span id="liveBadge" class="live live--on"><span class="live__dot"></span><span id="liveText">Updated nightly</span></span>
       <div class="stepper">
         <button class="btn btn--icon" data-act="prev" aria-label="Previous month">‹</button>
         <select id="monthSelect" class="stepper__select" aria-label="Select month"></select>
@@ -31,13 +31,37 @@
 
   <!-- ================= TABS ================= -->
   <nav class="tabs">
-    <button id="tabCsatBtn" class="tab tab--active" data-act="tab-csat">Satisfaction</button>
+    <button id="tabOverviewBtn" class="tab tab--active" data-act="tab-overview">Overview</button>
+    <button id="tabCsatBtn" class="tab" data-act="tab-csat">Satisfaction</button>
     <button id="tabOpsBtn" class="tab" data-act="tab-ops">Operations</button>
     <button id="tabTrendsBtn" class="tab" data-act="tab-trends">Trends</button>
   </nav>
 
   <!-- ================= SATISFACTION ================= -->
-  <main id="csatPanel" class="wrap">
+  <!-- ================= OVERVIEW ================= -->
+  <main id="overviewPanel" class="wrap">
+    <div class="note note--on" id="ovNote"></div>
+    <section class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">Key indicators</h2>
+        <span class="panel__note" id="ovMonth"></span>
+      </div>
+      <div id="ovTable"></div>
+      <p class="panel__foot">On target · Close: within 15% of the target · Off target: further away. Targets are the team's working targets.</p>
+    </section>
+    <section class="cols ov">
+      <div class="panel">
+        <div class="panel__head"><h2 class="panel__title">Going well</h2></div>
+        <ul class="bullets ov__list" id="ovGood"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel__head"><h2 class="panel__title">Needs attention</h2></div>
+        <ul class="bullets ov__list" id="ovBad"></ul>
+      </div>
+    </section>
+  </main>
+
+  <main id="csatPanel" class="wrap" style="display:none">
     <div id="wipNote" class="note">Month in progress — counts are compared with the same days of the previous month. Data updates nightly from Intercom.</div>
 
     <!-- 1. How are we doing? -->
@@ -77,7 +101,7 @@
     <section class="panel">
       <div class="panel__head">
         <h2 class="panel__title">CSAT and rated volume</h2>
-        <span class="panel__note">13-month trend</span>
+        <span class="panel__note" id="csatTrendNote">monthly trend</span>
       </div>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
     </section>
@@ -132,7 +156,7 @@
           <span class="panel__note" id="agentLoadNote"></span>
         </div>
         <div id="agentLoad"></div>
-        <p class="panel__foot">Closed = conversations the agent closed this month · Assigned = new cases assigned to them · First response = median for their assigned cases.</p>
+        <p class="panel__foot">Closed = conversations the teammate closed this month · Assigned = new cases assigned to them · First response = median for their assigned cases. The last row holds what no current teammate closed or was assigned, so each column adds up to the totals above.</p>
       </div>
       <div class="panel">
         <div class="panel__head">
@@ -140,7 +164,8 @@
           <span class="panel__note" id="reasonsNote"></span>
         </div>
         <div class="bcats" id="reasonsList"></div>
-        <p class="panel__foot">New cases by Issue Type Support. Cases still open have no reason yet; cases Fin closed alone show as Resolved by Fin.</p>
+        <p class="reasons__rest" id="reasonsRest"></p>
+        <p class="panel__foot">New cases by Issue Type Support, which the team sets when it closes a case. Shares are of the cases that have a reason.</p>
       </div>
     </section>
 
@@ -198,7 +223,7 @@
       <div class="panel">
         <div class="panel__head">
           <h2 class="panel__title">First response time</h2>
-          <span class="panel__note">minutes · 13-month trend</span>
+          <span class="panel__note" id="frtTrendNote">minutes · monthly trend</span>
         </div>
         <div class="chartbox chartbox--sm"><canvas id="opsTrendChart"></canvas></div>
       </div>
@@ -208,7 +233,7 @@
           <div class="statlines" id="qaLines"></div>
         </div>
         <div class="panel">
-          <div class="panel__head"><h2 class="panel__title">Self serve</h2></div>
+          <div class="panel__head"><h2 class="panel__title">Self serve</h2><span class="panel__note" id="selfNote"></span></div>
           <div class="statlines" id="selfLines"></div>
         </div>
       </div>
@@ -217,15 +242,16 @@
 
   <!-- ================= TRENDS ================= -->
   <main id="trendsPanel" class="wrap" style="display:none">
-    <div class="note note--on">Monthly values since August 2025. The dashed line is the target; the current month is still in progress. Median is the typical case; P90 is the slow end, where 9 out of 10 cases were faster.</div>
+    <div class="note note--on">Monthly values since August 2025. The dashed line is the target; the month in progress is marked MTD and drawn lighter. Median is the typical case; P90 is the slow end, where 9 out of 10 cases were faster.</div>
     <section class="trends" id="trendsGrid">
       <div class="panel"><div class="panel__head"><h2 class="panel__title">CSAT</h2><span class="panel__note" id="tnCsat"></span></div><div class="chartbox chartbox--sm"><canvas id="tCsat"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Month-end backlog</h2><span class="panel__note" id="tnBacklog"></span></div><div class="chartbox chartbox--sm"><canvas id="tBacklog"></canvas></div></div>
-      <div class="panel"><div class="panel__head"><h2 class="panel__title">Resolution time</h2><span class="panel__note" id="tnRes"></span></div><div class="chartbox chartbox--sm"><canvas id="tRes"></canvas></div></div>
+      <div class="panel"><div class="panel__head"><h2 class="panel__title">Resolution time · median</h2><span class="panel__note" id="tnRes"></span></div><div class="chartbox chartbox--sm"><canvas id="tRes"></canvas></div></div>
+      <div class="panel"><div class="panel__head"><h2 class="panel__title">Resolution time · P90</h2><span class="panel__note" id="tnResP90"></span></div><div class="chartbox chartbox--sm"><canvas id="tResP90"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">First response time</h2><span class="panel__note" id="tnFrt"></span></div><div class="chartbox chartbox--sm"><canvas id="tFrt"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Reopen rate</h2><span class="panel__note" id="tnReopen"></span></div><div class="chartbox chartbox--sm"><canvas id="tReopen"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Survey response rate</h2><span class="panel__note" id="tnSurvey"></span></div><div class="chartbox chartbox--sm"><canvas id="tSurvey"></canvas></div></div>
-      <div class="panel"><div class="panel__head"><h2 class="panel__title">Fin AI</h2><span class="panel__note" id="tnFin"></span></div><div class="chartbox chartbox--sm"><canvas id="tFin"></canvas></div></div>
+      <div class="panel"><div class="panel__head"><h2 class="panel__title">Fin AI · rates</h2><span class="panel__note" id="tnFin"></span></div><div class="chartbox chartbox--sm"><canvas id="tFin"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">On-air cases</h2><span class="panel__note" id="tnOnair"></span></div><div class="chartbox chartbox--sm"><canvas id="tOnair"></canvas></div></div>
     </section>
   </main>
@@ -235,6 +261,6 @@
     <span id="footerTs"></span>
   </footer>
 
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>
