@@ -24,6 +24,10 @@
   background: var(--surface2); font-size: 11px; line-height: 1.45; color: var(--text2);
 }
 
+/* the CSAT header line wraps between items, never inside one */
+.hero__meta { flex-wrap: wrap; gap: 8px 14px; }
+.hero__meta > * { white-space: nowrap; }
+
 /* ---------- tablet and phone ---------- */
 /* Two-column tiles: an odd last tile spans the row instead of leaving an empty cell. */
 @media (max-width: 1180px) {
