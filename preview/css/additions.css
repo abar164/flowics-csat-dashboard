@@ -80,3 +80,8 @@
   .tile { padding: 12px; }
   .tile__value { font-size: 22px; }
 }
+@media (min-width: 821px) {
+  /* contact reasons sit in a half-width panel: give the bar a real column */
+  #reasonsList .bcat { grid-template-columns: minmax(0, 1fr) minmax(80px, 1.1fr) 34px 52px; }
+  #reasonsList .bcat__split { display: none; }
+}
