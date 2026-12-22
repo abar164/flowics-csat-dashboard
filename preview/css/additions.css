@@ -1,7 +1,7 @@
 /* ---------- additions: aging tiles, agent load, trends ---------- */
 .tiles--aging { margin-top: 12px; }
 .wtable { width: 100%; border-collapse: collapse; font-size: 13px; }
-.wtable th { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text3); font-weight: 500; text-align: right; padding: 0 0 10px; }
+.wtable th { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--text3); font-weight: 500; text-align: right; padding: 0 0 10px; }
 .wtable th:first-child, .wtable td:first-child { text-align: left; }
 .wtable td { padding: 9px 0; border-top: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
 .wtable td:first-child { color: var(--text); }
@@ -15,7 +15,7 @@
 .readme b { color: var(--text); font-weight: 500; }
 .readme__i {
   display: inline-grid; place-items: center; width: 13px; height: 13px;
-  border: 1px solid rgba(233, 233, 237, .3); border-radius: 50%;
+  border: 1px solid rgba(238, 237, 235, .3); border-radius: 50%;
   font-size: 9px; color: var(--text3); vertical-align: 1px;
 }
 .tile__label[title] { cursor: pointer; }
