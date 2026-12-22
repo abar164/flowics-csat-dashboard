@@ -121,6 +121,7 @@
     <section>
       <div class="kicker" style="margin-bottom:16px">Speed &amp; throughput</div>
       <div class="tiles" id="opsTiles"></div>
+      <p class="readme"><b>Median</b> is the typical case: half of the cases were faster and half slower. <b>P90</b> shows the slow end: 9 out of 10 cases were faster than this figure and 1 in 10 took longer. When the median looks fine but P90 is high, a few cases are waiting much longer than the rest. Tap any <span class="readme__i">i</span> for details.</p>
     </section>
 
     <section class="cols">
@@ -215,7 +216,7 @@
 
   <!-- ================= TRENDS ================= -->
   <main id="trendsPanel" class="wrap" style="display:none">
-    <div class="note note--on">Monthly values since August 2025. The dashed line is the target; the current month is still in progress.</div>
+    <div class="note note--on">Monthly values since August 2025. The dashed line is the target; the current month is still in progress. Median is the typical case; P90 is the slow end, where 9 out of 10 cases were faster.</div>
     <section class="trends" id="trendsGrid">
       <div class="panel"><div class="panel__head"><h2 class="panel__title">CSAT</h2><span class="panel__note" id="tnCsat"></span></div><div class="chartbox chartbox--sm"><canvas id="tCsat"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Month-end backlog</h2><span class="panel__note" id="tnBacklog"></span></div><div class="chartbox chartbox--sm"><canvas id="tBacklog"></canvas></div></div>
