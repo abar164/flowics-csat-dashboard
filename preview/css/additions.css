@@ -9,3 +9,61 @@
 @media (max-width: 900px) { .trends { grid-template-columns: 1fr; } }
 .fin__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 6px; }
 .fin__sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+/* ---------- how to read median and P90 ---------- */
+.readme { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--text2); max-width: 820px; text-wrap: pretty; }
+.readme b { color: var(--text); font-weight: 500; }
+.readme__i {
+  display: inline-grid; place-items: center; width: 13px; height: 13px;
+  border: 1px solid rgba(233, 233, 237, .3); border-radius: 50%;
+  font-size: 9px; color: var(--text3); vertical-align: 1px;
+}
+.tile__label[title] { cursor: pointer; }
+.tile__tip {
+  margin: -4px 0 10px; padding: 8px 10px; border-radius: 6px;
+  background: var(--surface2); font-size: 11px; line-height: 1.45; color: var(--text2);
+}
+
+/* ---------- tablet and phone ---------- */
+/* Two-column tiles: an odd last tile spans the row instead of leaving an empty cell. */
+@media (max-width: 1180px) {
+  .tiles:not(.tiles--kpi) > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .hero > .hero__fig, .hero > .facts, .hero > .hero__side { flex: 1 1 100%; }
+  .hero__meta { flex-wrap: wrap; gap: 8px 14px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles.tiles--kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile { padding: 14px; min-width: 0; }
+  .tile__value { font-size: 24px; }
+  .tile__label { font-size: 9px; letter-spacing: .07em; }
+  .tile .delta, .tile__sub { font-size: 11px; }
+  .panel { padding: 18px 16px; }
+  .panel__head, .sechead { flex-wrap: wrap; gap: 4px 12px; }
+  .chartbox { height: 240px; }
+  /* the channel bars keep the last six months so every column fits */
+  .chan__col:nth-last-child(n+7), .chan__label:nth-last-child(n+7) { display: none; }
+  #agentLoad { overflow-x: auto; }
+  .wtable { font-size: 12px; }
+  .wtable th, .wtable td { padding-left: 8px; }
+  .wtable th { white-space: nowrap; }
+  .fin__grid { gap: 14px 16px; }
+  .stat__value { font-size: 19px; }
+  .tabs { gap: 20px; overflow-x: auto; }
+  .footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (max-width: 520px) {
+  .abar {
+    grid-template-columns: minmax(0, 1fr) 48px 36px 30px;
+    grid-template-areas: "name name name name" "track csat avg n";
+    row-gap: 6px;
+  }
+  .abar > :nth-child(1) { grid-area: name; }
+  .abar > :nth-child(2) { grid-area: track; }
+  .abar > :nth-child(3) { grid-area: csat; }
+  .abar > :nth-child(4) { grid-area: avg; }
+  .abar > :nth-child(5) { grid-area: n; }
+  .tile { padding: 12px; }
+  .tile__value { font-size: 22px; }
+}
