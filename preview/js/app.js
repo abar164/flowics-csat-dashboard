@@ -5,7 +5,7 @@
 // and one delegated change handler cover every interaction.
 // ============================================================
 
-import { C, GOALS, RORDER, RCOLORS } from './config.js';
+import { C, GOALS, RORDER, RCOLORS } from './config.js?v=5';
 import * as SRC from '../../js/data.js';
 const { MONTHS, DATA, OPS_DATA, BACKLOG } = SRC;
 // OPS_EXTRA is written by n8n after the first run with the new metrics;
@@ -14,9 +14,9 @@ const EXTRA = SRC.OPS_EXTRA || { months: {}, aging: [], csat90: {}, finCsat: {} 
 import {
   isFin, tally, splitDetractors, csatColor, fmtMinutes, fmtHours,
   delta, deltaAs, fmtMinSec, fmtHoursShort, monthVerdict, whenChart, esc, fmtDay, backlogView
-} from './utils.js';
-import * as ui from './components.js';
-import * as charts from './charts.js';
+} from './utils.js?v=5';
+import * as ui from './components.js?v=5';
+import * as charts from './charts.js?v=5';
 
 // ---------------- state ----------------
 const state = {
