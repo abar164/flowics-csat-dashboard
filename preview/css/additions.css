@@ -88,3 +88,42 @@
   #reasonsList .bcat { grid-template-columns: minmax(0, 1fr) minmax(80px, 1.1fr) 34px 52px; }
   #reasonsList .bcat__split { display: none; }
 }
+
+/* ---------- Fin panel ---------- */
+.fin__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.fin__big { font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fin__big small { font-size: 16px; font-weight: 500; color: var(--text2); }
+.fin__label { font-size: 13px; color: var(--text2); }
+.fin__def { margin: 8px 0 14px; font-size: 12px; color: var(--text2); }
+.fin__rows { display: flex; flex-direction: column; }
+.fin__row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hairline); font-size: 13px; }
+.fin__row b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fin__row--total { border-top-color: var(--divider); color: var(--text2); }
+.fin__rows .fin__sub { margin: 8px 0 4px; }
+
+/* ---------- workload totals ---------- */
+.wtable__rest td { color: var(--text2); }
+.wtable__total td { color: var(--text2); border-top-color: var(--divider); font-weight: 500; }
+
+/* ---------- reasons without a reason ---------- */
+.reasons__rest { margin: 14px 0 0; font-size: 12px; color: var(--text2); }
+
+/* ---------- month to date ---------- */
+.chan__col--mtd .chan__chat, .chan__col--mtd .chan__email { opacity: .55; }
+.chan__col--mtd { outline: 1px dashed var(--divider); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- overview ---------- */
+.ovt td { vertical-align: top; }
+.ovt td:first-child { max-width: 260px; }
+.ovt__sub { display: block; font-size: 11px; color: var(--text3); margin-top: 2px; }
+.ovt__val { font-size: 15px; font-weight: 600; color: var(--text); }
+.ovt__st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; }
+.ovt__st i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.ovt .delta { font-size: 12px; white-space: nowrap; }
+#ovTable { overflow-x: auto; }
+.ov__list { max-width: none; font-size: 14px; }
+.trends > .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+  .ovt__chg { display: none; }
+  .ovt td:first-child { max-width: none; }
+}
