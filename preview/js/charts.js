@@ -44,6 +44,18 @@ const resizeAll = () => Object.values(charts).forEach(c => c && c.resize());
 window.addEventListener('resize', resizeAll);
 window.addEventListener('load', resizeAll);
 
+// ---- month in progress ----
+// The latest month is still filling in. Charts mark it "MTD" and draw it
+// lighter (outlined bar, dashed last line segment) so a short month does
+// not read as a drop.
+let MTD = null;
+export function setMtd(key) { MTD = key; }
+const mtdLabel = (label, key) => (key && key === MTD ? label + ' MTD' : label);
+const mtdSegment = keys => {
+  const i = keys ? keys.indexOf(MTD) : -1;
+  return i < 1 ? undefined : { borderDash: ctx => (ctx.p1DataIndex === i ? [4, 4] : undefined) };
+};
+
 // ---- shared style fragments ----
 const ticks = () => ({ font: { size: 11, family: C.font }, color: C.text3 });
 const grid = () => ({ color: C.grid, drawTicks: false });
@@ -70,8 +82,9 @@ const legend = () => ({
 
 /** CSAT % line over volume bars, current month highlighted. */
 export function buildTrendChart(canvas, months, data, currentIdx) {
-  const labels = months.map(m => m.label.replace(' 20', " '"));
-  const full = months.map(m => m.label);
+  const keys = months.map(m => m.key);
+  const labels = months.map(m => mtdLabel(m.label.replace(' 20', " '"), m.key));
+  const full = months.map(m => mtdLabel(m.label, m.key));
   const csat = months.map(m => data[m.key]?.csat ?? null);
   const vol = months.map(m => data[m.key]?.total ?? null);
 
@@ -81,9 +94,10 @@ export function buildTrendChart(canvas, months, data, currentIdx) {
       datasets: [
         {
           type: 'bar', label: 'Rated volume', data: vol,
-          backgroundColor: months.map((_, i) =>
-            i === currentIdx ? C.axis : C.grid),
-          borderWidth: 0, borderRadius: 2, barPercentage: .55, yAxisID: 'y2', order: 2
+          backgroundColor: months.map((m, i) =>
+            m.key === MTD ? 'transparent' : i === currentIdx ? C.axis : C.grid),
+          borderColor: C.axis, borderDash: [3, 3],
+          borderWidth: months.map(m => (m.key === MTD ? 1 : 0)), borderRadius: 2, barPercentage: .55, yAxisID: 'y2', order: 2
         },
         {
           type: 'line', label: 'CSAT %', data: csat,
@@ -92,6 +106,7 @@ export function buildTrendChart(canvas, months, data, currentIdx) {
           pointBackgroundColor: C.bg,
           pointBorderColor: C.accent,
           pointBorderWidth: 1.5,
+          segment: mtdSegment(keys),
           yAxisID: 'y1', order: 1
         }
       ]
@@ -208,11 +223,12 @@ export function buildOpsTrendChart(canvas, opsData) {
   mount('opsTrend', canvas, {
     type: 'line',
     data: {
-      labels: opsData.labels.map(l => l.replace(' 20', " '")),
+      labels: opsData.labels.map((l, i) => mtdLabel(l.replace(' 20', " '"), opsData.months[i])),
       datasets: [{
         label: 'First response (min)',
         data: opsData.metrics.frt,
         borderColor: C.accent, borderWidth: 1.75, tension: .3, fill: false,
+        segment: mtdSegment(opsData.months),
         pointRadius: 3.5, pointBackgroundColor: C.bg, pointBorderColor: C.accent, pointBorderWidth: 1.5
       }]
     },
@@ -236,10 +252,11 @@ export function buildOpsTrendChart(canvas, opsData) {
  * target. `series` = [{ label, data, color, dash }]. Used by the Trends
  * tab; each chart gets its own slot key.
  */
-export function buildTrendLine(key, canvas, labels, series, { target = null, targetLabel = 'Target', fmt = v => v, min = 0, max } = {}) {
+export function buildTrendLine(key, canvas, labels, series, { target = null, targetLabel = 'Target', fmt = v => v, min = 0, max, keys = null } = {}) {
   const datasets = series.map(s => ({
     label: s.label, data: s.data,
     borderColor: s.color || C.accent, borderWidth: s.width || 2, borderDash: s.dash || [],
+    segment: s.dash ? undefined : mtdSegment(keys),
     tension: .3, fill: false, spanGaps: true,
     pointRadius: 2.5, pointBackgroundColor: C.bg, pointBorderColor: s.color || C.accent, pointBorderWidth: 1.5
   }));
@@ -251,7 +268,7 @@ export function buildTrendLine(key, canvas, labels, series, { target = null, tar
   }
   mount(key, canvas, {
     type: 'line',
-    data: { labels: labels.map(l => l.replace(' 20', " '")), datasets },
+    data: { labels: labels.map((l, i) => mtdLabel(l.replace(' 20', " '"), keys && keys[i])), datasets },
     options: {
       responsive: true, maintainAspectRatio: false, animation: false,
       interaction: { mode: 'index', intersect: false },
@@ -268,12 +285,12 @@ export function buildTrendLine(key, canvas, labels, series, { target = null, tar
 }
 
 /** New cases by contact reason, stacked by month. */
-export function buildReasonsChart(canvas, labels, stacks) {
+export function buildReasonsChart(canvas, labels, stacks, keys = null) {
   const ramp = [C.accent, C.accent300, C.blue, C.midBlue, C.pink, C.green, C.n400, C.n700];
   mount('reasons', canvas, {
     type: 'bar',
     data: {
-      labels: labels.map(l => l.replace(' 20', " '")),
+      labels: labels.map((l, i) => mtdLabel(l.replace(' 20', " '"), keys && keys[i])),
       datasets: stacks.map((s, i) => ({
         label: s.label, data: s.data, backgroundColor: s.label === 'Other' ? C.n600 : ramp[i % ramp.length],
         borderWidth: 0, barPercentage: .7, stack: 'r'
