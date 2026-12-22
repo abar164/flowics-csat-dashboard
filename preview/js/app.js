@@ -34,6 +34,8 @@ const currentData = () => DATA[currentMonth().key];
 const prevData = () => (state.monthIdx > 0 ? DATA[MONTHS[state.monthIdx - 1].key] : null);
 const extraFor = key => (EXTRA.months && EXTRA.months[key]) || null;
 const fmtDur = h => (h == null ? '—' : h >= 48 ? (h / 24).toFixed(1) + ' days' : fmtHours(h));
+// P90 first response can run to hours, where 179:47 reads badly: say 3h 0m.
+const fmtWait = m => (m == null ? '—' : m < 60 ? Math.round(m) + ' min' : fmtHours(m / 60));
 const shortMonth = key => new Date(+key.slice(0, 4), +key.slice(5, 7) - 1, 1).toLocaleDateString('en-US', { month: 'short' });
 
 /**
@@ -75,6 +77,14 @@ function init() {
 }
 
 function onClick(e) {
+  // Touch screens have no hover, so the (i) help opens on tap.
+  const lab = e.target.closest('.tile__label[title]');
+  if (lab) {
+    const open = lab.parentElement.querySelector('.tile__tip');
+    if (open) open.remove();
+    else lab.insertAdjacentHTML('afterend', `<div class="tile__tip">${esc(lab.title)}</div>`);
+    return;
+  }
   const t = e.target.closest('[data-act]');
   if (!t || t.disabled) return;
   const act = t.dataset.act;
@@ -434,16 +444,20 @@ function renderOps() {
       'New incoming cases + reopened conversations. Activity, not unique conversations.') +
     // Speed: direction has a clear meaning, so it keeps the colour.
     ui.tile('First response', fmtMinutes(frt),
-      deltaAs(frt, pfrt, fmtMinSec, { lowerIsBetter: true, label: vsN }), 'median') +
+      deltaAs(frt, pfrt, fmtMinSec, { lowerIsBetter: true, label: vsN }), 'median',
+      'Median: the typical case. Half of the cases got a first reply faster than this and half slower.') +
     ui.tile('Resolution time', fmtHours(res),
-      deltaAs(res, pres, fmtHoursShort, { lowerIsBetter: true, label: vsN }), 'median') +
+      deltaAs(res, pres, fmtHoursShort, { lowerIsBetter: true, label: vsN }), 'median',
+      'Median: the typical case. Half of the closed cases were resolved faster than this and half slower.') +
     // The slow tail and on-air: what the medians hide.
-    ui.tile('First response · P90', x && x.frtP90 != null ? fmtMinutes(x.frtP90) : '—',
-      px ? deltaAs(x?.frtP90, px.frtP90, fmtMinSec, { lowerIsBetter: true, label: vs }) : '',
-      '90% of cases got a first reply within this time', '') +
+    ui.tile('First response · P90', x && x.frtP90 != null ? fmtWait(x.frtP90) : '—',
+      px ? deltaAs(x?.frtP90, px.frtP90, fmtWait, { lowerIsBetter: true, label: vs }) : '',
+      '9 in 10 cases got a first reply faster than this',
+      'P90: line up all cases from fastest to slowest; this is the time of the case at the 90% mark. 9 in 10 were faster, 1 in 10 slower. It shows how long the slowest cases wait, which the median hides.') +
     ui.tile('Resolution · P90', x && x.resP90 != null ? fmtDur(x.resP90) : '—',
       px ? deltaAs(x?.resP90, px.resP90, fmtDur, { lowerIsBetter: true, label: vs }) : '',
-      '90% of closed cases were resolved within this time', '') +
+      '9 in 10 closed cases were resolved faster than this',
+      'P90: line up all closed cases from fastest to slowest; this is the time of the case at the 90% mark. 9 in 10 were faster, 1 in 10 slower. A high P90 with a normal median means a few cases are taking far longer than the rest.') +
     ui.tile('On-air cases', x && x.onairCases != null ? x.onairCases : '—',
       x && x.onairFrt != null ? `<span class="delta" style="color:${C.text2}">first response ${fmtMinutes(x.onairFrt)} median</span>` : '',
       'Cases tagged On-air in Intercom', 'Conversations tagged On-air: live broadcasts.');
@@ -566,7 +580,7 @@ function renderTrends() {
     { label: 'Median', data: m.resTime },
     { label: 'P90', data: ex(x => x.resP90), color: C.n300, dash: [4, 3] }
   ], { target: T.resolutionHours, targetLabel: 'Median target', fmt: hrsF });
-  el('tnRes').textContent = `median target ≤ ${T.resolutionHours}h`;
+  el('tnRes').textContent = `median target ≤ ${T.resolutionHours}h · P90: 9 in 10 cases faster`;
 
   charts.buildTrendLine('tFrt', el('tFrt'), L, [{ label: 'Median', data: m.frt }], { target: T.frtMinutes, fmt: minF });
   el('tnFrt').textContent = `median target ≤ ${T.frtMinutes} min`;
