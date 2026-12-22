@@ -824,71 +824,181 @@ const STATUS = {
   off: { text: 'Off target', color: () => C.bad }
 };
 
+// Inline sparkline for a KPI card: the last 12 months, the month in
+// progress drawn dashed, an optional dashed target line.
+function spark(keys, vals, { target = null, w = 112, h = 36 } = {}) {
+  const pts = keys.map((k, i) => ({ k, v: vals[i] })).slice(-12);
+  const ok = pts.filter(p => p.v != null);
+  if (ok.length < 2) return '';
+  const all = ok.map(p => p.v).concat(target != null ? [target] : []);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const pad = 4;
+  const X = i => pad + i * (w - 2 * pad) / (pts.length - 1);
+  const Y = v => h - pad - (v - lo) / (hi - lo) * (h - 2 * pad);
+  const seg = [];
+  let prev = null;
+  pts.forEach((p, i) => {
+    if (p.v == null) { prev = null; return; }
+    if (prev) seg.push(`<line x1="${X(prev.i).toFixed(1)}" y1="${Y(prev.v).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(p.v).toFixed(1)}"${p.k === MTD_KEY ? ' stroke-dasharray="3 3"' : ''}/>`);
+    prev = { i, v: p.v };
+  });
+  const last = pts.length - 1 - [...pts].reverse().findIndex(p => p.v != null);
+  const tl = target != null ? `<line class="spark__t" x1="${pad}" x2="${w - pad}" y1="${Y(target).toFixed(1)}" y2="${Y(target).toFixed(1)}"/>` : '';
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${tl}<g class="spark__l">${seg.join('')}</g><circle cx="${X(last).toFixed(1)}" cy="${Y(pts[last].v).toFixed(1)}" r="2.6"/></svg>`;
+}
+
+/** Change chip: arrow and amount, green when better, red when worse. */
+function chip(curr, prev, fmt, { lowerIsBetter = false, neutral = false } = {}) {
+  if (curr == null || prev == null) return '';
+  const d = curr - prev;
+  const flat = Math.abs(d) < 1e-9;
+  const cls = flat || neutral ? 'chip--flat' : (lowerIsBetter ? d < 0 : d > 0) ? 'chip--good' : 'chip--bad';
+  return `<span class="chip ${cls}">${flat ? '→' : d > 0 ? '↑' : '↓'} ${fmt(Math.abs(d))}</span>`;
+}
+
 function renderOverview() {
   const T = GOALS.trends;
   const mk = currentMonth().key;
   const d = DATA[mk];
   const oi = OPS_DATA.months.indexOf(mk);
+  const OK = OPS_DATA.months.slice(0, oi + 1);
   const om = OPS_DATA.metrics;
   const ops = k => (oi >= 0 ? om[k][oi] : null);
   const opsPrev = k => (oi > 0 ? om[k][oi - 1] : null);
+  const opsSeries = k => om[k].slice(0, oi + 1);
+  const exSeries = f => OK.map(k => { const z = extraFor(k); return z ? f(z) : null; });
   const x = extraFor(mk);
   const sw = sameWindow(mk);
-  const prevLabel = oi > 0 ? 'vs ' + OPS_DATA.labels[oi - 1].split(' ')[0] : '';
+  const prevName = oi > 0 ? OPS_DATA.labels[oi - 1].split(' ')[0] : '';
+  const vsPrev = prevName ? 'vs ' + prevName : '';
+  const vsWin = sw ? sw.label : vsPrev;
   const bl = state.backlog;
   const c90 = EXTRA.csat90 && EXTRA.csat90[mk];
   const prevD = state.monthIdx > 0 ? DATA[MONTHS[state.monthIdx - 1].key] : null;
+  const csatKeys = MONTHS.slice(0, state.monthIdx + 1).map(m => m.key);
+  const endBacklog = OK.map(k => { const b = BACKLOG[k]; if (!b || !b.daily || !b.daily.length) return null; return [...b.daily].sort((a, z) => a.date.localeCompare(z.date)).pop().total; });
+  const pts1 = v => v.toFixed(1) + ' pts';
 
-  el('ovMonth').textContent = d ? d.label : '';
+  el('ovMonth') && (el('ovMonth').textContent = d ? d.label : '');
   el('ovNote').textContent = mk === MTD_KEY && sw
-    ? `${d.label.split(' ')[0]} is in progress: figures cover ${sw.label.slice(3).replace(/^\w+/, d.label.split(' ')[0])}, and changes compare them with the same days of ${OPS_DATA.labels[oi - 1].split(' ')[0]}.`
-    : `Figures for the full month of ${d ? d.label : mk}.`;
+    ? `${d.label.split(' ')[0]} is in progress: figures cover ${sw.label.slice(3).replace(/^\w+/, d.label.split(' ')[0])}, and changes compare them with the same days of ${prevName}. Small lines show the last 12 months.`
+    : `Figures for the full month of ${d ? d.label : mk}. Small lines show the last 12 months.`;
 
-  const rows = [
-    { name: 'CSAT', v: d ? d.csat : null, show: d ? d.csat + '%' : '—', sub: d ? `${d.total} ratings` + (c90 && c90.csat != null ? ` · 90-day ${c90.csat}%` : '') : '',
-      target: GOALS.csat, dir: 'ge', tgt: `≥ ${GOALS.csat}%`,
-      chg: d && prevD ? delta(d.csat, prevD.csat, ' pts', false, 1, 'vs ' + prevD.label.split(' ')[0]) : '' },
-    { name: 'First response · median', v: ops('frt'), show: fmtMinutes(ops('frt')), target: T.frtMinutes, dir: 'le', tgt: `≤ ${T.frtMinutes} min`,
-      chg: deltaAs(ops('frt'), sw && sw.frt != null ? sw.frt : opsPrev('frt'), fmtMinSec, { lowerIsBetter: true, label: sw ? sw.label : prevLabel }) },
-    { name: 'Resolution time · median', v: ops('resTime'), show: fmtHours(ops('resTime')), target: T.resolutionHours, dir: 'le', tgt: `≤ ${T.resolutionHours}h`,
-      chg: deltaAs(ops('resTime'), sw && sw.resTime != null ? sw.resTime : opsPrev('resTime'), fmtHoursShort, { lowerIsBetter: true, label: sw ? sw.label : prevLabel }) },
-    { name: 'Resolution time · P90', v: null, show: x && x.resP90 != null ? fmtDur(x.resP90) : '—', sub: '9 in 10 closed cases were faster', tgt: '—', chg: '' },
-    { name: 'Backlog', v: bl ? bl.ending.total : null, show: bl ? String(bl.ending.total) : '—', sub: bl ? 'open and snoozed, ' + fmtDay(bl.ending.date) : '',
-      target: T.backlog, dir: 'le', tgt: `≤ ${T.backlog}`,
-      chg: bl && bl.prevEnding ? delta(bl.ending.total, bl.prevEnding.total, '', true, 0, 'vs end of ' + (bl.prevMonthLabel || '').split(' ')[0]) : '' },
-    { name: 'Reopen rate', v: ops('reopenRate'), show: ops('reopenRate') != null ? ops('reopenRate').toFixed(1) + '%' : '—', sub: 'of new cases',
-      target: T.reopenRate, dir: 'le', tgt: `≤ ${T.reopenRate}%`,
-      chg: deltaAs(ops('reopenRate'), opsPrev('reopenRate'), v => v.toFixed(1) + ' pts', { lowerIsBetter: true, label: prevLabel }) },
-    { name: 'Survey response rate', v: ops('responseRate'), show: ops('responseRate') != null ? ops('responseRate') + '%' : '—',
-      target: T.surveyResponse, dir: 'ge', tgt: `≥ ${T.surveyResponse}%`,
-      chg: deltaAs(ops('responseRate'), opsPrev('responseRate'), v => v.toFixed(1) + ' pts', { label: prevLabel }) },
-    { name: 'Fin · resolved with no human', v: null,
-      show: x && x.finParticipated ? Math.round(x.finOnlyClosed / x.finParticipated * 100) + '%' : '—',
-      sub: x && x.finParticipated ? `${x.finOnlyClosed} of ${x.finParticipated} Fin conversations` : '', tgt: 'not set', chg: '' },
-    { name: 'On-air · first response', v: null, show: x && x.onairFrt != null ? fmtMinutes(x.onairFrt) : '—',
-      sub: x && x.onairCases != null ? `${x.onairCases} on-air case${x.onairCases === 1 ? '' : 's'} · median` : '', tgt: 'not set', chg: '' }
+  const cards = [
+    { name: 'CSAT', v: d ? d.csat : null, show: d ? d.csat + '<small>%</small>' : '—',
+      target: GOALS.csat, dir: 'ge', tgt: `target ≥ ${GOALS.csat}%`,
+      sub: d ? `${d.total} ratings` + (c90 && c90.csat != null ? ` · 90-day ${c90.csat}%` : '') : '',
+      chip: d && prevD ? chip(d.csat, prevD.csat, pts1) : '', vs: prevD ? 'vs ' + prevD.label.split(' ')[0] : '',
+      spark: spark(csatKeys, csatKeys.map(k => DATA[k] ? DATA[k].csat : null), { target: GOALS.csat }) },
+    { name: 'First response', v: ops('frt'), show: fmtMinutes(ops('frt')), target: T.frtMinutes, dir: 'le', tgt: `median · target ≤ ${T.frtMinutes} min`,
+      chip: chip(ops('frt'), sw && sw.frt != null ? sw.frt : opsPrev('frt'), fmtMinSec, { lowerIsBetter: true }), vs: sw && sw.frt != null ? vsWin : vsPrev,
+      spark: spark(OK, opsSeries('frt'), { target: T.frtMinutes }) },
+    { name: 'Resolution time', v: ops('resTime'), show: fmtHours(ops('resTime')), target: T.resolutionHours, dir: 'le', tgt: `median · target ≤ ${T.resolutionHours}h`,
+      chip: chip(ops('resTime'), sw && sw.resTime != null ? sw.resTime : opsPrev('resTime'), fmtHoursShort, { lowerIsBetter: true }), vs: sw && sw.resTime != null ? vsWin : vsPrev,
+      spark: spark(OK, opsSeries('resTime'), { target: T.resolutionHours }) },
+    { name: 'Backlog', v: bl ? bl.ending.total : null, show: bl ? String(bl.ending.total) : '—', target: T.backlog, dir: 'le', tgt: `open and snoozed · target ≤ ${T.backlog}`,
+      chip: bl && bl.prevEnding ? chip(bl.ending.total, bl.prevEnding.total, v => String(v), { lowerIsBetter: true }) : '', vs: bl && bl.prevEnding ? 'vs end of ' + (bl.prevMonthLabel || '').split(' ')[0] : '',
+      spark: spark(OK, endBacklog, { target: T.backlog }) },
+    { name: 'Reopen rate', v: ops('reopenRate'), show: ops('reopenRate') != null ? ops('reopenRate').toFixed(1) + '<small>%</small>' : '—', target: T.reopenRate, dir: 'le', tgt: `of new cases · target ≤ ${T.reopenRate}%`,
+      chip: chip(ops('reopenRate'), opsPrev('reopenRate'), pts1, { lowerIsBetter: true }), vs: vsPrev,
+      spark: spark(OK, opsSeries('reopenRate'), { target: T.reopenRate }) },
+    { name: 'Survey response', v: ops('responseRate'), show: ops('responseRate') != null ? ops('responseRate') + '<small>%</small>' : '—', target: T.surveyResponse, dir: 'ge', tgt: `surveys answered · target ≥ ${T.surveyResponse}%`,
+      chip: chip(ops('responseRate'), opsPrev('responseRate'), pts1), vs: vsPrev,
+      spark: spark(OK, opsSeries('responseRate'), { target: T.surveyResponse }) },
+    { name: 'Resolution · P90', v: null, show: x && x.resP90 != null ? fmtDur(x.resP90) : '—', tgt: 'slow end: 9 in 10 closed cases were faster',
+      chip: x && x.resP90 != null && oi > 0 && extraFor(OPS_DATA.months[oi - 1]) ? chip(x.resP90 / 24, extraFor(OPS_DATA.months[oi - 1]).resP90 / 24, v => (Math.round(v * 10) / 10) + 'd', { lowerIsBetter: true }) : '', vs: vsPrev,
+      spark: spark(OK, exSeries(z => (z.resP90 == null ? null : z.resP90 / 24))) },
+    { name: 'On-air first response', v: null, show: x && x.onairFrt != null ? fmtMinutes(x.onairFrt) : '—',
+      tgt: x && x.onairCases != null ? `${x.onairCases} live-broadcast case${x.onairCases === 1 ? '' : 's'} · median` : 'live broadcasts',
+      chip: '', vs: '', spark: '' }
   ];
-  for (const r of rows) r.st = kpiStatus(r.v, r.target, r.dir);
+  for (const c of cards) c.st = kpiStatus(c.v, c.target, c.dir);
 
-  el('ovTable').innerHTML = `
-    <table class="wtable ovt">
-      <thead><tr><th>Indicator</th><th>Current</th><th>Target</th><th>Status</th><th class="ovt__chg">Change</th></tr></thead>
-      <tbody>${rows.map(r => `<tr>
-        <td>${r.name}${r.sub ? `<span class="ovt__sub">${r.sub}</span>` : ''}</td>
-        <td class="ovt__val">${r.show}</td>
-        <td>${r.tgt}</td>
-        <td>${r.st ? `<span class="ovt__st" style="color:${STATUS[r.st].color()}"><i style="background:${STATUS[r.st].color()}"></i>${STATUS[r.st].text}</span>` : '<span class="fact__sub">—</span>'}</td>
-        <td class="ovt__chg">${r.chg || ''}</td>
-      </tr>`).join('')}</tbody>
-    </table>`;
+  el('ovCards').innerHTML = cards.map(c => `
+    <article class="kpi${c.st ? ' kpi--' + c.st : ''}">
+      <div class="kpi__top">
+        <span class="kpi__label">${c.name}</span>
+        ${c.st ? `<span class="kpi__st"><i></i>${STATUS[c.st].text}</span>` : '<span class="kpi__st kpi__st--none">no target</span>'}
+      </div>
+      <div class="kpi__mid"><span class="kpi__val">${c.show}</span>${c.spark}</div>
+      <div class="kpi__foot">${c.chip}${c.vs ? `<span class="kpi__vs">${c.vs}</span>` : ''}</div>
+      <div class="kpi__tgt">${c.tgt}${c.sub ? ` · ${c.sub}` : ''}</div>
+    </article>`).join('');
 
-  // Plain sentences from the same numbers.
+  // ---- Fin highlight ----
+  if (x && x.finParticipated) {
+    const n = x.finParticipated, solo = x.finOnlyClosed ?? 0, r = Math.round(solo / n * 100);
+    const px = oi > 0 ? extraFor(OPS_DATA.months[oi - 1]) : null;
+    const pr = px && px.finParticipated ? Math.round((px.finOnlyClosed ?? 0) / px.finParticipated * 100) : null;
+    const move = pr == null ? '' : r === pr ? `Same as ${prevName}` : `${r > pr ? 'Up' : 'Down'} ${Math.abs(r - pr)} point${Math.abs(r - pr) === 1 ? '' : 's'} from ${prevName}`;
+    const fcsat = EXTRA.finCsat && EXTRA.finCsat[mk];
+    const dots = Array.from({ length: n }, (_, i) => `<i${i < solo ? ' class="on"' : ''}></i>`).join('');
+    const split = x.finHumanReplied != null && x.finOpenNoHuman != null;
+    el('ovFin').innerHTML = `
+      <div class="ovfin__head"><span class="ovfin__title">Fin AI</span><span class="ovfin__in">in ${Math.round(n / ops('newCases') * 100)}% of new cases</span></div>
+      <p class="ovfin__lead">${solo} of ${n} Fin conversations needed no teammate.</p>
+      <div class="ovfin__big"><span>${r}<small>%</small></span><span class="ovfin__cap">resolved with no human${move ? `<br><em>${move}</em>` : ''}</span></div>
+      <div class="ovfin__dots" aria-hidden="true">${dots}</div>
+      <div class="ovfin__rows">
+        ${split
+          ? `<div><span>Closed with no teammate reply</span><b>${solo}</b></div>
+             <div><span>A teammate replied</span><b>${x.finHumanReplied}</b></div>
+             <div><span>Still open, no reply yet</span><b>${x.finOpenNoHuman}</b></div>`
+          : `<div><span>Handed to the team (Intercom)</span><b>${x.finEscalated ?? '—'}</b></div>
+             <div><span>Marked resolved by Intercom</span><b>${x.finResolved ?? '—'}</b></div>`}
+        <div><span>Fin CSAT</span><b>${fcsat && fcsat.csat != null ? fcsat.csat + '%' : '—'} <small>${fcsat ? fcsat.rated : 0} rating${fcsat && fcsat.rated === 1 ? '' : 's'}</small></b></div>
+      </div>
+      ${split ? '' : `<p class="ovfin__note">Intercom's two labels overlap, so they don't add up to ${n}.</p>`}`;
+  } else {
+    el('ovFin').innerHTML = '<div class="ovfin__head"><span class="ovfin__title">Fin AI</span></div><p class="ovfin__lead">Fin activity for this month is not available yet.</p>';
+  }
+
+  // ---- case volume ----
+  const nv = om.newCases, cl = om.closedConv;
+  const vk = OK.slice(-12), vi0 = OK.length - vk.length;
+  const vmax = Math.max(...vk.map((_, j) => Math.max(nv[vi0 + j] || 0, cl[vi0 + j] || 0)), 1);
+  el('ovVolume').innerHTML = `
+    <div class="panel__head"><h2 class="panel__title">Case volume</h2><span class="panel__note">new and closed · 12 months</span></div>
+    <div class="ovvol__nums">
+      <div><span class="ovvol__n">${ops('newCases') ?? '—'}</span><span class="ovvol__l">new</span>${chip(ops('newCases'), sw && sw.newCases != null ? sw.newCases : opsPrev('newCases'), v => String(v), { neutral: true })}</div>
+      <div><span class="ovvol__n">${ops('closedConv') ?? '—'}</span><span class="ovvol__l">closed</span>${chip(ops('closedConv'), sw && sw.closed != null ? sw.closed : opsPrev('closedConv'), v => String(v), { neutral: true })}</div>
+    </div>
+    <div class="ovvol__bars">${vk.map((k, j) => {
+      const a = nv[vi0 + j] || 0, b = cl[vi0 + j] || 0;
+      return `<div class="ovvol__col${k === MTD_KEY ? ' ovvol__col--mtd' : ''}${k === mk ? ' ovvol__col--cur' : ''}" title="${OPS_DATA.labels[vi0 + j]}: ${a} new, ${b} closed">
+        <i class="n" style="height:${(a / vmax * 100).toFixed(1)}%"></i><i class="c" style="height:${(b / vmax * 100).toFixed(1)}%"></i>
+        <span>${OPS_DATA.labels[vi0 + j].slice(0, 1)}</span></div>`;
+    }).join('')}</div>
+    <div class="ovvol__key"><span><i class="n"></i>New</span><span><i class="c"></i>Closed</span>${sw ? `<span class="ovvol__mtd">${vsWin.replace('vs ', 'changes vs ')}</span>` : ''}</div>`;
+
+  // ---- backlog age ----
+  const ag = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === mk).pop();
+  if (ag && ag.total) {
+    const young = ag.total - ag.over7, mid = ag.over7 - ag.over30, old = ag.over30;
+    const w = v => (v / ag.total * 100).toFixed(1) + '%';
+    el('ovAge').innerHTML = `
+      <div class="panel__head"><h2 class="panel__title">Backlog age</h2><span class="panel__note">${fmtDay(ag.date)}</span></div>
+      <div class="ovage__big"><span>${ag.medianAge}<small> days</small></span><span class="ovage__cap">median age of ${ag.total} open and snoozed cases</span></div>
+      <div class="ovage__bar"><i class="y" style="width:${w(young)}"></i><i class="m" style="width:${w(mid)}"></i><i class="o" style="width:${w(old)}"></i></div>
+      <div class="ovage__rows">
+        <div><span><i class="y"></i>Up to 7 days</span><b>${young}</b></div>
+        <div><span><i class="m"></i>8 to 30 days</span><b>${mid}</b></div>
+        <div><span><i class="o"></i>Older than 30 days</span><b>${old}</b></div>
+        <div><span>Waiting on a Jira ticket</span><b>${ag.jira}</b></div>
+      </div>`;
+  } else {
+    el('ovAge').innerHTML = '<div class="panel__head"><h2 class="panel__title">Backlog age</h2></div><p class="remarks-empty">Daily age checks started on Dec 20, 2026.</p>';
+  }
+
+  // ---- plain sentences from the same numbers ----
   const good = [], bad = [];
-  const by = n => rows.find(r => r.name.startsWith(n));
-  const csat = by('CSAT'), frt = by('First response'), res = by('Resolution time · median'),
-        blr = by('Backlog'), ro = by('Reopen'), sv = by('Survey');
-  if (csat.st === 'ok') good.push(`CSAT is ${csat.show} from ${d.total} ratings, above the ${GOALS.csat}% target` + (c90 && c90.csat != null ? `; the 90-day CSAT is ${c90.csat}%.` : '.'));
-  else if (csat.st) bad.push(`CSAT is ${csat.show} from ${d.total} ratings, below the ${GOALS.csat}% target.`);
+  const by = nm => cards.find(c => c.name === nm);
+  const csat = by('CSAT'), frt = by('First response'), res = by('Resolution time'),
+        blr = by('Backlog'), ro = by('Reopen rate'), sv = by('Survey response');
+  const strip = s => String(s).replace(/<[^>]+>/g, '');
+  if (csat.st === 'ok') good.push(`CSAT is ${strip(csat.show)} from ${d.total} ratings, above the ${GOALS.csat}% target` + (c90 && c90.csat != null ? `; the 90-day CSAT is ${c90.csat}%.` : '.'));
+  else if (csat.st) bad.push(`CSAT is ${strip(csat.show)} from ${d.total} ratings, below the ${GOALS.csat}% target.`);
   if (frt.st === 'ok') good.push(`Median first response is ${frt.show}, under the ${T.frtMinutes}-minute target.`);
   else if (frt.st) bad.push(`Median first response is ${frt.show}, above the ${T.frtMinutes}-minute target.`);
   if (res.st === 'ok') good.push(`Median resolution time is ${res.show}, within the ${T.resolutionHours}-hour target.`);
@@ -896,16 +1006,15 @@ function renderOverview() {
   if (blr.st === 'ok') good.push(`Backlog is ${blr.show} cases, within the target of ${T.backlog}.`);
   else if (blr.st) bad.push(`Backlog is ${blr.show} cases, ${blr.v - T.backlog} over the target of ${T.backlog}` +
     (bl && bl.prevEnding ? `, up from ${bl.prevEnding.total} at the end of ${(bl.prevMonthLabel || '').split(' ')[0]}.` : '.'));
-  if (ro.st === 'ok') good.push(`Reopen rate is ${ro.show}, within the ${T.reopenRate}% target.`);
-  else if (ro.st) bad.push(`Reopen rate is ${ro.show}, ${(ro.v - T.reopenRate).toFixed(1)} points over the ${T.reopenRate}% target.`);
-  if (sv.st === 'ok') good.push(`${sv.show} of surveys were answered, above the ${T.surveyResponse}% target.`);
-  else if (sv.st) bad.push(`${sv.show} of surveys were answered, ${(T.surveyResponse - sv.v).toFixed(1)} points under the ${T.surveyResponse}% target.`);
+  if (ro.st === 'ok') good.push(`Reopen rate is ${strip(ro.show)}, within the ${T.reopenRate}% target.`);
+  else if (ro.st) bad.push(`Reopen rate is ${strip(ro.show)}, ${(ro.v - T.reopenRate).toFixed(1)} points over the ${T.reopenRate}% target.`);
+  if (sv.st === 'ok') good.push(`${strip(sv.show)} of surveys were answered, above the ${T.surveyResponse}% target.`);
+  else if (sv.st) bad.push(`${strip(sv.show)} of surveys were answered, ${(T.surveyResponse - sv.v).toFixed(1)} points under the ${T.surveyResponse}% target.`);
   if (x && x.onairCases) {
     const line = `${x.onairCases} on-air case${x.onairCases === 1 ? '' : 's'}, with a median first response of ${fmtMinutes(x.onairFrt)}.`;
     (x.onairFrt != null && x.onairFrt <= T.frtMinutes ? good : bad).push(line);
   }
   if (x && x.resP90 != null && x.resP90 > 7 * 24) bad.push(`P90 resolution is ${fmtDur(x.resP90)}: the slowest 1 in 10 closed cases took longer than that.`);
-  const ag = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === mk).pop();
   if (ag && ag.over30) bad.push(`${ag.over30} open case${ag.over30 === 1 ? ' is' : 's are'} older than 30 days, and ${ag.jira} wait on a Jira ticket.`);
 
   el('ovGood').innerHTML = (good.length ? good : ['Nothing on target this month yet.']).map(t => `<li><span>${t}</span></li>`).join('');
