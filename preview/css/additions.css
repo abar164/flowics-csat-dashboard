@@ -29,6 +29,15 @@
 @media (max-width: 1180px) {
   .tiles:not(.tiles--kpi) > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+@media (max-width: 1100px) {
+  /* tablet: the CSAT figure gets its own row and the five facts sit in one line under it */
+  .hero:has(.facts) > .hero__fig { flex: 1 1 100%; max-width: none; }
+  .hero__meta { flex-wrap: wrap; gap: 8px 14px; }
+  .facts { min-width: 0; padding-top: 0; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 22px 24px; }
+}
+@media (max-width: 860px) {
+  .abar { grid-template-columns: 150px minmax(0, 1fr) 52px 40px 34px; }
+}
 @media (max-width: 720px) {
   .hero > .hero__fig, .hero > .facts, .hero > .hero__side { flex: 1 1 100%; }
   .hero__meta { flex-wrap: wrap; gap: 8px 14px; }
