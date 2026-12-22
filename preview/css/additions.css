@@ -28,6 +28,9 @@
 .hero__meta { flex-wrap: wrap; gap: 8px 14px; }
 .hero__meta > * { white-space: nowrap; }
 
+/* grid columns may shrink below their content; wide tables scroll inside */
+.cols > * { min-width: 0; }
+
 /* ---------- tablet and phone ---------- */
 /* Two-column tiles: an odd last tile spans the row instead of leaving an empty cell. */
 @media (max-width: 1180px) {
