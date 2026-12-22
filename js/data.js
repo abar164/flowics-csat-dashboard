@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      8.06
+      8.28
     ],
     "newCases": [
       201,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      89
+      90
     ],
     "resRate": [
       1,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      54
+      55
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      31.5
+      30.9
     ],
     "csatScore": [
       91.7,
@@ -8832,6 +8832,12 @@ export const BACKLOG = {
         "open": 19,
         "snoozed": 3,
         "total": 22
+      },
+      {
+        "date": "2026-12-21",
+        "open": 20,
+        "snoozed": 4,
+        "total": 24
       }
     ],
     "categories": {
@@ -9734,6 +9740,56 @@ export const BACKLOG = {
           1,
           1
         ]
+      ],
+      "2026-12-21": [
+        [
+          "Technical Issue / Suspected Bug",
+          10,
+          10,
+          0
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          3,
+          0
+        ],
+        [
+          "Integrations / API",
+          6,
+          3,
+          3
+        ],
+        [
+          "Account / Access",
+          1,
+          1,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          3,
+          2,
+          1
+        ]
       ]
     }
   }
@@ -9745,7 +9801,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-21T23:47:02.646Z",
+  "generatedAt": "2026-12-22T07:01:00.251Z",
   "months": {
     "2026-12": {
       "finParticipated": 37,
@@ -9753,14 +9809,14 @@ export const OPS_EXTRA = {
       "finEscalated": 15,
       "finOnlyClosed": 10,
       "frtP90": 24.47,
-      "resP90": 252.64,
+      "resP90": 241.25,
       "onairCases": 3,
       "onairFrt": 1.02,
       "reasons": {
-        "Sin clasificar (abierto)": 18,
-        "How-to / Question": 31,
-        "Not working": 11,
+        "Sin clasificar (abierto)": 17,
+        "Not working": 12,
         "Other / Unknown": 4,
+        "How-to / Question": 31,
         "Resuelto por Fin": 4,
         "Feature request": 4,
         "Data discrepancy": 1,
@@ -9785,7 +9841,7 @@ export const OPS_EXTRA = {
         },
         {
           "name": "Shivani Kundra",
-          "closed": 14,
+          "closed": 15,
           "assigned": 13,
           "frtMin": 3.72
         }
@@ -9798,8 +9854,8 @@ export const OPS_EXTRA = {
         "resTime": 16.1,
         "surveys": 85
       },
-      "periodDays": 20.8,
-      "updatedAt": "2026-12-21T23:31:18.336Z"
+      "periodDays": 21.1,
+      "updatedAt": "2026-12-22T06:30:02.179Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -10548,6 +10604,16 @@ export const OPS_EXTRA = {
       "over30": 2,
       "jira": 5,
       "medianAge": 7.3
+    },
+    {
+      "date": "2026-12-21",
+      "total": 23,
+      "open": 19,
+      "snoozed": 4,
+      "over7": 13,
+      "over30": 2,
+      "jira": 5,
+      "medianAge": 7.7
     }
   ],
   "csat90": {
@@ -10648,10 +10714,10 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-09-23",
-      "to": "2026-12-21",
-      "rated": 118,
-      "csat": 99.2
+      "from": "2026-09-24",
+      "to": "2026-12-22",
+      "rated": 117,
+      "csat": 99.1
     }
   },
   "finCsat": {
