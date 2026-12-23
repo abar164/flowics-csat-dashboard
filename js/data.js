@@ -132,7 +132,7 @@ export const OPS_DATA = {
       5.83,
       3.8,
       2.73,
-      2.53
+      2.62
     ],
     "resTime": [
       5.77,
@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      8.28
+      9.21
     ],
     "newCases": [
       201,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      92
+      96
     ],
     "closedConv": [
       210,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      90
+      96
     ],
     "resRate": [
       1,
@@ -227,7 +227,7 @@ export const OPS_DATA = {
       30,
       29,
       18,
-      16
+      17
     ],
     "chat": [
       160,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      76
+      79
     ],
     "reopened": [
       45,
@@ -265,7 +265,7 @@ export const OPS_DATA = {
       44,
       54,
       26,
-      21
+      23
     ],
     "workload": [
       246,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      113
+      119
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      22.83
+      23.96
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      82.6
+      82.3
     ],
     "surveysSent": [
       150,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      55
+      59
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      30.9
+      28.8
     ],
     "csatScore": [
       91.7,
@@ -8838,6 +8838,12 @@ export const BACKLOG = {
         "open": 20,
         "snoozed": 4,
         "total": 24
+      },
+      {
+        "date": "2026-12-22",
+        "open": 14,
+        "snoozed": 7,
+        "total": 21
       }
     ],
     "categories": {
@@ -9790,6 +9796,56 @@ export const BACKLOG = {
           2,
           1
         ]
+      ],
+      "2026-12-22": [
+        [
+          "Technical Issue / Suspected Bug",
+          9,
+          7,
+          2
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          3,
+          0
+        ],
+        [
+          "Integrations / API",
+          5,
+          1,
+          4
+        ],
+        [
+          "Account / Access",
+          1,
+          1,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          0,
+          1
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          2,
+          2,
+          0
+        ]
       ]
     }
   }
@@ -9801,61 +9857,61 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-22T07:01:00.251Z",
+  "generatedAt": "2026-12-23T07:01:07.874Z",
   "months": {
     "2026-12": {
-      "finParticipated": 37,
-      "finResolved": 21,
+      "finParticipated": 39,
+      "finResolved": 23,
       "finEscalated": 15,
       "finOnlyClosed": 10,
       "frtP90": 24.47,
       "resP90": 241.25,
-      "onairCases": 3,
-      "onairFrt": 1.02,
+      "onairCases": 2,
+      "onairFrt": 0.65,
       "reasons": {
-        "Sin clasificar (abierto)": 17,
-        "Not working": 12,
+        "Sin clasificar (abierto)": 14,
+        "How-to / Question": 34,
+        "Bug confirmed": 5,
+        "Configuration": 6,
         "Other / Unknown": 4,
-        "How-to / Question": 31,
+        "Not working": 14,
         "Resuelto por Fin": 4,
         "Feature request": 4,
         "Data discrepancy": 1,
         "Spam": 3,
-        "Bug confirmed": 4,
         "Access / Permissions": 6,
-        "Performance / Latency": 1,
-        "Configuration": 5
+        "Performance / Latency": 1
       },
       "agents": [
         {
           "name": "Emilio Ferraez",
-          "closed": 37,
-          "assigned": 41,
-          "frtMin": 3.92
+          "closed": 40,
+          "assigned": 42,
+          "frtMin": 3.61
         },
         {
           "name": "Alejandro Mendoza",
-          "closed": 33,
+          "closed": 34,
           "assigned": 23,
           "frtMin": 0.88
         },
         {
           "name": "Shivani Kundra",
-          "closed": 15,
-          "assigned": 13,
-          "frtMin": 3.72
+          "closed": 17,
+          "assigned": 14,
+          "frtMin": 3.81
         }
       ],
-      "newCases": 92,
+      "newCases": 96,
       "prevMtd": {
-        "newCases": 110,
-        "closed": 137,
-        "frt": 2.58,
-        "resTime": 16.1,
-        "surveys": 85
+        "newCases": 113,
+        "closed": 139,
+        "frt": 2.47,
+        "resTime": 16.07,
+        "surveys": 87
       },
-      "periodDays": 21.1,
-      "updatedAt": "2026-12-22T06:30:02.179Z"
+      "periodDays": 22.1,
+      "updatedAt": "2026-12-23T06:30:02.002Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -10614,6 +10670,16 @@ export const OPS_EXTRA = {
       "over30": 2,
       "jira": 5,
       "medianAge": 7.7
+    },
+    {
+      "date": "2026-12-22",
+      "total": 21,
+      "open": 14,
+      "snoozed": 7,
+      "over7": 12,
+      "over30": 2,
+      "jira": 7,
+      "medianAge": 10.8
     }
   ],
   "csat90": {
@@ -10714,8 +10780,8 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-09-24",
-      "to": "2026-12-22",
+      "from": "2026-09-25",
+      "to": "2026-12-23",
       "rated": 117,
       "csat": 99.1
     }
