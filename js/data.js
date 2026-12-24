@@ -132,7 +132,7 @@ export const OPS_DATA = {
       5.83,
       3.8,
       2.73,
-      2.62
+      2.68
     ],
     "resTime": [
       5.77,
@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      9.21
+      10.43
     ],
     "newCases": [
       201,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      96
+      99
     ],
     "closedConv": [
       210,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      96
+      99
     ],
     "resRate": [
       1,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      79
+      82
     ],
     "reopened": [
       45,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      119
+      122
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      23.96
+      23.23
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      82.3
+      82.8
     ],
     "surveysSent": [
       150,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      59
+      62
     ],
     "convRated": [
       48,
@@ -360,7 +360,7 @@ export const OPS_DATA = {
       34,
       50,
       42,
-      17
+      20
     ],
     "responseRate": [
       32,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      28.8
+      32.3
     ],
     "csatScore": [
       91.7,
@@ -2146,24 +2146,24 @@ export const DATA = {
   },
   "2026-12": {
     "label": "Dec 2026",
-    "total": 17,
-    "positive": 17,
+    "total": 20,
+    "positive": 20,
     "negative": 0,
     "fin": 0,
-    "avg": 4.82,
+    "avg": 4.8,
     "csat": 100,
     "agents": [
       {
         "name": "Alejandro Mendoza",
-        "total": 4,
+        "total": 6,
         "csat": 100,
-        "avg": 4.75
+        "avg": 4.67
       },
       {
         "name": "Emilio Ferraez",
-        "total": 8,
+        "total": 9,
         "csat": 100,
-        "avg": 4.88
+        "avg": 4.89
       },
       {
         "name": "Shivani Kundra",
@@ -2173,8 +2173,8 @@ export const DATA = {
       }
     ],
     "ratings": {
-      "Amazing": 14,
-      "Great": 3
+      "Amazing": 16,
+      "Great": 4
     },
     "remarks": [
       {
@@ -8844,6 +8844,12 @@ export const BACKLOG = {
         "open": 14,
         "snoozed": 7,
         "total": 21
+      },
+      {
+        "date": "2026-12-23",
+        "open": 15,
+        "snoozed": 5,
+        "total": 20
       }
     ],
     "categories": {
@@ -9846,6 +9852,56 @@ export const BACKLOG = {
           2,
           0
         ]
+      ],
+      "2026-12-23": [
+        [
+          "Technical Issue / Suspected Bug",
+          7,
+          6,
+          1
+        ],
+        [
+          "How-to / Configuration",
+          5,
+          5,
+          0
+        ],
+        [
+          "Integrations / API",
+          4,
+          1,
+          3
+        ],
+        [
+          "Account / Access",
+          1,
+          1,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          0,
+          1
+        ],
+        [
+          "Feature Request",
+          1,
+          1,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          1,
+          1,
+          0
+        ]
       ]
     }
   }
@@ -9857,24 +9913,24 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-23T07:01:07.874Z",
+  "generatedAt": "2026-12-24T07:00:56.035Z",
   "months": {
     "2026-12": {
-      "finParticipated": 39,
-      "finResolved": 23,
-      "finEscalated": 15,
+      "finParticipated": 42,
+      "finResolved": 25,
+      "finEscalated": 16,
       "finOnlyClosed": 10,
-      "frtP90": 24.47,
+      "frtP90": 53.68,
       "resP90": 241.25,
       "onairCases": 2,
       "onairFrt": 0.65,
       "reasons": {
-        "Sin clasificar (abierto)": 14,
-        "How-to / Question": 34,
+        "How-to / Question": 36,
+        "Sin clasificar (abierto)": 13,
+        "Other / Unknown": 5,
+        "Not working": 15,
         "Bug confirmed": 5,
         "Configuration": 6,
-        "Other / Unknown": 4,
-        "Not working": 14,
         "Resuelto por Fin": 4,
         "Feature request": 4,
         "Data discrepancy": 1,
@@ -9886,32 +9942,32 @@ export const OPS_EXTRA = {
         {
           "name": "Emilio Ferraez",
           "closed": 40,
-          "assigned": 42,
+          "assigned": 44,
           "frtMin": 3.61
         },
         {
           "name": "Alejandro Mendoza",
-          "closed": 34,
+          "closed": 37,
           "assigned": 23,
           "frtMin": 0.88
         },
         {
           "name": "Shivani Kundra",
-          "closed": 17,
-          "assigned": 14,
-          "frtMin": 3.81
+          "closed": 18,
+          "assigned": 15,
+          "frtMin": 3.9
         }
       ],
-      "newCases": 96,
+      "newCases": 99,
       "prevMtd": {
-        "newCases": 113,
-        "closed": 139,
+        "newCases": 115,
+        "closed": 142,
         "frt": 2.47,
-        "resTime": 16.07,
-        "surveys": 87
+        "resTime": 16.08,
+        "surveys": 90
       },
-      "periodDays": 22.1,
-      "updatedAt": "2026-12-23T06:30:02.002Z"
+      "periodDays": 23.1,
+      "updatedAt": "2026-12-24T06:30:02.717Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -10680,6 +10736,16 @@ export const OPS_EXTRA = {
       "over30": 2,
       "jira": 7,
       "medianAge": 10.8
+    },
+    {
+      "date": "2026-12-23",
+      "total": 19,
+      "open": 14,
+      "snoozed": 5,
+      "over7": 11,
+      "over30": 2,
+      "jira": 6,
+      "medianAge": 11.8
     }
   ],
   "csat90": {
@@ -10780,9 +10846,9 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-09-25",
-      "to": "2026-12-23",
-      "rated": 117,
+      "from": "2026-09-26",
+      "to": "2026-12-24",
+      "rated": 116,
       "csat": 99.1
     }
   },
