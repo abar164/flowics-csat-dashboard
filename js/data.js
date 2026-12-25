@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      10.43
+      11.43
     ],
     "newCases": [
       201,
@@ -170,7 +170,7 @@ export const OPS_DATA = {
       168,
       248,
       157,
-      99
+      100
     ],
     "closedConv": [
       210,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      99
+      103
     ],
     "resRate": [
       1,
@@ -246,7 +246,7 @@ export const OPS_DATA = {
       138,
       219,
       139,
-      82
+      83
     ],
     "reopened": [
       45,
@@ -265,7 +265,7 @@ export const OPS_DATA = {
       44,
       54,
       26,
-      23
+      24
     ],
     "workload": [
       246,
@@ -284,7 +284,7 @@ export const OPS_DATA = {
       212,
       302,
       183,
-      122
+      124
     ],
     "reopenRate": [
       22.39,
@@ -303,7 +303,7 @@ export const OPS_DATA = {
       26.19,
       21.77,
       16.56,
-      23.23
+      24
     ],
     "chatPct": [
       79.6,
@@ -322,7 +322,7 @@ export const OPS_DATA = {
       82.1,
       88.3,
       88.5,
-      82.8
+      83
     ],
     "surveysSent": [
       150,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      62
+      64
     ],
     "convRated": [
       48,
@@ -360,7 +360,7 @@ export const OPS_DATA = {
       34,
       50,
       42,
-      20
+      21
     ],
     "responseRate": [
       32,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      32.3
+      32.8
     ],
     "csatScore": [
       91.7,
@@ -2146,11 +2146,11 @@ export const DATA = {
   },
   "2026-12": {
     "label": "Dec 2026",
-    "total": 20,
-    "positive": 20,
+    "total": 21,
+    "positive": 21,
     "negative": 0,
     "fin": 0,
-    "avg": 4.8,
+    "avg": 4.76,
     "csat": 100,
     "agents": [
       {
@@ -2167,14 +2167,14 @@ export const DATA = {
       },
       {
         "name": "Shivani Kundra",
-        "total": 5,
+        "total": 6,
         "csat": 100,
-        "avg": 4.8
+        "avg": 4.67
       }
     ],
     "ratings": {
       "Amazing": 16,
-      "Great": 4
+      "Great": 5
     },
     "remarks": [
       {
@@ -8850,6 +8850,12 @@ export const BACKLOG = {
         "open": 15,
         "snoozed": 5,
         "total": 20
+      },
+      {
+        "date": "2026-12-24",
+        "open": 9,
+        "snoozed": 7,
+        "total": 16
       }
     ],
     "categories": {
@@ -9902,6 +9908,56 @@ export const BACKLOG = {
           1,
           0
         ]
+      ],
+      "2026-12-24": [
+        [
+          "Technical Issue / Suspected Bug",
+          6,
+          4,
+          2
+        ],
+        [
+          "How-to / Configuration",
+          3,
+          3,
+          0
+        ],
+        [
+          "Integrations / API",
+          6,
+          2,
+          4
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          0,
+          0,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          1,
+          0,
+          1
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
       ]
     }
   }
@@ -9913,23 +9969,24 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-24T07:00:56.035Z",
+  "generatedAt": "2026-12-25T07:01:11.899Z",
   "months": {
     "2026-12": {
-      "finParticipated": 42,
+      "finParticipated": 43,
       "finResolved": 25,
-      "finEscalated": 16,
+      "finEscalated": 17,
       "finOnlyClosed": 10,
-      "frtP90": 53.68,
+      "frtP90": 55.33,
       "resP90": 241.25,
       "onairCases": 2,
       "onairFrt": 0.65,
       "reasons": {
-        "How-to / Question": 36,
-        "Sin clasificar (abierto)": 13,
+        "Sin clasificar (abierto)": 11,
+        "How-to / Question": 38,
+        "Bug confirmed": 5,
+        "User Error": 1,
         "Other / Unknown": 5,
         "Not working": 15,
-        "Bug confirmed": 5,
         "Configuration": 6,
         "Resuelto por Fin": 4,
         "Feature request": 4,
@@ -9941,33 +9998,33 @@ export const OPS_EXTRA = {
       "agents": [
         {
           "name": "Emilio Ferraez",
-          "closed": 40,
-          "assigned": 44,
-          "frtMin": 3.61
+          "closed": 41,
+          "assigned": 45,
+          "frtMin": 3.3
         },
         {
           "name": "Alejandro Mendoza",
-          "closed": 37,
+          "closed": 36,
           "assigned": 23,
           "frtMin": 0.88
         },
         {
           "name": "Shivani Kundra",
-          "closed": 18,
-          "assigned": 15,
-          "frtMin": 3.9
+          "closed": 22,
+          "assigned": 16,
+          "frtMin": 5.13
         }
       ],
-      "newCases": 99,
+      "newCases": 100,
       "prevMtd": {
-        "newCases": 115,
-        "closed": 142,
-        "frt": 2.47,
-        "resTime": 16.08,
-        "surveys": 90
+        "newCases": 122,
+        "closed": 150,
+        "frt": 2.42,
+        "resTime": 15.13,
+        "surveys": 96
       },
-      "periodDays": 23.1,
-      "updatedAt": "2026-12-24T06:30:02.717Z"
+      "periodDays": 24.1,
+      "updatedAt": "2026-12-25T06:30:02.377Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -10746,6 +10803,16 @@ export const OPS_EXTRA = {
       "over30": 2,
       "jira": 6,
       "medianAge": 11.8
+    },
+    {
+      "date": "2026-12-24",
+      "total": 16,
+      "open": 9,
+      "snoozed": 7,
+      "over7": 11,
+      "over30": 2,
+      "jira": 6,
+      "medianAge": 13.3
     }
   ],
   "csat90": {
@@ -10846,9 +10913,9 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-09-26",
-      "to": "2026-12-24",
-      "rated": 116,
+      "from": "2026-09-27",
+      "to": "2026-12-25",
+      "rated": 117,
       "csat": 99.1
     }
   },
