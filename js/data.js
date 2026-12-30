@@ -10202,13 +10202,15 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-29T07:01:08.908Z",
+  "generatedAt": "2026-12-30T04:37:14.808Z",
   "months": {
     "2026-12": {
       "finParticipated": 46,
       "finResolved": 25,
       "finEscalated": 20,
       "finOnlyClosed": 10,
+      "finResolvedNoHuman": 10,
+      "finHumanReplied": 37,
       "frtP90": 59.83,
       "resP90": 241.25,
       "onairCases": 2,
@@ -10264,6 +10266,8 @@ export const OPS_EXTRA = {
       "finResolved": 33,
       "finEscalated": 36,
       "finOnlyClosed": 21,
+      "finResolvedNoHuman": 17,
+      "finHumanReplied": 54,
       "frtP90": 48.2,
       "resP90": 282.16,
       "onairCases": 11,
@@ -10322,6 +10326,8 @@ export const OPS_EXTRA = {
       "finResolved": 59,
       "finEscalated": 25,
       "finOnlyClosed": 25,
+      "finResolvedNoHuman": 24,
+      "finHumanReplied": 60,
       "frtP90": 82.67,
       "resP90": 85.13,
       "onairCases": 0,
@@ -10366,6 +10372,8 @@ export const OPS_EXTRA = {
       "finResolved": 104,
       "finEscalated": 33,
       "finOnlyClosed": 38,
+      "finResolvedNoHuman": 29,
+      "finHumanReplied": 117,
       "frtP90": 22.47,
       "resP90": 62.86,
       "onairCases": 0,
@@ -10414,6 +10422,8 @@ export const OPS_EXTRA = {
       "finResolved": 104,
       "finEscalated": 32,
       "finOnlyClosed": 53,
+      "finResolvedNoHuman": 49,
+      "finHumanReplied": 88,
       "frtP90": 179.78,
       "resP90": 40.22,
       "onairCases": 0,
@@ -10453,6 +10463,8 @@ export const OPS_EXTRA = {
       "finResolved": 94,
       "finEscalated": 23,
       "finOnlyClosed": 23,
+      "finResolvedNoHuman": 23,
+      "finHumanReplied": 99,
       "frtP90": 25.02,
       "resP90": 29.78,
       "onairCases": 0,
@@ -10493,6 +10505,8 @@ export const OPS_EXTRA = {
       "finResolved": 49,
       "finEscalated": 14,
       "finOnlyClosed": 12,
+      "finResolvedNoHuman": 11,
+      "finHumanReplied": 52,
       "frtP90": 22.42,
       "resP90": 28.83,
       "onairCases": 0,
@@ -10532,6 +10546,8 @@ export const OPS_EXTRA = {
       "finResolved": 66,
       "finEscalated": 23,
       "finOnlyClosed": 13,
+      "finResolvedNoHuman": 13,
+      "finHumanReplied": 81,
       "frtP90": 39.32,
       "resP90": 46.11,
       "onairCases": 0,
@@ -10570,6 +10586,8 @@ export const OPS_EXTRA = {
       "finResolved": 69,
       "finEscalated": 26,
       "finOnlyClosed": 22,
+      "finResolvedNoHuman": 20,
+      "finHumanReplied": 92,
       "frtP90": 91.57,
       "resP90": 32.72,
       "onairCases": 0,
@@ -10609,6 +10627,8 @@ export const OPS_EXTRA = {
       "finResolved": 76,
       "finEscalated": 31,
       "finOnlyClosed": 25,
+      "finResolvedNoHuman": 24,
+      "finHumanReplied": 105,
       "frtP90": 37.48,
       "resP90": 30.97,
       "onairCases": 0,
@@ -10654,6 +10674,8 @@ export const OPS_EXTRA = {
       "finResolved": 79,
       "finEscalated": 61,
       "finOnlyClosed": 44,
+      "finResolvedNoHuman": 41,
+      "finHumanReplied": 101,
       "frtP90": 113.53,
       "resP90": 185.42,
       "onairCases": 0,
@@ -10712,6 +10734,8 @@ export const OPS_EXTRA = {
       "finResolved": 56,
       "finEscalated": 30,
       "finOnlyClosed": 77,
+      "finResolvedNoHuman": 28,
+      "finHumanReplied": 60,
       "frtP90": 70.03,
       "resP90": 127.49,
       "onairCases": 0,
@@ -10769,6 +10793,8 @@ export const OPS_EXTRA = {
       "finResolved": 65,
       "finEscalated": 56,
       "finOnlyClosed": 22,
+      "finResolvedNoHuman": 22,
+      "finHumanReplied": 100,
       "frtP90": 139.32,
       "resP90": 156.74,
       "onairCases": 0,
@@ -10818,6 +10844,8 @@ export const OPS_EXTRA = {
       "finResolved": 63,
       "finEscalated": 28,
       "finOnlyClosed": 40,
+      "finResolvedNoHuman": 18,
+      "finHumanReplied": 75,
       "frtP90": 55.88,
       "resP90": 59.42,
       "onairCases": 0,
@@ -10865,6 +10893,8 @@ export const OPS_EXTRA = {
       "finResolved": 84,
       "finEscalated": 24,
       "finOnlyClosed": 32,
+      "finResolvedNoHuman": 32,
+      "finHumanReplied": 77,
       "frtP90": 49.68,
       "resP90": 56.05,
       "onairCases": 0,
@@ -10915,6 +10945,8 @@ export const OPS_EXTRA = {
       "finResolved": 90,
       "finEscalated": 27,
       "finOnlyClosed": 42,
+      "finResolvedNoHuman": 40,
+      "finHumanReplied": 79,
       "frtP90": 132.7,
       "resP90": 78.63,
       "onairCases": 0,
@@ -10962,6 +10994,8 @@ export const OPS_EXTRA = {
       "finResolved": 52,
       "finEscalated": 21,
       "finOnlyClosed": 14,
+      "finResolvedNoHuman": 13,
+      "finHumanReplied": 70,
       "frtP90": 50.3,
       "resP90": 25.95,
       "onairCases": 0,
@@ -11186,10 +11220,10 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-10-01",
-      "to": "2026-12-29",
-      "rated": 115,
-      "csat": 98.3
+      "from": "2026-10-02",
+      "to": "2026-12-30",
+      "rated": 113,
+      "csat": 98.2
     }
   },
   "finCsat": {
@@ -11261,5 +11295,169 @@ export const OPS_EXTRA = {
       "rated": 0,
       "csat": null
     }
-  }
+  },
+  "finWeekly": [
+    {
+      "week": "2026-08-31",
+      "end": "2026-09-06",
+      "n": 19,
+      "resolved": 7,
+      "human": 12,
+      "escalated": 5,
+      "complete": true
+    },
+    {
+      "week": "2026-09-07",
+      "end": "2026-09-13",
+      "n": 25,
+      "resolved": 7,
+      "human": 18,
+      "escalated": 10,
+      "complete": true
+    },
+    {
+      "week": "2026-09-14",
+      "end": "2026-09-20",
+      "n": 10,
+      "resolved": 4,
+      "human": 6,
+      "escalated": 3,
+      "complete": true
+    },
+    {
+      "week": "2026-09-21",
+      "end": "2026-09-27",
+      "n": 73,
+      "resolved": 9,
+      "human": 15,
+      "escalated": 5,
+      "complete": true
+    },
+    {
+      "week": "2026-09-28",
+      "end": "2026-10-04",
+      "n": 21,
+      "resolved": 6,
+      "human": 15,
+      "escalated": 9,
+      "complete": true
+    },
+    {
+      "week": "2026-10-05",
+      "end": "2026-10-11",
+      "n": 22,
+      "resolved": 5,
+      "human": 16,
+      "escalated": 6,
+      "complete": true
+    },
+    {
+      "week": "2026-10-12",
+      "end": "2026-10-18",
+      "n": 42,
+      "resolved": 13,
+      "human": 29,
+      "escalated": 20,
+      "complete": true
+    },
+    {
+      "week": "2026-10-19",
+      "end": "2026-10-25",
+      "n": 49,
+      "resolved": 14,
+      "human": 33,
+      "escalated": 22,
+      "complete": true
+    },
+    {
+      "week": "2026-10-26",
+      "end": "2026-11-01",
+      "n": 27,
+      "resolved": 5,
+      "human": 22,
+      "escalated": 15,
+      "complete": true
+    },
+    {
+      "week": "2026-11-02",
+      "end": "2026-11-08",
+      "n": 12,
+      "resolved": 5,
+      "human": 7,
+      "escalated": 6,
+      "complete": true
+    },
+    {
+      "week": "2026-11-09",
+      "end": "2026-11-15",
+      "n": 21,
+      "resolved": 6,
+      "human": 12,
+      "escalated": 4,
+      "complete": true
+    },
+    {
+      "week": "2026-11-16",
+      "end": "2026-11-22",
+      "n": 16,
+      "resolved": 2,
+      "human": 13,
+      "escalated": 9,
+      "complete": true
+    },
+    {
+      "week": "2026-11-23",
+      "end": "2026-11-29",
+      "n": 15,
+      "resolved": 4,
+      "human": 11,
+      "escalated": 10,
+      "complete": true
+    },
+    {
+      "week": "2026-11-30",
+      "end": "2026-12-06",
+      "n": 20,
+      "resolved": 4,
+      "human": 16,
+      "escalated": 10,
+      "complete": true
+    },
+    {
+      "week": "2026-12-07",
+      "end": "2026-12-13",
+      "n": 14,
+      "resolved": 4,
+      "human": 10,
+      "escalated": 6,
+      "complete": true
+    },
+    {
+      "week": "2026-12-14",
+      "end": "2026-12-20",
+      "n": 8,
+      "resolved": 2,
+      "human": 6,
+      "escalated": 1,
+      "complete": true
+    },
+    {
+      "week": "2026-12-21",
+      "end": "2026-12-27",
+      "n": 9,
+      "resolved": 0,
+      "human": 9,
+      "escalated": 5,
+      "complete": true
+    },
+    {
+      "week": "2026-12-28",
+      "end": "2027-01-03",
+      "n": 3,
+      "resolved": 0,
+      "human": 3,
+      "escalated": 3,
+      "complete": false
+    }
+  ]
 };
