@@ -8889,6 +8889,12 @@ export const BACKLOG = {
         "open": 13,
         "snoozed": 5,
         "total": 18
+      },
+      {
+        "date": "2026-12-29",
+        "open": 14,
+        "snoozed": 5,
+        "total": 19
       }
     ],
     "categories": {
@@ -10191,6 +10197,56 @@ export const BACKLOG = {
           1,
           0
         ]
+      ],
+      "2026-12-29": [
+        [
+          "Technical Issue / Suspected Bug",
+          7,
+          5,
+          2
+        ],
+        [
+          "How-to / Configuration",
+          2,
+          2,
+          0
+        ],
+        [
+          "Integrations / API",
+          5,
+          2,
+          3
+        ],
+        [
+          "Account / Access",
+          1,
+          1,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          2,
+          2,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          2,
+          2,
+          0
+        ]
       ]
     }
   }
@@ -10202,7 +10258,8 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-30T04:37:14.808Z",
+  "generatedAt": "2026-12-30T05:12:45.938Z",
+  "dataThrough": "2026-12-28",
   "months": {
     "2026-12": {
       "finParticipated": 46,
@@ -11220,10 +11277,10 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-10-02",
-      "to": "2026-12-30",
-      "rated": 113,
-      "csat": 98.2
+      "from": "2026-09-30",
+      "to": "2026-12-28",
+      "rated": 117,
+      "csat": 98.3
     }
   },
   "finCsat": {
