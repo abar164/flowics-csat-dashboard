@@ -279,16 +279,14 @@ function renderFin(key, d) {
       <p class="remarks-empty">Fin activity for this month is not available yet.</p>`;
     return;
   }
-  const n = x.finParticipated, solo = x.finOnlyClosed ?? 0;
-  // One definition for "resolved by Fin": the conversation closed and no
-  // teammate ever replied. When the nightly run splits the rest into
-  // "a teammate replied" and "still open", the three add up to n.
-  const split = x.finHumanReplied != null && x.finOpenNoHuman != null;
+  const n = x.finParticipated, solo = x.finResolvedNoHuman ?? x.finOnlyClosed ?? 0;
+  // One definition for "resolved by Fin": Intercom marks it Assumed or
+  // Confirmed and no teammate ever replied.
+  const split = x.finResolvedNoHuman != null && x.finHumanReplied != null;
   const rows = split
-    ? `<div class="fin__row"><span>Closed with no teammate reply</span><b>${solo}</b></div>
+    ? `<div class="fin__row"><span>Resolved, no teammate reply</span><b>${solo}</b></div>
        <div class="fin__row"><span>A teammate replied</span><b>${x.finHumanReplied}</b></div>
-       <div class="fin__row"><span>Still open, no teammate reply yet</span><b>${x.finOpenNoHuman}</b></div>
-       <div class="fin__row fin__row--total"><span>Fin conversations</span><b>${n}</b></div>`
+       <div class="fin__row"><span>Handed to the team (Intercom escalation)</span><b>${x.finEscalated ?? '—'}</b></div>`
     : `<div class="fin__row"><span>Handed to the team (Intercom escalation)</span><b>${x.finEscalated ?? '—'}</b></div>
        <div class="fin__row"><span>Marked resolved by Intercom</span><b>${x.finResolved ?? '—'}</b></div>
        <p class="fin__sub">Intercom also counts a case as resolved when the customer stops replying after Fin's answer, so its two labels overlap with the headline and don't add up to ${n}.</p>`;
@@ -301,7 +299,7 @@ function renderFin(key, d) {
       <span class="fin__big">${solo}<small> of ${n}</small></span>
       <span class="fin__label">resolved by Fin with no human (${pct(solo, n)})</span>
     </div>
-    <p class="fin__def">Fin conversations that were closed without any teammate reply. This is the number to quote.</p>
+    <p class="fin__def">Fin conversations that Intercom marks resolved (Assumed or Confirmed) and no teammate replied to. This is the number to quote.</p>
     <div class="fin__rows">${rows}</div>
     <div class="fin__row"><span>Fin CSAT</span><b>${csat != null ? `<span style="color:${csatColor(csat)}">${csat}%</span>` : '—'} <span class="fact__sub">${rated} rating${rated === 1 ? '' : 's'}</span></b></div>`;
 }
@@ -683,7 +681,7 @@ function renderTrends() {
   const rate = (a, b) => (a == null || !b ? null : Math.round(a / b * 1000) / 10);
   charts.buildTrendLine('tFin', el('tFin'), L, [
     { label: 'In new cases', data: K.map((k, j) => { const x = extraFor(k); return x ? rate(x.finParticipated, m.newCases[j]) : null; }), color: C.n300 },
-    { label: 'Resolved with no human', data: ex(x => rate(x.finOnlyClosed, x.finParticipated)), color: C.ok },
+    { label: 'Resolved with no human', data: ex(x => rate(x.finResolvedNoHuman ?? x.finOnlyClosed, x.finParticipated)), color: C.ok },
     { label: 'Handed to the team', data: ex(x => rate(x.finEscalated, x.finParticipated)), color: C.accent }
   ], { fmt: v => Math.round(v) + '%', max: 100, keys });
   el('tnFin').textContent = '% · resolved and handed over are shares of Fin conversations';
@@ -857,7 +855,8 @@ function chip(curr, prev, fmt, { lowerIsBetter = false, neutral = false } = {}) 
   return `<span class="chip ${cls}">${flat ? '→' : d > 0 ? '↑' : '↓'} ${fmt(Math.abs(d))}</span>`;
 }
 
-function renderOverview() {
+// Replaced by the layout below; removed when the preview is promoted.
+function renderOverviewCards() {
   const T = GOALS.trends;
   const mk = currentMonth().key;
   const d = DATA[mk];
@@ -1019,6 +1018,138 @@ function renderOverview() {
 
   el('ovGood').innerHTML = (good.length ? good : ['Nothing on target this month yet.']).map(t => `<li><span>${t}</span></li>`).join('');
   el('ovBad').innerHTML = (bad.length ? bad : ['Nothing off target this month.']).map(t => `<li><span>${t}</span></li>`).join('');
+}
+
+function renderOverview() {
+  const T = GOALS.trends;
+  const mk = currentMonth().key;
+  const d = DATA[mk];
+  const oi = OPS_DATA.months.indexOf(mk);
+  const om = OPS_DATA.metrics;
+  const ops = k => (oi >= 0 ? om[k][oi] : null);
+  const opsPrev = k => (oi > 0 ? om[k][oi - 1] : null);
+  const x = extraFor(mk);
+  const sw = sameWindow(mk);
+  const prevName = oi > 0 ? OPS_DATA.labels[oi - 1].split(' ')[0] : '';
+  const vsPrev = prevName ? 'vs ' + prevName : '';
+  const bl = state.backlog;
+  const c90 = EXTRA.csat90 && EXTRA.csat90[mk];
+  const prevD = state.monthIdx > 0 ? DATA[MONTHS[state.monthIdx - 1].key] : null;
+  const ag = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === mk).pop();
+  const pts1 = v => v.toFixed(1) + ' pts';
+  const pct0 = (a, b) => (a != null && b ? Math.round(a / b * 100) : null);
+  const isMtd = mk === MTD_KEY && sw;
+
+  el('ovPeriod').textContent = d ? d.label + (isMtd ? ' MTD' : '') : mk;
+
+  // ---- four headline KPIs ----
+  const kpis = [
+    { key: 'csat', label: 'Customer satisfaction', v: d ? d.csat : null, show: d ? d.csat + '%' : '—', target: GOALS.csat, dir: 'ge',
+      sub: (c90 && c90.csat != null ? `90-day CSAT: ${c90.csat}% (${c90.rated} ratings)` : '') + (d ? ` · this month: ${d.total} rating${d.total === 1 ? '' : 's'}` : ''),
+      chg: d && prevD ? chip(d.csat, prevD.csat, pts1) : '', vs: prevD ? 'vs ' + prevD.label.split(' ')[0] : '' },
+    { key: 'frt', label: 'First response', v: ops('frt'), show: fmtMinutes(ops('frt')), target: T.frtMinutes, dir: 'le',
+      sub: `Median · target ≤ ${T.frtMinutes} min`,
+      chg: chip(ops('frt'), sw && sw.frt != null ? sw.frt : opsPrev('frt'), fmtMinSec, { lowerIsBetter: true }), vs: sw && sw.frt != null ? sw.label : vsPrev },
+    { key: 'res', label: 'Resolution time', v: ops('resTime'), show: fmtHours(ops('resTime')), target: T.resolutionHours, dir: 'le',
+      sub: `Median · target ≤ ${T.resolutionHours}h`,
+      chg: chip(ops('resTime'), sw && sw.resTime != null ? sw.resTime : opsPrev('resTime'), fmtHoursShort, { lowerIsBetter: true }), vs: sw && sw.resTime != null ? sw.label : vsPrev },
+    { key: 'reopen', label: 'Reopen rate', v: ops('reopenRate'), show: ops('reopenRate') != null ? ops('reopenRate').toFixed(1) + '%' : '—', target: T.reopenRate, dir: 'le',
+      sub: `Target ≤ ${T.reopenRate}% · definition to validate`,
+      chg: chip(ops('reopenRate'), opsPrev('reopenRate'), pts1, { lowerIsBetter: true }), vs: vsPrev }
+  ];
+  for (const k of kpis) k.st = kpiStatus(k.v, k.target, k.dir);
+
+  el('ovKpis').innerHTML = kpis.map(k => `
+    <article class="okpi${k.st ? ' okpi--' + k.st : ''}">
+      <div class="okpi__label">${k.label}</div>
+      <div class="okpi__val">${k.show}</div>
+      <div class="okpi__sub">${k.sub}</div>
+      ${k.chg ? `<div class="okpi__chg">${k.chg}<span>${k.vs}</span></div>` : ''}
+    </article>`).join('');
+
+  // ---- overall status line ----
+  const old7 = ag && ag.total ? ag.over7 / ag.total : null;
+  const NAMES = { csat: 'customer satisfaction', frt: 'response speed', res: 'resolution time', reopen: 'the reopen rate' };
+  const good = kpis.filter(k => k.st === 'ok').map(k => NAMES[k.key]);
+  const bad = kpis.filter(k => k.st === 'off' || k.st === 'close').map(k => NAMES[k.key]);
+  if (old7 != null && old7 > 0.5) bad.push('backlog aging');
+  const anyOff = kpis.some(k => k.st === 'off') || (old7 != null && old7 > 0.5);
+  const list = a => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const level = anyOff ? 'off' : bad.length ? 'close' : 'ok';
+  const title = { off: 'Operational performance needs attention', close: 'Mostly on track, with items to watch', ok: 'Operational performance is on track' }[level];
+  let line = '';
+  if (good.length && bad.length) line = `${cap(list(good))} ${good.length > 1 ? 'remain' : 'remains'} within target, but ${list(bad)} ${bad.length > 1 ? 'need' : 'needs'} investigation.`;
+  else if (good.length) line = `${cap(list(good))} ${good.length > 1 ? 'are' : 'is'} within target.`;
+  else if (bad.length) line = `${cap(list(bad))} ${bad.length > 1 ? 'need' : 'needs'} investigation.`;
+  el('ovStatus').className = 'ovs ovs--' + level;
+  el('ovStatus').innerHTML = `<div class="ovs__title"><i aria-hidden="true">${level === 'ok' ? '✓' : '!'}</i>${title}</div><p class="ovs__line">${line}</p>`;
+
+  // ---- live broadcast ----
+  const onTracked = (EXTRA.months && Object.keys(EXTRA.months).some(k => k <= mk && (EXTRA.months[k].onairCases || 0) > 0));
+  el('ovLive').innerHTML = `
+    <div class="ovp__title ovp__title--accent">Live broadcast performance</div>
+    <div class="ovgrid ovgrid--4">
+      <div><span class="ovn">${x && x.onairCases != null ? x.onairCases : '—'}</span><span class="ovl">On-air incidents</span></div>
+      <div><span class="ovn">${x && x.onairFrt != null ? fmtMinutes(x.onairFrt) : '—'}</span><span class="ovl">Median first response</span></div>
+      <div class="ovmute"><span class="ovn">Not tracked</span><span class="ovl">Time to mitigation</span></div>
+      <div class="ovmute"><span class="ovn">Not available</span><span class="ovl">Critical SLA compliance</span></div>
+    </div>
+    <p class="ovp__foot">${onTracked ? 'On-air incidents are conversations tagged On-air in Intercom (tag in use since Nov 2026).' : 'The On-air tag is in use since Nov 2026.'} Mitigation and SLA are not recorded in Intercom yet.</p>`;
+
+  // ---- backlog health ----
+  if (ag && ag.total) {
+    const young = ag.total - ag.over7, mid = ag.over7 - ag.over30, older = ag.over30;
+    const w = v => (v / ag.total * 100).toFixed(1) + '%';
+    const volSt = bl ? kpiStatus(bl.ending.total, T.backlog, 'le') : null;
+    el('ovBacklog').innerHTML = `
+      <div class="ovp__title">Backlog health</div>
+      <div class="ovgrid ovgrid--3">
+        <div><span class="ovn">${ag.total}</span><span class="ovl">Pending cases</span></div>
+        <div class="${old7 > 0.5 ? 'ovwarn' : ''}"><span class="ovn">${pct0(ag.over7, ag.total)}%</span><span class="ovl">Older than 7 days</span></div>
+        <div class="${ag.jira / ag.total > 0.3 ? 'ovwarn' : ''}"><span class="ovn">${pct0(ag.jira, ag.total)}%</span><span class="ovl">With Jira ticket</span></div>
+      </div>
+      <div class="ovbar" aria-hidden="true"><i class="y" style="width:${w(young)}"></i><i class="m" style="width:${w(mid)}"></i><i class="o" style="width:${w(older)}"></i></div>
+      <div class="ovkey"><span><i class="y"></i>0–7 days · ${young}</span><span><i class="m"></i>8–30 days · ${mid}</span><span><i class="o"></i>Over 30 days · ${older}</span></div>
+      <p class="ovp__foot">Open and snoozed cases on ${fmtDay(ag.date)}, median age ${ag.medianAge} days.${bl ? ` Backlog volume ${bl.ending.total} against a target of ${T.backlog}${volSt ? ': ' + STATUS[volSt].text.toLowerCase() : ''}.` : ''}</p>`;
+  } else {
+    el('ovBacklog').innerHTML = `<div class="ovp__title">Backlog health</div>
+      <p class="ovp__foot">Daily age checks start on Dec 20, 2026.${bl ? ` Month-end backlog: ${bl.ending.total} cases (target ≤ ${T.backlog}).` : ''}</p>`;
+  }
+
+  // ---- case throughput ----
+  const finRes = x ? (x.finResolvedNoHuman ?? x.finOnlyClosed) : null;
+  const finPct = x && x.finParticipated ? pct0(finRes, x.finParticipated) : null;
+  const weeks = (EXTRA.finWeekly || []).filter(w => w.week.slice(0, 7) <= mk).slice(-8);
+  const wmax = 100;
+  el('ovThroughput').innerHTML = `
+    <div class="ovp__title">Case throughput</div>
+    <div class="ovgrid ovgrid--3">
+      <div><span class="ovn">${ops('newCases') ?? '—'}</span><span class="ovl">New cases</span>${chip(ops('newCases'), sw && sw.newCases != null ? sw.newCases : opsPrev('newCases'), v => String(v), { neutral: true })}</div>
+      <div><span class="ovn">${ops('closedConv') ?? '—'}</span><span class="ovl">Closed cases</span>${chip(ops('closedConv'), sw && sw.closed != null ? sw.closed : opsPrev('closedConv'), v => String(v), { neutral: true })}</div>
+      <div><span class="ovn">${finPct != null ? finPct + '%' : '—'}</span><span class="ovl">Fin resolved without human reply</span>${x && x.finParticipated ? `<span class="ovs2">${finRes} of ${x.finParticipated} Fin conversations</span>` : ''}</div>
+    </div>
+    ${weeks.length ? `<div class="ovwk">
+      <div class="ovwk__head">Fin resolved without human reply, by week</div>
+      <div class="ovwk__bars">${weeks.map(w => {
+        const p = w.n ? Math.round(w.resolved / w.n * 100) : 0;
+        return `<div class="ovwk__col${w.complete ? '' : ' ovwk__col--open'}" title="Week of ${fmtDay(w.week)}: ${w.resolved} of ${w.n}${w.complete ? '' : ' (week in progress)'}">
+          <b>${w.n ? p + '%' : '–'}</b><i style="height:${Math.max(2, p / wmax * 100)}%"></i><span>${fmtDay(w.week)}</span></div>`;
+      }).join('')}</div>
+    </div>` : ''}
+    <p class="ovp__foot">${sw ? `Changes compare with ${sw.label.slice(3)}. ` : ''}Fin counts a conversation as resolved when Intercom marks it Assumed or Confirmed and no teammate replied.</p>`;
+
+  // ---- management priorities (static for now) ----
+  const PRIORITIES = [
+    { level: 'high', text: 'Investigate resolution delays' },
+    { level: 'risk', text: 'Review aging cases and R&D dependencies' },
+    { level: 'risk', text: 'Audit reopened conversations' }
+  ];
+  el('ovPriorities').innerHTML = `<div class="ovp__title">Management priorities</div>
+    <ol class="ovpri">${PRIORITIES.map((p, i) => `<li class="ovpri--${p.level}"><span>${String(i + 1).padStart(2, '0')}</span>${p.text}</li>`).join('')}</ol>`;
+
+  // ---- footer ----
+  el('ovFoot').textContent = updateStamp().replace(/^Updated (.*?) · data through (.*)$/, 'Data through $2 · Intercom · Updated nightly ($1)');
 }
 
 // ---------------- go ----------------
