@@ -97,7 +97,7 @@ function init() {
   document.body.addEventListener('click', onClick);
   document.body.addEventListener('change', onChange);
 
-  el('footerTs').textContent = 'Source: Intercom, updated nightly by n8n';
+  el('footerTs').textContent = 'Source: Intercom';
   el('liveText').textContent = updateStamp();
   el('liveBadge').title = 'The dashboard refreshes once a night. Times are in your time zone.';
   charts.setMtd(MTD_KEY);
