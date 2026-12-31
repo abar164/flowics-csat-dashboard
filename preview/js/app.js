@@ -1280,7 +1280,6 @@ function renderOverview() {
   const finRes = x ? (x.finResolvedNoHuman ?? x.finOnlyClosed) : null;
   const finPct = x && x.finParticipated ? pct0(finRes, x.finParticipated) : null;
   const finUse = x && x.finParticipated && ops('newCases') ? pct0(x.finParticipated, ops('newCases')) : null;
-  const weeks = (EXTRA.finWeekly || []).filter(w => w.week.slice(0, 7) <= mk).slice(-8);
   el('ovThroughput').innerHTML = `
     <div class="ovp__title">Case throughput</div>
     <div class="ovgrid ovgrid--4">
@@ -1289,16 +1288,7 @@ function renderOverview() {
       <div><span class="ovn">${finUse != null ? finUse + '%' : '—'}</span><span class="ovl">New cases where Fin took part</span>${x && x.finParticipated ? `<span class="ovs2">${x.finParticipated} of ${ops('newCases')}</span>` : ''}</div>
       <div><span class="ovn">${finPct != null ? finPct + '%' : '—'}</span><span class="ovl">Fin resolved without human reply</span>${x && x.finParticipated ? `<span class="ovs2">${finRes} of ${x.finParticipated} Fin conversations</span>` : ''}</div>
     </div>
-    ${weeks.length ? `<div class="ovwk">
-      <div class="ovwk__head">Fin resolved without human reply, by week (resolved / Fin conversations)</div>
-      <div class="ovwk__bars">${weeks.map(w => {
-        const p = w.n ? Math.round(w.resolved / w.n * 100) : null;
-        const tip = `Week of ${fmtDay(w.week)}: ${w.resolved} of ${w.n} resolved without a human reply${w.complete ? '' : ' (week in progress)'}`;
-        return `<div class="ovwk__col${w.complete ? '' : ' ovwk__col--open'}${p == null ? ' ovwk__col--na' : ''}" title="${tip}">
-          <b>${p == null ? 'N/A' : p + '%'}</b><i style="height:${p == null ? 0 : Math.max(2, p)}%"></i><em>${w.resolved}/${w.n}</em><span>${fmtDay(w.week)}</span></div>`;
-      }).join('')}</div>
-    </div>` : ''}
-    <p class="ovp__foot">${sw ? `Changes compare with ${sw.label.slice(3)}. ` : ''}Fin counts as resolved when Intercom marks the conversation Assumed or Confirmed and no teammate replied. Weeks with few Fin conversations swing a lot.${weeks.some(w => !w.complete) ? ' The dashed week is still in progress.' : ''}</p>`;
+    <p class="ovp__foot">${sw ? `Changes compare with ${sw.label.slice(3)}. ` : ''}Fin counts as resolved when Intercom marks the conversation Assumed or Confirmed and no teammate replied.</p>`;
 
   // ---- management priorities: fixed list, triggers from this month's data ----
   const kp = Object.fromEntries(kpis.map(k => [k.key, k]));
