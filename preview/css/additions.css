@@ -439,3 +439,23 @@
 @media (max-width: 1300px) { .okpis--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .csat2__top { grid-template-columns: 1fr; gap: 18px; } }
 @media (max-width: 640px) { .okpis--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Operations in the same card style as Overview and Satisfaction (Dec 31 2026) */
+#opsPanel { padding-top: 18px; gap: 14px; }
+#opsPanel .panel { padding: 18px 20px; }
+#opsPanel .panel__head { margin-bottom: 12px; }
+#opsPanel .cols { gap: 14px; align-items: stretch; }
+#opsPanel .cols > .panel, .ops2__bottom > .panel, .cols2--even > .panel { display: flex; flex-direction: column; }
+#opsPanel .panel__foot { margin-top: auto; padding-top: 10px; }
+.okpis--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.okpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.okpis--1 { grid-template-columns: minmax(0, 1fr); }
+.ops2__top { grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); align-items: start; }
+.ops2__moved { margin: 22px 0 10px; }
+.ops2__bullets { font-size: 13px; gap: 8px; line-height: 1.45; }
+.cols2--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chartbox--bl { height: auto; min-height: 230px; flex: 1; }
+.ops2__bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .8fr); gap: 14px; align-items: stretch; }
+@media (max-width: 1300px) { .ops2__bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ops2__bottom > .panel:last-child { grid-column: 1 / -1; } .ops2__bottom .okpis--1 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .cols2--even, .ops2__bottom { grid-template-columns: 1fr; } .ops2__top { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .okpis--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
