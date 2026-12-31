@@ -465,10 +465,8 @@
 /* Trends: six charts in 3 x 2, same panel style as the other tabs (Dec 31 2026) */
 #trendsPanel { padding-top: 18px; gap: 14px; }
 #trendsPanel .note { padding: 8px 14px; font-size: 12px; }
-.trends.trends--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.trends.trends--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 #trendsPanel .panel { padding: 16px 18px; }
 #trendsPanel .panel__head { margin-bottom: 8px; }
-#trendsPanel .chartbox--sm { height: 250px; }
-@media (max-height: 860px) and (min-width: 1200px) { #trendsPanel .chartbox--sm { height: 210px; } }
-@media (max-width: 1200px) { .trends.trends--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#trendsPanel .chartbox--sm { height: 300px; }
 @media (max-width: 900px) { .trends.trends--3 { grid-template-columns: 1fr; } }
