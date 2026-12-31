@@ -258,7 +258,8 @@ export function buildTrendLine(key, canvas, labels, series, { target = null, tar
     borderColor: s.color || C.accent, borderWidth: s.width || 2, borderDash: s.dash || [],
     segment: s.dash ? undefined : mtdSegment(keys),
     tension: .3, fill: false, spanGaps: true,
-    pointRadius: 2.5, pointBackgroundColor: C.bg, pointBorderColor: s.color || C.accent, pointBorderWidth: 1.5
+    pointRadius: s.pointFill ? 3 : 2.5, pointBackgroundColor: s.pointFill || C.bg, pointBorderColor: s.color || C.accent, pointBorderWidth: 1.5,
+    n: s.n || null
   }));
   if (target != null) {
     datasets.push({
@@ -274,7 +275,7 @@ export function buildTrendLine(key, canvas, labels, series, { target = null, tar
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { ...legend(), display: datasets.length > 1 },
-        tooltip: { ...tooltip(), displayColors: true, callbacks: { label: ctx => ` ${ctx.dataset.label} ${ctx.parsed.y == null ? '—' : fmt(ctx.parsed.y)}` } }
+        tooltip: { ...tooltip(), displayColors: true, callbacks: { label: ctx => ` ${ctx.dataset.label} ${ctx.parsed.y == null ? '—' : fmt(ctx.parsed.y)}${ctx.dataset.n && ctx.dataset.n[ctx.dataIndex] != null ? ` · ${ctx.dataset.n[ctx.dataIndex]} ratings` : ''}` } }
       },
       scales: {
         y: { min, ...(max != null ? { max } : {}), ticks: { callback: v => fmt(v), maxTicksLimit: 6, ...ticks() }, grid: grid(), border: { display: false } },
