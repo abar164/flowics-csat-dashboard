@@ -224,18 +224,19 @@ function renderHero(d, prev) {
   const frtVs = swH && swH.frt != null ? swH.label : useOps > 0 ? 'vs ' + OPS_DATA.labels[useOps - 1].split(' ')[0] : '';
   const rr = OPS_DATA.metrics.responseRate[useOps];
   const c90 = EXTRA.csat90 && EXTRA.csat90[currentMonth().key];
-  const CK = MONTHS.slice(0, state.monthIdx + 1).map(m => m.key);
-  const pts1 = v => v.toFixed(1) + ' pts';
-
+  // The month's CSAT stays large, as before; the other figures go in cards.
+  el('csatKicker').textContent = 'CSAT · ' + d.label;
+  el('csatBig').textContent = d.csat + '%';
+  el('csatBig').style.color = csatColor(d.csat);
+  el('csatMeta').innerHTML =
+    `<span>${t.pos} of ${d.total} rating${d.total === 1 ? '' : 's'} positive</span>` +
+    (prev ? delta(d.csat, prev.csat, ' pts', false, 1, 'vs ' + prev.label.split(' ')[0]) : '') +
+    `<span>Goal ${GOALS.csat}%</span>` +
+    (c90 && c90.csat != null
+      ? `<span title="Rolling 90 days, ${fmtDay(c90.from)} – ${fmtDay(c90.to)}">90-day CSAT <b style="color:${csatColor(c90.csat)}">${c90.csat}%</b> · ${c90.rated} ratings</span>`
+      : '');
   el('csatVerdict').textContent = monthVerdict(d, t);
   el('csatKpis').innerHTML =
-    kcard({
-      label: 'CSAT', show: d.csat + '%', st: kpiStatus(d.csat, GOALS.csat, 'ge'),
-      sub: `${t.pos} of ${d.total} positive · goal ${GOALS.csat}%`,
-      sub2: c90 && c90.csat != null ? `90-day CSAT ${c90.csat}% · ${c90.rated} ratings` : '',
-      chg: prev ? chip(d.csat, prev.csat, pts1) : '', vs: prev ? 'vs ' + prev.label.split(' ')[0] : '',
-      spk: spark(CK, CK.map(k => (DATA[k] ? DATA[k].csat : null)), { target: GOALS.csat, w: 84 })
-    }) +
     kcard({ label: 'Conversations rated', show: d.total, sub: `${t.pos} positive · ${t.neu} neutral · ${t.neg} negative` }) +
     kcard({ label: 'Average rating', show: d.avg, st: kpiStatus(d.avg, GOALS.avgRating, 'ge'), sub: `out of 5.0 · goal ${GOALS.avgRating}` }) +
     kcard({
@@ -277,18 +278,22 @@ function renderFin(key, d) {
   }
   const n = x.finParticipated, solo = x.finResolvedNoHuman ?? x.finOnlyClosed ?? 0;
   const split = x.finResolvedNoHuman != null && x.finHumanReplied != null;
+  const cs = v => (v == null ? '—' : `${v}<small>case${v === 1 ? '' : 's'}</small>`);
+  const human = x.finHumanReplied, esc = x.finEscalated;
   const cards = split
-    ? kcard({ label: 'Resolved, no teammate reply', show: solo, sub: `${pct(solo, n)} of ${n} Fin conversations` }) +
-      kcard({ label: 'A teammate replied', show: x.finHumanReplied, sub: `${pct(x.finHumanReplied, n)} of ${n} Fin conversations` })
-    : kcard({ label: 'Marked resolved by Intercom', show: x.finResolved ?? '—', sub: `of ${n} Fin conversations` }) +
-      kcard({ label: 'Closed with no human reply', show: solo, sub: `of ${n} Fin conversations` });
-  el('finPanel').innerHTML = head(`in ${pct(n, x.newCases)} of new cases · ${n} Fin conversations`) + `
+    ? kcard({ label: 'Resolved, no teammate reply', show: cs(solo), sub: `${pct(solo, n)} of ${n} Fin cases` }) +
+      kcard({ label: 'A teammate replied', show: cs(human), sub: `${pct(human, n)} of ${n} Fin cases` })
+    : kcard({ label: 'Marked resolved by Intercom', show: cs(x.finResolved), sub: `of ${n} Fin cases` }) +
+      kcard({ label: 'Closed with no human reply', show: cs(solo), sub: `of ${n} Fin cases` });
+  // Resolved + replied cover every Fin case; the escalations sit inside "replied".
+  const nested = split && solo + human === n && esc != null && esc <= human;
+  el('finPanel').innerHTML = head(`in ${pct(n, x.newCases)} of new cases · ${n} Fin cases`) + `
     <div class="okpis okpis--fin">
       ${cards}
-      ${kcard({ label: 'Handed to the team (Intercom escalation)', show: x.finEscalated ?? '—', sub: `${pct(x.finEscalated, n)} of ${n} Fin conversations` })}
+      ${kcard({ label: 'Handed to the team (Intercom escalation)', show: cs(esc), sub: `${pct(esc, n)} of ${n} Fin cases${nested ? ` · part of the ${human} replied` : ''}` })}
       ${kcard({ label: 'Fin CSAT', show: csat != null ? csat + '%' : '—', color: csat != null ? csatColor(csat) : null, sub: `${rated} rating${rated === 1 ? '' : 's'}` })}
     </div>
-    <p class="panel__foot">Resolved means Intercom marks the conversation resolved (Assumed or Confirmed) and no teammate replied. This is the number to quote.</p>`;
+    <p class="panel__foot">Resolved means Intercom marks the case resolved (Assumed or Confirmed) and no teammate replied. This is the number to quote.${nested ? ` ${solo} + ${human} = ${n} Fin cases; the ${esc} handed to the team are part of the ${human}, so don't add them.` : ''}</p>`;
 }
 
 // ---------------- 3. rating mix ----------------
