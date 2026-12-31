@@ -11,6 +11,15 @@ const { MONTHS, DATA, OPS_DATA, BACKLOG } = SRC;
 // OPS_EXTRA is written by n8n after the first run with the new metrics;
 // until then every new panel falls back to an empty state.
 const EXTRA = SRC.OPS_EXTRA || { months: {}, aging: [], csat90: {}, finCsat: {} };
+// The month-end backlog and the age check come from two nightly runs at
+// different times, so they can differ by a case. When both exist for the
+// last day, every panel uses the age check (read straight from Intercom).
+for (const k of Object.keys(BACKLOG)) {
+  const daily = (BACKLOG[k] && BACKLOG[k].daily) || [];
+  const end = daily.reduce((a, b) => (!a || b.date > a.date ? b : a), null);
+  const ag = end && (EXTRA.aging || []).find(a => a.date === end.date);
+  if (ag && ag.total != null) Object.assign(end, { open: ag.open, snoozed: ag.snoozed, total: ag.total });
+}
 // Reopen rate: reopened conversations as a share of the month's workload
 // (new cases + reopened), so what is counted sits inside what it is divided by.
 OPS_DATA.metrics.reopenRate = OPS_DATA.metrics.reopened.map((r, i) => {
@@ -661,10 +670,12 @@ function renderTrends() {
 
   // Hollow points: months with fewer than 30 ratings, where one rating moves the score a lot.
   const LOW_N = 30;
+  // The axis starts at 90%; it only goes lower if a month drops below that.
+  const csatMin = Math.min(90, ...m.csatScore.filter(v => v != null).map(v => Math.floor(v / 5) * 5));
   charts.buildTrendLine('tCsat', el('tCsat'), L, [
     { label: 'Monthly', data: m.csatScore, pointFill: m.convRated.map(n => (n != null && n < LOW_N ? C.bg : C.accent)), n: m.convRated },
     { label: '90-day', data: K.map(k => EXTRA.csat90?.[k]?.csat ?? null), color: C.accent400, dash: [3, 3] }
-  ], { target: GOALS.csat, fmt: pctF, min: 80, max: 100, keys });
+  ], { target: GOALS.csat, fmt: pctF, min: csatMin, max: 100, keys });
   el('tnCsat').textContent = `target ${GOALS.csat}% · hollow point = under ${LOW_N} ratings`;
 
   const SHOW_HIDDEN = false; // backlog, survey rate and on-air are hidden for December
