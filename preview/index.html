@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-std.min.css">
   <link rel="stylesheet" href="css/styles.css?v=6">
-  <link rel="stylesheet" href="css/additions.css?v=19">
+  <link rel="stylesheet" href="css/additions.css?v=20">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </head>
 <body>
@@ -127,22 +127,34 @@
   <main id="opsPanel" class="wrap" style="display:none">
     <div id="opsNote" class="note"></div>
 
-    <section class="hero">
+    <section class="csat2__top ops2__top">
       <div class="hero__fig">
-        <div class="kicker" id="opsKicker">Case volume</div>
+        <div class="kicker" id="opsKicker">New cases</div>
         <div class="hero__num" id="opsBig">—</div>
         <div class="hero__meta" id="opsMeta"></div>
+        <div class="kicker ops2__moved">What moved</div>
+        <ul class="bullets ops2__bullets" id="opsBullets"></ul>
       </div>
-      <div class="hero__side">
-        <div class="kicker" style="margin-bottom:14px">What moved</div>
-        <ul class="bullets" id="opsBullets"></ul>
-      </div>
+      <div class="okpis okpis--3" id="opsTiles"></div>
     </section>
 
-    <section>
-      <div class="kicker" style="margin-bottom:16px">Speed &amp; throughput</div>
-      <div class="tiles" id="opsTiles"></div>
-      <p class="readme"><b>Median</b> is the typical case: half of the cases were faster and half slower. <b>P90</b> shows the slow end: 9 out of 10 cases were faster than this figure and 1 in 10 took longer. When the median looks fine but P90 is high, a few cases are waiting much longer than the rest. Tap any <span class="readme__i">i</span> for details.</p>
+    <section class="cols2 cols2--even" id="backlogSection">
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Backlog health</h2>
+          <span class="panel__note" id="backlogAsOf"></span>
+        </div>
+        <div class="okpis okpis--3" id="backlogCards"></div>
+        <p class="panel__foot" id="agingNote"></p>
+      </div>
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Support backlog by month</h2>
+          <span class="panel__note" id="blMonthNote"></span>
+        </div>
+        <div class="chartbox chartbox--bl"><canvas id="blMonthChart"></canvas></div>
+        <p class="panel__foot" id="blMonthFoot"></p>
+      </div>
     </section>
 
     <section class="cols">
@@ -165,85 +177,52 @@
       </div>
     </section>
 
-    <section class="panel">
-      <div class="panel__head">
-        <h2 class="panel__title">Contact reasons by month</h2>
-        <span class="panel__note">new cases · top reasons</span>
-      </div>
-      <div class="chartbox"><canvas id="reasonsChart"></canvas></div>
-    </section>
-
-    <section id="backlogSection">
-      <div class="sechead">
-        <div class="kicker">Backlog health</div>
-        <span class="sechead__note" id="backlogAsOf"></span>
-      </div>
-      <div class="tiles tiles--kpi" id="backlogTiles"></div>
-      <div class="tiles tiles--kpi tiles--aging" id="agingTiles"></div>
-      <p class="panel__foot" id="agingNote"></p>
-
-      <div class="panel" style="margin-top:24px">
-        <div class="panel__head">
-          <h2 class="panel__title">Daily backlog trend</h2>
-          <span class="panel__note" id="backlogTrendNote">Daily snapshots</span>
-        </div>
-        <div class="micro" id="backlogMicro"></div>
-        <div class="chartbox chartbox--sm" id="backlogChartbox"><canvas id="backlogChart"></canvas></div>
-        <p class="chart-empty" id="backlogTrendEmpty" style="display:none"></p>
-        <p class="panel__foot" id="backlogCoverage"></p>
-      </div>
-
-      <div class="panel" style="margin-top:24px">
-        <div class="panel__head">
-          <h2 class="panel__title">Backlog by category</h2>
-          <span class="panel__note" id="backlogCatNote"></span>
-        </div>
-        <div class="bcats" id="backlogCats"></div>
-        <p class="panel__foot">Bar length is backlog · the lighter segment is open, the darker one snoozed.</p>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel__head">
-        <h2 class="panel__title">Volume by channel</h2>
-        <span class="panel__note" id="chanShare" style="margin-left:auto"></span>
-        <div class="legend" style="margin:0 0 0 18px">
-          <span class="legend__key"><span class="legend__swatch" style="background:var(--n600)"></span>Chat</span>
-          <span class="legend__key"><span class="legend__swatch" style="background:var(--n700)"></span>Email</span>
-        </div>
-      </div>
-      <div id="chanChart"></div>
-    </section>
-
-    <section class="cols">
+    <section class="ops2__bottom">
       <div class="panel">
         <div class="panel__head">
-          <h2 class="panel__title">First response time</h2>
-          <span class="panel__note" id="frtTrendNote">minutes · monthly trend</span>
+          <h2 class="panel__title">Volume by channel</h2>
+          <span class="panel__note" id="chanNote"></span>
         </div>
-        <div class="chartbox chartbox--sm"><canvas id="opsTrendChart"></canvas></div>
+        <div class="donut" id="chanDonut"></div>
       </div>
-      <div class="col">
-        <div class="panel">
-          <div class="panel__head"><h2 class="panel__title">Survey coverage</h2></div>
-          <div class="statlines" id="qaLines"></div>
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Survey coverage</h2>
+          <span class="panel__note" id="qaNote"></span>
         </div>
-        <div class="panel">
-          <div class="panel__head"><h2 class="panel__title">Self serve</h2><span class="panel__note" id="selfNote"></span></div>
-          <div class="statlines" id="selfLines"></div>
+        <div class="okpis okpis--2" id="qaCards"></div>
+      </div>
+      <div class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Self serve</h2>
+          <span class="panel__note" id="selfNote"></span>
         </div>
+        <div class="okpis okpis--1" id="selfCards"></div>
       </div>
     </section>
+
+    <!-- Hidden for the December edition (P90 note, reasons by month, daily
+         backlog, backlog by category, FRT trend). Kept so they can return. -->
+    <div hidden>
+      <div id="backlogTiles"></div><div id="agingTiles"></div>
+      <span id="backlogTrendNote"></span><div id="backlogMicro"></div>
+      <div class="chartbox chartbox--sm" id="backlogChartbox"><canvas id="backlogChart"></canvas></div>
+      <p id="backlogTrendEmpty"></p><p id="backlogCoverage"></p>
+      <span id="backlogCatNote"></span><div id="backlogCats"></div>
+      <div class="chartbox"><canvas id="reasonsChart"></canvas></div>
+      <div class="chartbox chartbox--sm"><canvas id="opsTrendChart"></canvas></div>
+      <span id="frtTrendNote"></span>
+    </div>
   </main>
 
   <!-- ================= TRENDS ================= -->
   <main id="trendsPanel" class="wrap" style="display:none">
-    <div class="note note--on">Monthly values since August 2025. The dashed line is the target; the month in progress is marked MTD and drawn lighter. Median is the typical case; P90 is the slow end, where 9 out of 10 cases were faster.</div>
+    <div class="note note--on">Monthly values since August 2025. The dashed line is the target; the month in progress is marked MTD and drawn lighter. Median is the typical case: half of the cases were faster and half slower.</div>
     <section class="trends" id="trendsGrid">
       <div class="panel"><div class="panel__head"><h2 class="panel__title">CSAT</h2><span class="panel__note" id="tnCsat"></span></div><div class="chartbox chartbox--sm"><canvas id="tCsat"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Month-end backlog</h2><span class="panel__note" id="tnBacklog"></span></div><div class="chartbox chartbox--sm"><canvas id="tBacklog"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Resolution time · median</h2><span class="panel__note" id="tnRes"></span></div><div class="chartbox chartbox--sm"><canvas id="tRes"></canvas></div></div>
-      <div class="panel"><div class="panel__head"><h2 class="panel__title">Resolution time · P90</h2><span class="panel__note" id="tnResP90"></span></div><div class="chartbox chartbox--sm"><canvas id="tResP90"></canvas></div></div>
+      <div class="panel"><div class="panel__head"><h2 class="panel__title">New cases by channel</h2><span class="panel__note" id="tnChan"></span></div><div class="chartbox chartbox--sm"><canvas id="tChan"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">First response time</h2><span class="panel__note" id="tnFrt"></span></div><div class="chartbox chartbox--sm"><canvas id="tFrt"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Reopen rate</h2><span class="panel__note" id="tnReopen"></span></div><div class="chartbox chartbox--sm"><canvas id="tReopen"></canvas></div></div>
       <div class="panel"><div class="panel__head"><h2 class="panel__title">Survey response rate</h2><span class="panel__note" id="tnSurvey"></span></div><div class="chartbox chartbox--sm"><canvas id="tSurvey"></canvas></div></div>
@@ -257,6 +236,6 @@
     <span id="footerTs"></span>
   </footer>
 
-  <script type="module" src="js/app.js?v=18"></script>
+  <script type="module" src="js/app.js?v=19"></script>
 </body>
 </html>
