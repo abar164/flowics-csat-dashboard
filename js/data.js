@@ -10314,7 +10314,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-31T07:00:58.982Z",
+  "generatedAt": "2026-12-31T23:35:47.203Z",
   "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
@@ -10351,20 +10351,22 @@ export const OPS_EXTRA = {
         }
       ],
       "reasons": {
-        "Configuration": 7,
-        "Not working": 17,
-        "Sin clasificar (abierto)": 7,
-        "Integration issue": 1,
-        "How-to / Question": 44,
-        "Other / Unknown": 6,
-        "Bug confirmed": 5,
-        "User Error": 1,
+        "Billing / Commercial": 4,
+        "Configuration": 11,
+        "How-to / Question": 33,
+        "Not Applicable": 11,
+        "Service Request": 11,
+        "Unresolved": 3,
+        "Access / Permissions": 2,
+        "Performance / Latency": 2,
         "Resuelto por Fin": 4,
-        "Feature request": 4,
-        "Data discrepancy": 1,
-        "Spam": 3,
-        "Access / Permissions": 6,
-        "Performance / Latency": 1
+        "External Cause": 5,
+        "Feature request": 5,
+        "Bug confirmed": 3,
+        "Bug suspected": 3,
+        "Incident / Outage": 2,
+        "Sin clasificar (abierto)": 7,
+        "Other / Unknown": 1
       },
       "agents": [
         {
@@ -10471,21 +10473,23 @@ export const OPS_EXTRA = {
         }
       ],
       "reasons": {
-        "Data discrepancy": 6,
-        "Not working": 24,
-        "Integration issue": 3,
-        "Account / Administrative": 4,
-        "Bug suspected": 10,
-        "Configuration": 19,
-        "How-to / Question": 48,
-        "Billing / Commercial": 4,
-        "Access / Permissions": 9,
-        "Spam": 9,
+        "How-to / Question": 34,
+        "Configuration": 23,
+        "Billing / Commercial": 9,
+        "Bug suspected": 11,
+        "Not Applicable": 19,
+        "Access / Permissions": 5,
+        "Unresolved": 10,
+        "Data Issue": 2,
+        "External Cause": 5,
+        "Service Request": 11,
         "Resuelto por Fin": 5,
+        "Bug confirmed": 5,
         "Feature request": 5,
-        "Bug confirmed": 8,
-        "User Error": 1,
-        "Performance / Latency": 3
+        "Performance / Latency": 3,
+        "Incident / Outage": 9,
+        "Integration issue": 1,
+        "Data discrepancy": 1
       },
       "agents": [
         {
@@ -10588,9 +10592,9 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "How-to / Question": 1,
+        "How-to / Question": 2,
         "Bug suspected": 1,
-        "Configuration": 2,
+        "Configuration": 1,
         "Bug confirmed": 1,
         "Sin clasificar": 232,
         "Resuelto por Fin": 38
@@ -10645,8 +10649,8 @@ export const OPS_EXTRA = {
       "onairList": null,
       "reasons": {
         "Sin clasificar": 161,
-        "How-to / Question": 1,
-        "Resuelto por Fin": 52
+        "Resuelto por Fin": 52,
+        "Unresolved": 1
       },
       "agents": [
         {
@@ -10691,10 +10695,10 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Not working": 1,
-        "Integration issue": 1,
         "Sin clasificar": 215,
-        "Resuelto por Fin": 23
+        "Resuelto por Fin": 23,
+        "Performance / Latency": 1,
+        "Bug suspected": 1
       },
       "agents": [
         {
@@ -10739,9 +10743,9 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Data discrepancy": 1,
         "Sin clasificar": 109,
-        "Resuelto por Fin": 12
+        "Resuelto por Fin": 12,
+        "How-to / Question": 1
       },
       "agents": [
         {
@@ -10832,9 +10836,9 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Not working": 1,
         "Sin clasificar": 175,
-        "Resuelto por Fin": 22
+        "Resuelto por Fin": 22,
+        "Unresolved": 1
       },
       "agents": [
         {
@@ -10932,22 +10936,21 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Not working": 28,
-        "Bug suspected": 17,
-        "Feature request": 10,
-        "Bug confirmed": 32,
-        "How-to / Question": 81,
-        "Configuration": 8,
-        "Performance / Latency": 9,
+        "Data Issue": 2,
+        "How-to / Question": 74,
+        "Configuration": 14,
+        "Incident / Outage": 31,
         "Resuelto por Fin": 16,
-        "Spam": 19,
-        "Access / Permissions": 4,
-        "Billing / Commercial": 5,
-        "Account / Administrative": 4,
-        "Integration issue": 1,
-        "Other / Unknown": 6,
-        "Authentication": 1,
-        "Data discrepancy": 1
+        "Service Request": 12,
+        "Unresolved": 12,
+        "External Cause": 4,
+        "Bug confirmed": 11,
+        "Not Applicable": 25,
+        "Bug suspected": 14,
+        "Feature request": 12,
+        "Billing / Commercial": 7,
+        "Performance / Latency": 4,
+        "Access / Permissions": 4
       },
       "agents": [
         {
@@ -10998,21 +11001,22 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
+        "External Cause": 3,
+        "Service Request": 7,
         "How-to / Question": 21,
-        "Account / Administrative": 7,
-        "Outage / Service disruption": 1,
-        "Bug suspected": 3,
-        "Configuration": 11,
-        "Not working": 3,
-        "Bug confirmed": 5,
-        "Access / Permissions": 6,
         "Feature request": 4,
+        "Billing / Commercial": 6,
+        "Unresolved": 2,
+        "Not Applicable": 40,
+        "Configuration": 10,
+        "Bug suspected": 3,
+        "Resuelto por Fin": 37,
+        "Data Issue": 1,
         "Performance / Latency": 1,
-        "Authentication": 2,
-        "Sin clasificar": 75,
-        "Billing / Commercial": 3,
-        "Spam": 38,
-        "Resuelto por Fin": 37
+        "Access / Permissions": 1,
+        "Bug confirmed": 4,
+        "Incident / Outage": 2,
+        "Sin clasificar": 75
       },
       "agents": [
         {
@@ -11063,8 +11067,7 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Performance / Latency": 2,
-        "Account / Administrative": 1,
+        "Performance / Latency": 3,
         "How-to / Question": 1,
         "Bug confirmed": 2,
         "Sin clasificar": 184,
@@ -11120,11 +11123,11 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Data discrepancy": 1,
-        "Access / Permissions": 1,
         "Billing / Commercial": 1,
         "Sin clasificar": 145,
-        "Resuelto por Fin": 40
+        "Resuelto por Fin": 40,
+        "Bug suspected": 1,
+        "External Cause": 1
       },
       "agents": [
         {
@@ -11233,11 +11236,11 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
-        "Not working": 2,
         "Bug confirmed": 2,
-        "Bug suspected": 1,
+        "Bug suspected": 2,
         "Sin clasificar": 178,
-        "Resuelto por Fin": 42
+        "Resuelto por Fin": 42,
+        "External Cause": 1
       },
       "agents": [
         {
