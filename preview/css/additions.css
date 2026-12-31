@@ -364,3 +364,6 @@
   .ovtbl__row { grid-template-columns: 52px minmax(0, 1fr) 64px 64px; gap: 8px; font-size: 13px; }
   .ovtbl--noco .ovtbl__row { grid-template-columns: 64px 1fr 1fr; }
 }
+
+/* Management priorities hidden for now (Dec 31 2026); remove this rule to show it again */
+#ovPriorities { display: none; }
