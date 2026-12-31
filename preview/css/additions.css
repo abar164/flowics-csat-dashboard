@@ -342,3 +342,8 @@
   .okpi__foot .spark { display: none; }
   .ovwk__bars { gap: 2px; }
 }
+
+/* live panel with five figures */
+.ovgrid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .ovgrid--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ovgrid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
