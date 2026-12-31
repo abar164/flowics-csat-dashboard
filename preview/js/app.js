@@ -67,11 +67,11 @@ const MTD_KEY = (() => {
   return sameWindow(k) ? k : null;
 })();
 
-/** "Updated Dec 22, 2:01 AM GMT-5 · data through Dec 21", in the viewer's own time zone. */
+/** "Updated Dec 22, 7:01 AM UTC · data through Dec 21". Shown in UTC: readers are in many time zones. */
 function updateStamp() {
   const at = EXTRA.generatedAt ? new Date(EXTRA.generatedAt) : null;
   if (!at || isNaN(at)) return 'Updated nightly';
-  const when = at.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const when = at.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
   const last = OPS_DATA.months[OPS_DATA.months.length - 1];
   const x = extraFor(last);
   let through = '';
@@ -99,7 +99,7 @@ function init() {
 
   el('footerTs').textContent = 'Source: Intercom';
   el('liveText').textContent = updateStamp();
-  el('liveBadge').title = 'The dashboard refreshes once a night. Times are in your time zone.';
+  el('liveBadge').title = 'The dashboard refreshes once a night. Times are in UTC.';
   charts.setMtd(MTD_KEY);
   const mtdName = MTD_KEY ? OPS_DATA.labels[OPS_DATA.months.indexOf(MTD_KEY)].split(' ')[0] : '';
   el('csatTrendNote').textContent = `${MONTHS.length} months` + (MTD_KEY ? ` · ${mtdName} is month to date` : '');
@@ -1324,7 +1324,7 @@ function renderOverview() {
     if (t < 3600) return Math.floor(t / 60) + 'm ' + String(t % 60).padStart(2, '0') + 's';
     return Math.floor(t / 3600) + 'h ' + Math.round((t % 3600) / 60) + 'm';
   };
-  const onDay = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Bogota' });
+  const onDay = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const onN = x && x.onairCases != null ? x.onairCases : null;
   const onList = x && Array.isArray(x.onairList) ? x.onairList : null;
   const onMet = onList ? onList.filter(c => c.met === true).length : null;
