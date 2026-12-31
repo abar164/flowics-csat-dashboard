@@ -22,7 +22,7 @@ import {
   delta, deltaAs, fmtMinSec, fmtHoursShort, monthVerdict, whenChart, esc, fmtDay, backlogView
 } from './utils.js?v=5';
 import * as ui from './components.js?v=5';
-import * as charts from './charts.js?v=6';
+import * as charts from './charts.js?v=7';
 
 // ---------------- state ----------------
 const state = {
@@ -187,9 +187,8 @@ function renderCharts() {
   if (state.tab === 'csat') {
     charts.buildTrendChart(el('trendChart'), MONTHS, DATA, state.monthIdx);
   } else if (state.tab === 'ops') {
-    charts.buildOpsTrendChart(el('opsTrendChart'), OPS_DATA);
-    if (state.backlog && state.backlog.hasTrend) charts.buildBacklogChart(el('backlogChart'), state.backlog);
-    renderReasonsChart();
+    // FRT trend, daily backlog and reasons by month are hidden for now.
+    renderBacklogMonthChart();
   } else if (state.tab === 'trends') {
     renderTrends();
   }
@@ -197,10 +196,10 @@ function renderCharts() {
 
 // ---------------- 1. how are we doing ----------------
 /** One KPI card, same markup as the Overview cards. */
-function kcard({ label, show, st = null, sub = '', sub2 = '', chg = '', vs = '', spk = '', color = null }) {
+function kcard({ label, show, st = null, sub = '', sub2 = '', chg = '', vs = '', spk = '', color = null, info = '' }) {
   return `
     <article class="okpi${st ? ' okpi--' + st : ''}">
-      <div class="okpi__top"><span class="okpi__label">${label}</span>${st ? `<span class="okpi__st">${ST_LABEL[st]}</span>` : ''}</div>
+      <div class="okpi__top"><span class="okpi__label">${label}${info ? ` <i class="okpi__info" tabindex="0" title="${esc(info)}" aria-label="${esc(info)}">i</i>` : ''}</span>${st ? `<span class="okpi__st">${ST_LABEL[st]}</span>` : ''}</div>
       <div class="okpi__val"${color ? ` style="color:${color}"` : ''}>${show}</div>
       ${sub ? `<div class="okpi__sub">${sub}</div>` : ''}
       ${sub2 ? `<div class="okpi__sub">${sub2}</div>` : ''}
@@ -297,11 +296,9 @@ function renderFin(key, d) {
 }
 
 // ---------------- 3. rating mix ----------------
-function renderMix(d) {
-  el('mixNote').textContent = `${d.total} rating${d.total === 1 ? '' : 's'}`;
-  const items = RORDER.filter(r => (d.ratings[r] || 0) > 0).map(r => ({ r, n: d.ratings[r], c: RCOLORS[r] }));
-  const total = items.reduce((s, i) => s + i.n, 0);
-  if (!total) { el('ratingMix').innerHTML = '<p class="remarks-empty">No ratings this month.</p>'; return; }
+/** Donut with a legend: items = [{ name, n, c }]; the centre shows the total. */
+function donutHtml(items, unit, aria) {
+  const total = items.reduce((t, i) => t + i.n, 0);
   const R = 52, CIRC = 2 * Math.PI * R;
   let off = 0;
   const arcs = items.map(i => {
@@ -311,16 +308,23 @@ function renderMix(d) {
     off += len;
     return a;
   }).join('');
-  el('ratingMix').innerHTML = `
-    <svg class="donut__svg" viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Rating mix: ${items.map(i => `${i.r} ${i.n}`).join(', ')}">
+  return `
+    <svg class="donut__svg" viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="${aria}: ${items.map(i => `${i.name} ${i.n}`).join(', ')}">
       <circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--hairline)" stroke-width="18"/>
       ${arcs}
       <text x="70" y="68" text-anchor="middle" class="donut__n">${total}</text>
-      <text x="70" y="86" text-anchor="middle" class="donut__l">ratings</text>
+      <text x="70" y="86" text-anchor="middle" class="donut__l">${unit}</text>
     </svg>
     <ul class="donut__legend">
-      ${items.map(i => `<li><i style="background:${i.c}"></i><span>${i.r}</span><b>${i.n}</b><em>${Math.round(i.n / total * 100)}%</em></li>`).join('')}
+      ${items.map(i => `<li><i style="background:${i.c}"></i><span>${i.name}</span><b>${i.n}</b><em>${Math.round(i.n / total * 100)}%</em></li>`).join('')}
     </ul>`;
+}
+
+function renderMix(d) {
+  el('mixNote').textContent = `${d.total} rating${d.total === 1 ? '' : 's'}`;
+  const items = RORDER.filter(r => (d.ratings[r] || 0) > 0).map(r => ({ name: r, n: d.ratings[r], c: RCOLORS[r] }));
+  if (!items.length) { el('ratingMix').innerHTML = '<p class="remarks-empty">No ratings this month.</p>'; return; }
+  el('ratingMix').innerHTML = donutHtml(items, 'ratings', 'Rating mix');
 }
 
 // ---------------- 4. attention needed ----------------
@@ -407,7 +411,7 @@ function renderOps() {
   const vsN = sw ? sw.label : vs;
   const nc = get('newCases', i);
   const pnc = sw ? sw.newCases : get('newCases', p);
-  el('opsKicker').textContent = 'Case volume · ' + OPS_DATA.labels[i];
+  el('opsKicker').textContent = 'New cases · ' + OPS_DATA.labels[i];
   el('opsBig').textContent = nc ?? '—';
   // Demand, not performance: the hero delta stays neutral so it agrees
   // with the New cases tile a few rows below it.
@@ -484,78 +488,73 @@ function renderOps() {
   const x = extraFor(opsKey);
   const px = p >= 0 ? extraFor(OPS_DATA.months[p]) : null;
 
+  const T = GOALS.trends;
+  const whole2 = n => String(Math.round(n));
+  // New cases is the large figure above; these six sit in a 3 x 2 grid.
+  // P90 cards are left out for the December edition (back in January).
+  const onList = (x && x.onairList) || [];
+  const onMet = onList.filter(c => c.met).length;
   el('opsTiles').innerHTML =
-    // Demand: neutral. More cases arriving is not a win or a loss.
-    ui.tile('New cases', nc ?? '—',
-      deltaAs(nc, pnc, whole, { neutral: true, label: vsN })) +
-    ui.tile('Closed', cc ?? '—',
-      deltaAs(cc, pcc, whole, { label: vsN }),
-      ratio != null ? `${ratio.toFixed(2)}× vs new` : '') +
-    // The share explains what 53 means; the monthly change is secondary,
-    // so it sits under it and drops a step in weight.
-    ui.tile('Reopened', ro ?? '—',
-      sw ? deltaAs(rr, prr, n => n.toFixed(1) + ' pts', { dim: true, label: 'rate ' + vs })
-         : deltaAs(ro, pro, whole, { dim: true, label: vs }),
-      rr != null ? `${rr.toFixed(1)}% of workload` : '',
-      'Reopen rate: reopened ÷ (new cases + reopened). Reopens may include follow-ups or new issues reported through an existing live chat conversation — not failed resolutions.',
-      true) +
-    ui.tile('Total workload', wl ?? '—',
-      sw ? '' : deltaAs(wl, pwl, whole, { neutral: true, label: vs }), sw ? 'month in progress' : '',
-      'New incoming cases + reopened conversations. Activity, not unique conversations.') +
-    // Speed: direction has a clear meaning, so it keeps the colour.
-    ui.tile('First response', fmtMinutes(frt),
-      deltaAs(frt, pfrt, fmtMinSec, { lowerIsBetter: true, label: vsN }), 'median',
-      'Median: the typical case. Half of the cases got a first reply faster than this and half slower.') +
-    ui.tile('Resolution time', fmtHours(res),
-      deltaAs(res, pres, fmtHoursShort, { lowerIsBetter: true, label: vsN }), 'median',
-      'Median: the typical case. Half of the closed cases were resolved faster than this and half slower.') +
-    // The slow tail and on-air: what the medians hide.
-    ui.tile('First response · P90', x && x.frtP90 != null ? fmtWait(x.frtP90) : '—',
-      px ? deltaAs(x?.frtP90, px.frtP90, fmtWait, { lowerIsBetter: true, label: vs }) : '',
-      '9 in 10 cases got a first reply faster than this',
-      'P90: line up all cases from fastest to slowest; this is the time of the case at the 90% mark. 9 in 10 were faster, 1 in 10 slower. It shows how long the slowest cases wait, which the median hides.') +
-    ui.tile('Resolution · P90', x && x.resP90 != null ? fmtDur(x.resP90) : '—',
-      px ? deltaAs(x?.resP90, px.resP90, fmtDur, { lowerIsBetter: true, label: vs }) : '',
-      '9 in 10 closed cases were resolved faster than this',
-      'P90: line up all closed cases from fastest to slowest; this is the time of the case at the 90% mark. 9 in 10 were faster, 1 in 10 slower. A high P90 with a normal median means a few cases are taking far longer than the rest.') +
-    ui.tile('On-air cases', x && x.onairCases != null ? x.onairCases : '—',
-      x && x.onairFrt != null ? `<span class="delta" style="color:${C.text2}">first response ${fmtMinutes(x.onairFrt)} median</span>` : '',
-      'Cases tagged On-air in Intercom', 'Conversations tagged On-air: live broadcasts.');
+    kcard({ label: 'Closed', show: cc ?? '—',
+      chg: chip(cc, pcc, whole2), vs: vsN,
+      sub: ratio != null ? `${ratio.toFixed(2)} closed for every new case` : '' }) +
+    kcard({ label: 'Reopened', show: ro ?? '—',
+      info: 'Reopen rate: reopened ÷ (new cases + reopened). Reopens may include follow-ups or new issues reported through an existing live chat conversation, not failed resolutions.',
+      st: kpiStatus(rr, T.reopenRate, 'le'),
+      sub: rr != null ? `${rr.toFixed(1)}% of workload · target ≤ ${T.reopenRate}%` : '',
+      chg: chip(rr, prr, v => v.toFixed(1) + ' pts', { lowerIsBetter: true }), vs: 'rate ' + vs }) +
+    kcard({ label: 'Total workload', show: wl ?? '—',
+      info: 'New incoming cases + reopened conversations. Activity, not unique conversations.',
+      sub: (nc != null && ro != null ? `${nc} new + ${ro} reopened` : '') + (sw ? ' · month in progress' : ''),
+      chg: sw ? '' : chip(wl, pwl, whole2, { neutral: true }), vs: sw ? '' : vs }) +
+    kcard({ label: 'First response', show: fmtMinutes(frt),
+      info: 'Median: the typical case. Half of the cases got a first reply faster than this and half slower.',
+      st: kpiStatus(frt, T.frtMinutes, 'le'), sub: `Median · target ≤ ${T.frtMinutes} min`,
+      chg: chip(frt, pfrt, fmtMinSec, { lowerIsBetter: true }), vs: vsN }) +
+    kcard({ label: 'Resolution time', show: fmtHours(res),
+      info: 'Median: the typical case. Half of the closed cases were resolved faster than this and half slower.',
+      st: kpiStatus(res, T.resolutionHours, 'le'), sub: `Median · target ≤ ${T.resolutionHours}h`,
+      chg: chip(res, pres, fmtHoursShort, { lowerIsBetter: true }), vs: vsN }) +
+    kcard({ label: 'On-air cases', show: x && x.onairCases != null ? x.onairCases : '—',
+      info: 'Conversations tagged On-air in Intercom: live broadcasts.',
+      sub: onList.length ? `${onMet} of ${onList.length} answered within 5 min` : 'Cases tagged On-air in Intercom',
+      sub2: x && x.onairFrt != null ? `First response ${fmtMinutes(x.onairFrt)} median` : '' });
 
-  el('chanShare').textContent = get('chatPct', i) != null
-    ? `Chat share ${get('chatPct', i)}%` : '';
+  // Channel mix for the month: a donut, like the rating mix.
+  const chat = get('chat', i), email = get('email', i);
+  const chItems = [{ name: 'Chat', n: chat || 0, c: C.accent }, { name: 'Email', n: email || 0, c: C.n400 }].filter(z => z.n > 0);
+  const pcp = get('chatPct', p);
+  el('chanNote').textContent = get('chatPct', i) != null
+    ? `chat ${Math.round(get('chatPct', i))}%` + (pcp != null ? ` · ${OPS_DATA.labels[p].split(' ')[0]} ${Math.round(pcp)}%` : '') : '';
+  el('chanDonut').innerHTML = chItems.length ? donutHtml(chItems, 'new cases', 'New cases by channel')
+    : '<p class="remarks-empty">No channel data for this month yet.</p>';
 
-  const totals = m.chat.map((c, j) => c + m.email[j]);
-  const cmax = Math.max(...totals) * 1.08;
-  el('chanChart').innerHTML =
-    `<div class="chan">${OPS_DATA.labels.map((l, j) => {
-      const bar = ui.channelBar(l, m.chat[j], m.email[j], cmax, j === i);
-      return OPS_DATA.months[j] === MTD_KEY ? bar.replace('chan__col', 'chan__col chan__col--mtd') : bar;
-    }).join('')}</div>` +
-    `<div class="chan__labels">${OPS_DATA.labels.map((l, j) =>
-      `<span class="chan__label">${l.split(' ')[0]}${OPS_DATA.months[j] === MTD_KEY ? ' MTD' : ''}</span>`).join('')}</div>`;
-
-  el('qaLines').innerHTML =
-    ui.statLine('Surveys sent', get('surveysSent', i) ?? '—',
-      sw && sw.surveys != null ? delta(get('surveysSent', i), sw.surveys, '', false, 0, sw.label) : dd('surveysSent', '', false, 0)) +
-    ui.statLine('Conversations rated', get('convRated', i) ?? '—', sw ? '' : dd('convRated', '', false, 0)) +
-    ui.statLine('Response rate', pct('responseRate'), dd('responseRate', ' pts')) +
-    ui.statLine('CSAT score', pct('csatScore'), dd('csatScore', ' pts'));
+  // Survey coverage: four cards.
+  const sv = get('surveysSent', i), psv = sw && sw.surveys != null ? sw.surveys : get('surveysSent', p);
+  const cr = get('convRated', i), resp = get('responseRate', i), cs = get('csatScore', i);
+  el('qaNote').textContent = OPS_DATA.labels[i];
+  el('qaCards').innerHTML =
+    kcard({ label: 'Surveys sent', show: sv ?? '—', chg: chip(sv, psv, whole2, { neutral: true }), vs: sw && sw.surveys != null ? vsN : vs }) +
+    kcard({ label: 'Conversations rated', show: cr ?? '—', chg: sw ? '' : chip(cr, get('convRated', p), whole2, { neutral: true }), vs: sw ? '' : vs }) +
+    kcard({ label: 'Response rate', show: resp != null ? resp + '%' : '—', st: kpiStatus(resp, T.surveyResponse, 'ge'),
+      sub: `target ≥ ${T.surveyResponse}%`, chg: chip(resp, get('responseRate', p), v => v.toFixed(1) + ' pts'), vs }) +
+    kcard({ label: 'CSAT score', show: cs != null ? cs + '%' : '—', st: kpiStatus(cs, GOALS.csat, 'ge'),
+      sub: `goal ${GOALS.csat}%`, chg: chip(cs, get('csatScore', p), v => v.toFixed(1) + ' pts'), vs });
 
   // KB views and active users are filled by hand when a month closes, so
   // a month in progress shows the last closed month, named, not a dash.
   const lastFilled = k => { for (let j = i; j >= 0; j--) if (m[k][j] != null) return j; return -1; };
-  const selfLine = (label, k) => {
+  const selfCard = (label, k) => {
     const j = lastFilled(k);
-    if (j === -1) return ui.statLine(label, '—', '');
-    const v = m[k][j].toLocaleString() + (j !== i ? ` <span class="fact__sub">${OPS_DATA.labels[j].split(' ')[0]}</span>` : '');
-    const dlt = j > 0 && m[k][j - 1] != null ? delta(m[k][j], m[k][j - 1], '', false, 0, 'vs ' + OPS_DATA.labels[j - 1].split(' ')[0]) : '';
-    return ui.statLine(label, v, dlt);
+    if (j === -1) return kcard({ label, show: '—', sub: 'not filled in yet' });
+    return kcard({ label, show: m[k][j].toLocaleString(),
+      sub: j !== i ? `${OPS_DATA.labels[j]} · added when a month closes` : OPS_DATA.labels[j],
+      chg: j > 0 ? chip(m[k][j], m[k][j - 1], n => Math.round(n).toLocaleString(), { neutral: true }) : '',
+      vs: j > 0 ? 'vs ' + OPS_DATA.labels[j - 1].split(' ')[0] : '' });
   };
-  el('selfLines').innerHTML = selfLine('Knowledge Base views', 'kbViews') + selfLine('Active users', 'activeUsers');
+  el('selfCards').innerHTML = selfCard('Knowledge Base views', 'kbViews') + selfCard('Active users', 'activeUsers');
   const kbJ = lastFilled('kbViews');
-  el('selfNote').textContent = kbJ !== -1 && kbJ !== i
-    ? `${OPS_DATA.labels[kbJ].split(' ')[0]} figures · added when a month closes` : '';
+  el('selfNote').textContent = kbJ !== -1 && kbJ !== i ? `${OPS_DATA.labels[kbJ].split(' ')[0]} figures` : '';
 
   renderAgentLoad(opsKey, x, cc, nc);
   renderReasons(opsKey, x);
@@ -673,9 +672,12 @@ function renderTrends() {
   charts.buildTrendLine('tRes', el('tRes'), L, [{ label: 'Median', data: m.resTime }],
     { target: T.resolutionHours, fmt: hrsF, keys });
   el('tnRes').textContent = `hours · target ≤ ${T.resolutionHours}h`;
-  charts.buildTrendLine('tResP90', el('tResP90'), L, [{ label: 'P90', data: ex(x => (x.resP90 == null ? null : x.resP90 / 24)), color: C.accent300 }],
-    { fmt: daysF, keys });
-  el('tnResP90').textContent = 'days · 9 in 10 closed cases were faster';
+  // Resolution P90 is hidden for the December edition; new cases by channel takes its place.
+  charts.buildStackBars('tChan', el('tChan'), L, [
+    { label: 'Chat', data: m.chat, color: C.accent },
+    { label: 'Email', data: m.email, color: C.n400 }
+  ], { keys, totals: K.map((k, j) => (m.chat[j] ?? 0) + (m.email[j] ?? 0)), compact: true });
+  el('tnChan').textContent = 'new cases per month';
 
   charts.buildTrendLine('tFrt', el('tFrt'), L, [{ label: 'Median', data: m.frt }], { target: T.frtMinutes, fmt: minF, keys });
   el('tnFrt').textContent = `median target ≤ ${T.frtMinutes} min`;
@@ -758,6 +760,7 @@ function renderBacklog(bl) {
 
   el('backlogAsOf').textContent = 'Ending snapshot · ' + fmtDay(e.date);
   renderAging(bl.monthKey, bl.ending);
+  renderBacklogCards(bl);
   el('backlogTrendNote').textContent = `Daily snapshots · ${bl.monthLabel}`;
 
   // One snapshot is a valid month-end figure but not a trend: an average
@@ -791,6 +794,66 @@ function renderBacklog(bl) {
     : `<p class="remarks-empty">No category snapshot for this month.</p>`;
 }
 
+// ---------------- backlog health cards + backlog by month ----------------
+/** Six cards in a 3 x 2 grid: size of the backlog, then its age. */
+function renderBacklogCards(bl) {
+  const e = bl.ending, pe = bl.prevEnding;
+  const T = GOALS.trends;
+  const snaps = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === bl.monthKey);
+  const a = snaps[snaps.length - 1];
+  const share = n => (e.total ? `${Math.round(n / e.total * 100)}% of backlog` : '');
+  const ashare = n => (a && a.total ? `${Math.round(n / a.total * 100)}% of ${a.total} cases` : '');
+  const prevL = (bl.prevMonthLabel || '').split(' ')[0];
+  el('backlogCards').innerHTML =
+    kcard({ label: 'Backlog', show: e.total, st: kpiStatus(e.total, T.backlog, 'le'),
+      sub: `open + snoozed · target ≤ ${T.backlog}`,
+      chg: pe ? chip(e.total, pe.total, n => String(n), { lowerIsBetter: true }) : '', vs: pe ? 'vs ' + prevL + ' end' : '' }) +
+    kcard({ label: 'Open', show: e.open, sub: share(e.open) }) +
+    kcard({ label: 'Snoozed', show: e.snoozed, sub: share(e.snoozed) }) +
+    kcard({ label: 'Older than 7 days', show: a ? a.over7 ?? '—' : '—', sub: a ? ashare(a.over7) : 'tracked from Dec 20, 2026' }) +
+    kcard({ label: 'Older than 30 days', show: a ? a.over30 ?? '—' : '—', sub: a ? ashare(a.over30) : 'tracked from Dec 20, 2026' }) +
+    kcard({ label: 'With a Jira ticket', show: a ? a.jira ?? '—' : '—', sub: a ? 'likely waiting on R&D' : 'tracked from Dec 20, 2026',
+      info: 'Open or snoozed cases with a DEV ticket link in the Jira ticket field.' });
+}
+
+/**
+ * Month-end backlog, one bar per month, split into cases waiting on R&D
+ * (a Jira ticket) and the rest, with the total on top. The split comes
+ * from the nightly age check, which starts Dec 20, 2026; months before
+ * that show the total alone.
+ */
+function backlogByMonth() {
+  const keys = Object.keys(BACKLOG).filter(k => BACKLOG[k]?.daily?.length).sort();
+  const rows = keys.map(k => {
+    const end = [...BACKLOG[k].daily].sort((a, z) => a.date.localeCompare(z.date)).pop();
+    const ag = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === k).pop();
+    const jira = ag && ag.jira != null ? Math.min(ag.jira, end.total) : null;
+    return { key: k, total: end.total, date: end.date, jira };
+  });
+  return rows;
+}
+
+function renderBacklogMonthChart() {
+  const rows = backlogByMonth();
+  if (!rows.length) return;
+  const label = k => shortMonth(k);
+  const split = rows.some(r => r.jira != null);
+  const stacks = [
+    { label: 'Without R&D', data: rows.map(r => (r.jira != null ? r.total - r.jira : null)), color: C.accent },
+    { label: 'With R&D (Jira ticket)', data: rows.map(r => r.jira), color: C.accent300 },
+    { label: 'Total (R&D split not recorded)', data: rows.map(r => (r.jira == null ? r.total : null)), color: C.n700 }
+  ].filter(st => st.data.some(v => v != null));
+  charts.buildStackBars('blMonth', el('blMonthChart'), rows.map(r => label(r.key)), stacks,
+    { keys: rows.map(r => r.key), totals: rows.map(r => r.total) });
+  const last = rows[rows.length - 1];
+  el('blMonthNote').textContent = `cases at month end · ${label(rows[0].key)}–${label(last.key)}`;
+  el('blMonthFoot').textContent = (split
+    ? 'Open and snoozed cases on the last day of each month. The R&D split comes from the nightly age check, which starts Dec 20, 2026, so earlier months show the total only.'
+    : 'Open and snoozed cases on the last day of each month.') +
+    (last.date.slice(8) !== String(new Date(+last.key.slice(0, 4), +last.key.slice(5, 7), 0).getDate())
+      ? ` ${label(last.key)} is as of ${fmtDay(last.date)}.` : '');
+}
+
 // ---------------- backlog age ----------------
 function renderAging(key, ending) {
   const snaps = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === key);
@@ -810,7 +873,7 @@ function renderAging(key, ending) {
   // The age check and the backlog snapshot come from two nightly runs at
   // different times, so a case can open or close in between.
   const gap = ending && ending.total !== a.total
-    ? ` The backlog snapshot above counts ${ending.total}: the two are taken at different times of the night, so a case can open or close in between.` : '';
+    ? ` The Backlog card counts ${ending.total}: the two checks run at different times of the night, so a case can open or close in between.` : '';
   el('agingNote').textContent = `Age of the ${a.total} open and snoozed cases in Intercom at the end of ${fmtDay(a.date)} (median ${a.medianAge} days).${gap}`;
 }
 
