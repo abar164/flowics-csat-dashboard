@@ -381,3 +381,23 @@
   .ovrow .ovtbl__head { position: sticky; top: 0; background: var(--surface2); }
 }
 @media (max-width: 1199px) { .ovrow { display: flex; flex-direction: column; gap: 12px; } }
+@media (min-width: 1200px) and (max-height: 860px) {
+  /* Shorter desktop screens (e.g. 1366x768): tighter header, cards and footer */
+  .topbar { padding-top: 12px; }
+  .topbar__kicker { margin-bottom: 2px; }
+  .topbar__title { font-size: 22px; }
+  .tabs { margin-top: 4px; }
+  .tab { padding: 10px 2px; }
+  #overviewPanel { padding-top: 12px; }
+  #overviewPanel .ovw { gap: 10px; }
+  #ovStatus { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  #ovStatus .ovs__line { margin: 0; }
+  .okpi { padding: 10px 14px; gap: 2px; }
+  .okpi__val { font-size: 30px; }
+  .ovp { padding: 12px 14px; gap: 8px; }
+  .ovn { font-size: 24px; }
+  .ovtbl__row { padding: 6px 0; }
+  .ovrow .ovtbl { max-height: 196px; }
+  #overviewPanel { gap: 8px; }
+  .footer { margin-top: 12px; padding: 10px var(--pad) 12px; }
+}
