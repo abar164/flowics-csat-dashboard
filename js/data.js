@@ -10314,7 +10314,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-31T05:15:06.733Z",
+  "generatedAt": "2026-12-31T05:51:14.486Z",
   "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
@@ -10333,11 +10333,28 @@ export const OPS_EXTRA = {
       "resP90": 241.25,
       "onairCases": 3,
       "onairFrt": 0.62,
+      "onairList": [
+        {
+          "created": "2026-12-11T22:18:44.000Z",
+          "frtSec": 37,
+          "met": true
+        },
+        {
+          "created": "2026-12-18T20:59:57.000Z",
+          "frtSec": 17,
+          "met": true
+        },
+        {
+          "created": "2026-12-20T15:20:17.000Z",
+          "frtSec": 61,
+          "met": true
+        }
+      ],
       "reasons": {
+        "Not working": 17,
         "Sin clasificar (abierto)": 8,
         "Integration issue": 1,
         "How-to / Question": 44,
-        "Not working": 17,
         "Other / Unknown": 6,
         "Bug confirmed": 5,
         "User Error": 1,
@@ -10378,7 +10395,7 @@ export const OPS_EXTRA = {
         "surveys": 120
       },
       "periodDays": 30,
-      "updatedAt": "2026-12-31T05:12:52.497Z"
+      "updatedAt": "2026-12-31T05:48:08.687Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -10396,6 +10413,63 @@ export const OPS_EXTRA = {
       "resP90": 282.16,
       "onairCases": 11,
       "onairFrt": 2.9,
+      "onairList": [
+        {
+          "created": "2026-11-10T11:00:13.000Z",
+          "frtSec": 4860,
+          "met": false
+        },
+        {
+          "created": "2026-11-13T18:41:47.000Z",
+          "frtSec": 38,
+          "met": true
+        },
+        {
+          "created": "2026-11-16T01:37:46.000Z",
+          "frtSec": 1373,
+          "met": false
+        },
+        {
+          "created": "2026-11-16T18:06:21.000Z",
+          "frtSec": 111,
+          "met": true
+        },
+        {
+          "created": "2026-11-17T22:10:01.000Z",
+          "frtSec": 27,
+          "met": true
+        },
+        {
+          "created": "2026-11-25T23:30:46.000Z",
+          "frtSec": 75,
+          "met": true
+        },
+        {
+          "created": "2026-11-25T23:36:26.000Z",
+          "frtSec": 5456,
+          "met": false
+        },
+        {
+          "created": "2026-11-28T00:49:24.000Z",
+          "frtSec": 2556,
+          "met": false
+        },
+        {
+          "created": "2026-11-28T17:17:18.000Z",
+          "frtSec": 174,
+          "met": true
+        },
+        {
+          "created": "2026-11-29T01:22:46.000Z",
+          "frtSec": 369,
+          "met": false
+        },
+        {
+          "created": "2026-11-29T15:27:51.000Z",
+          "frtSec": 138,
+          "met": true
+        }
+      ],
       "reasons": {
         "Data discrepancy": 6,
         "Not working": 24,
@@ -10442,7 +10516,7 @@ export const OPS_EXTRA = {
       "newCases": null,
       "prevMtd": null,
       "periodDays": 30,
-      "updatedAt": "2026-12-31T05:10:34.136Z"
+      "updatedAt": "2026-12-31T05:47:39.232Z"
     },
     "2026-07": {
       "finParticipated": 85,
@@ -10460,6 +10534,7 @@ export const OPS_EXTRA = {
       "resP90": 85.13,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Sin clasificar": 143,
         "Resuelto por Fin": 25
@@ -10511,6 +10586,7 @@ export const OPS_EXTRA = {
       "resP90": 62.86,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "How-to / Question": 1,
         "Bug suspected": 1,
@@ -10566,6 +10642,7 @@ export const OPS_EXTRA = {
       "resP90": 40.22,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Sin clasificar": 161,
         "How-to / Question": 1,
@@ -10612,6 +10689,7 @@ export const OPS_EXTRA = {
       "resP90": 29.78,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Not working": 1,
         "Integration issue": 1,
@@ -10659,6 +10737,7 @@ export const OPS_EXTRA = {
       "resP90": 28.83,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Data discrepancy": 1,
         "Sin clasificar": 109,
@@ -10705,6 +10784,7 @@ export const OPS_EXTRA = {
       "resP90": 46.11,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Sin clasificar": 155,
         "Resuelto por Fin": 13
@@ -10750,6 +10830,7 @@ export const OPS_EXTRA = {
       "resP90": 32.72,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Not working": 1,
         "Sin clasificar": 175,
@@ -10796,6 +10877,7 @@ export const OPS_EXTRA = {
       "resP90": 30.97,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Feature request": 1,
         "Sin clasificar": 189,
@@ -10848,6 +10930,7 @@ export const OPS_EXTRA = {
       "resP90": 185.42,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Not working": 28,
         "Bug suspected": 17,
@@ -10913,6 +10996,7 @@ export const OPS_EXTRA = {
       "resP90": 127.49,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "How-to / Question": 21,
         "Account / Administrative": 7,
@@ -10977,6 +11061,7 @@ export const OPS_EXTRA = {
       "resP90": 156.74,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Performance / Latency": 2,
         "Account / Administrative": 1,
@@ -11033,6 +11118,7 @@ export const OPS_EXTRA = {
       "resP90": 59.42,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Data discrepancy": 1,
         "Access / Permissions": 1,
@@ -11087,6 +11173,7 @@ export const OPS_EXTRA = {
       "resP90": 56.05,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Sin clasificar": 184,
         "Resuelto por Fin": 32
@@ -11144,6 +11231,7 @@ export const OPS_EXTRA = {
       "resP90": 78.63,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Not working": 2,
         "Bug confirmed": 2,
@@ -11198,6 +11286,7 @@ export const OPS_EXTRA = {
       "resP90": 25.95,
       "onairCases": 0,
       "onairFrt": null,
+      "onairList": null,
       "reasons": {
         "Sin clasificar": 153,
         "Resuelto por Fin": 14
