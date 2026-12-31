@@ -1249,7 +1249,8 @@ function renderOverview() {
   const fmtSec = v => {
     if (v == null) return '—';
     const t = Math.round(v);
-    if (t < 3600) return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    if (t < 60) return t + 's';
+    if (t < 3600) return Math.floor(t / 60) + 'm ' + String(t % 60).padStart(2, '0') + 's';
     return Math.floor(t / 3600) + 'h ' + Math.round((t % 3600) / 60) + 'm';
   };
   const onDay = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Bogota' });
