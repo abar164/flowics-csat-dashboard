@@ -162,6 +162,7 @@ function switchTab(tab) {
   state.tab = tab;
   el('tabOverviewBtn').classList.toggle('tab--active', tab === 'overview');
   el('overviewPanel').style.display = tab === 'overview' ? 'flex' : 'none';
+  el('ovPeriod').style.display = tab === 'overview' ? '' : 'none';
   el('tabCsatBtn').classList.toggle('tab--active', tab === 'csat');
   el('tabOpsBtn').classList.toggle('tab--active', tab === 'ops');
   el('tabTrendsBtn').classList.toggle('tab--active', tab === 'trends');
