@@ -307,3 +307,82 @@ export function buildReasonsChart(canvas, labels, stacks, keys = null) {
     }
   });
 }
+
+/**
+ * Stacked monthly bars with the total written above each bar and each
+ * segment's value inside it when there is room. `stacks` =
+ * [{ label, data, color }]; `totals` = one number per bar. The month in
+ * progress is marked MTD.
+ */
+export function buildStackBars(key, canvas, labels, stacks, { keys = null, totals = null, compact = false } = {}) {
+  const valueLabels = {
+    id: 'valueLabels',
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.textAlign = 'center';
+      // segment values, inside the bar when it is tall enough
+      if (!compact) {
+        chart.data.datasets.forEach((ds, di) => {
+          const meta = chart.getDatasetMeta(di);
+          if (meta.hidden) return;
+          meta.data.forEach((bar, j) => {
+            const v = ds.data[j];
+            if (v == null || v === 0) return;
+            const h = Math.abs(bar.base - bar.y);
+            if (h < 16 || (totals && v === totals[j])) return;
+            ctx.font = `500 11px ${C.font}`;
+            ctx.fillStyle = ds.backgroundColor === C.accent300 ? C.bg : C.text;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(v), bar.x, (bar.y + bar.base) / 2);
+          });
+        });
+      }
+      // totals above the bars
+      if (totals) {
+        ctx.font = `600 ${compact ? 11 : 13}px ${C.font}`;
+        ctx.fillStyle = C.text;
+        ctx.textBaseline = 'bottom';
+        totals.forEach((t, j) => {
+          if (t == null) return;
+          let top = Infinity, x = null;
+          chart.data.datasets.forEach((ds, di) => {
+            const bar = chart.getDatasetMeta(di).data[j];
+            if (bar && ds.data[j] != null) { top = Math.min(top, bar.y); x = bar.x; }
+          });
+          if (x != null) ctx.fillText(String(t), x, top - 4);
+        });
+      }
+      ctx.restore();
+    }
+  };
+  const max = totals ? Math.max(...totals.filter(v => v != null)) : undefined;
+  mount(key, canvas, {
+    type: 'bar',
+    data: {
+      labels: labels.map((l, i) => mtdLabel(l.replace(' 20', " '"), keys && keys[i])),
+      datasets: stacks.map(s => ({
+        label: s.label, data: s.data, backgroundColor: s.color,
+        borderWidth: 0, borderRadius: 2, barPercentage: compact ? .6 : .55, stack: 's'
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      layout: { padding: { top: 18 } },
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { ...legend(), display: stacks.length > 1 },
+        tooltip: {
+          ...tooltip(), displayColors: true,
+          filter: item => item.parsed.y != null,
+          callbacks: totals ? { footer: items => (items.length ? `Total ${totals[items[0].dataIndex]}` : '') } : {}
+        }
+      },
+      scales: {
+        y: { stacked: true, min: 0, suggestedMax: max ? Math.ceil(max * 1.12) : undefined, ticks: { precision: 0, maxTicksLimit: 5, ...ticks() }, grid: grid(), border: { display: false } },
+        x: { stacked: true, ticks: { autoSkip: true, maxTicksLimit: compact ? 9 : 14, maxRotation: 0, ...ticks() }, grid: { display: false }, border: { color: C.axis } }
+      }
+    },
+    plugins: [valueLabels]
+  });
+}
