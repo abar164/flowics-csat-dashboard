@@ -5,8 +5,8 @@
 // delegation in app.js.
 // ============================================================
 
-import { BADGE, NEGATIVE_R } from './config.js';
-import { esc, isFin, firstName, csatColor } from './utils.js';
+import { BADGE, NEGATIVE_R } from './config.js?v=5';
+import { esc, isFin, firstName, csatColor } from './utils.js?v=5';
 
 /** Small rating label. */
 export function ratingBadge(rating) {
