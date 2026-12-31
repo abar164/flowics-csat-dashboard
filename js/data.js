@@ -10314,7 +10314,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-31T23:35:47.203Z",
+  "generatedAt": "2026-12-31T23:56:22.509Z",
   "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
@@ -10351,22 +10351,21 @@ export const OPS_EXTRA = {
         }
       ],
       "reasons": {
-        "Billing / Commercial": 4,
+        "Sin clasificar (abierto)": 3,
+        "Bug confirmed": 3,
+        "Service Request": 12,
+        "How-to / Question": 36,
+        "Billing / Commercial": 5,
         "Configuration": 11,
-        "How-to / Question": 33,
         "Not Applicable": 11,
-        "Service Request": 11,
-        "Unresolved": 3,
+        "Cause Unknown": 3,
         "Access / Permissions": 2,
         "Performance / Latency": 2,
         "Resuelto por Fin": 4,
         "External Cause": 5,
         "Feature request": 5,
-        "Bug confirmed": 3,
         "Bug suspected": 3,
-        "Incident / Outage": 2,
-        "Sin clasificar (abierto)": 7,
-        "Other / Unknown": 1
+        "Incident / Outage": 2
       },
       "agents": [
         {
@@ -10473,23 +10472,21 @@ export const OPS_EXTRA = {
         }
       ],
       "reasons": {
+        "External Cause": 6,
+        "Bug suspected": 12,
         "How-to / Question": 34,
         "Configuration": 23,
         "Billing / Commercial": 9,
-        "Bug suspected": 11,
         "Not Applicable": 19,
         "Access / Permissions": 5,
-        "Unresolved": 10,
+        "Cause Unknown": 10,
         "Data Issue": 2,
-        "External Cause": 5,
         "Service Request": 11,
         "Resuelto por Fin": 5,
         "Bug confirmed": 5,
         "Feature request": 5,
         "Performance / Latency": 3,
-        "Incident / Outage": 9,
-        "Integration issue": 1,
-        "Data discrepancy": 1
+        "Incident / Outage": 9
       },
       "agents": [
         {
@@ -10650,7 +10647,7 @@ export const OPS_EXTRA = {
       "reasons": {
         "Sin clasificar": 161,
         "Resuelto por Fin": 52,
-        "Unresolved": 1
+        "Cause Unknown": 1
       },
       "agents": [
         {
@@ -10838,7 +10835,7 @@ export const OPS_EXTRA = {
       "reasons": {
         "Sin clasificar": 175,
         "Resuelto por Fin": 22,
-        "Unresolved": 1
+        "Cause Unknown": 1
       },
       "agents": [
         {
@@ -10942,7 +10939,7 @@ export const OPS_EXTRA = {
         "Incident / Outage": 31,
         "Resuelto por Fin": 16,
         "Service Request": 12,
-        "Unresolved": 12,
+        "Cause Unknown": 12,
         "External Cause": 4,
         "Bug confirmed": 11,
         "Not Applicable": 25,
@@ -11006,7 +11003,7 @@ export const OPS_EXTRA = {
         "How-to / Question": 21,
         "Feature request": 4,
         "Billing / Commercial": 6,
-        "Unresolved": 2,
+        "Cause Unknown": 2,
         "Not Applicable": 40,
         "Configuration": 10,
         "Bug suspected": 3,
