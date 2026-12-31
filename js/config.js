@@ -1,30 +1,38 @@
 // ============================================================
 // config.js — design tokens, goals, and rating taxonomy.
-// Palette: purple is the brand and the default data colour.
+// Palette: Vizrt brand guide 2026. Viz Orange is the highlight.
 // Semantic colours (ok / warn / bad) are used sparingly and only
 // where the colour carries meaning. Mirror any change in
 // css/styles.css (:root) — Chart.js needs the values in JS.
 // ============================================================
 
 export const C = {
-  bg: '#161826', surface: '#232532', surface2: '#2b2d3b', border: '#3f424d',
+  bg: '#212020', surface: '#2b2a29', surface2: '#353433', border: '#444342',
 
-  // the single brand accent + its ramp (100 = lightest, 900 = darkest)
-  accent: '#9184d9',
-  accent300: '#d2cefd', accent400: '#b5abfc', accent700: '#5d5294', accent900: '#2b2741',
+  // Viz Orange highlights; its soft and dark steps carry second series
+  accent: '#ff5701',
+  accent300: '#ffbf93', accent400: '#ff8a4c', accent700: '#b33d00', accent900: '#3d2416',
 
-  // neutrals
-  n200: '#e4e7f5', n300: '#cfd3e5', n400: '#b2b6ca', n600: '#75798c', n700: '#595d6c', n800: '#3f424d',
+  // brand neutrals (charcoal tints)
+  n200: '#eeedeb', n300: '#d6d4d1', n400: '#b0aeab', n600: '#8a8a8a', n700: '#555454', n800: '#444342',
 
-  text: '#e9e9ed',
-  text2: 'rgba(233,233,237,.62)',
-  text3: 'rgba(233,233,237,.45)',
+  // secondary palette, for categories only
+  blue: '#0283ff', midBlue: '#85beff', pink: '#fe4eae', green: '#00d928',
+
+  text: '#eeedeb',
+  text2: 'rgba(238,237,235,.68)',
+  text3: 'rgba(238,237,235,.55)',
+  grid: 'rgba(238,237,235,.07)',
+  axis: 'rgba(238,237,235,.16)',
 
   // semantic — meaning only, never decoration
-  ok: '#6ee7a8',      // clearly good: at or above goal, zero detractors
-  warn: '#e0b95f',    // neutral / needs a look
-  bad: '#f08c86',     // detractors, missed goals
-  flat: 'rgba(233,233,237,.45)'
+  ok: '#01cc3b',      // clearly good: at or above goal, zero detractors
+  warn: '#ffbf93',    // neutral / needs a look
+  bad: '#ff6b6b',     // detractors, missed goals
+  target: '#85beff',  // dashed target lines
+  flat: 'rgba(238,237,235,.55)',
+
+  font: "'Pretendard Std', 'Pretendard', system-ui, sans-serif"
 };
 
 export const GOALS = {
@@ -44,7 +52,10 @@ export const GOALS = {
 
   // Workload is activity, so it only earns narration on a real swing.
   workloadMoveAbs: 20,
-  workloadMovePct: 10
+  workloadMovePct: 10,
+
+  // Trends tab targets
+  trends: { frtMinutes: 5, resolutionHours: 8, reopenRate: 20, surveyResponse: 35, backlog: 20 }
 };
 
 export const REMARKS_PER_PAGE = [6, 10, 20];
@@ -55,19 +66,19 @@ export const NEGATIVE_R = new Set(['Bad', 'Terrible']);
 
 export const RORDER = ['Amazing', 'Great', 'Neutral', 'Ok', 'Bad', 'Terrible'];
 
-// Positives in the brand purple, neutrals amber, negatives red.
+// Positives in Viz Orange, neutrals in charcoal tints, negatives red.
 export const RCOLORS = {
-  Amazing: '#9184d9', Great: '#5d5294', Neutral: '#e0b95f',
-  Ok: '#b08e42', Bad: '#f08c86', Terrible: '#c76860'
+  Amazing: '#ff5701', Great: '#ffbf93', Neutral: '#8a8a8a',
+  Ok: '#555454', Bad: '#ff6b6b', Terrible: '#d94848'
 };
 
 export const BADGE = {
-  Amazing:  { bg: 'rgba(145,132,217,.18)', fg: '#d2cefd' },
-  Great:    { bg: 'rgba(145,132,217,.10)', fg: '#b5abfc' },
-  Neutral:  { bg: 'rgba(224,185,95,.14)',  fg: '#e0b95f' },
-  Ok:       { bg: 'rgba(224,185,95,.10)',  fg: '#e0b95f' },
-  Bad:      { bg: 'rgba(240,140,134,.14)', fg: '#f08c86' },
-  Terrible: { bg: 'rgba(240,140,134,.20)', fg: '#f08c86' }
+  Amazing:  { bg: 'rgba(255,87,1,.18)',    fg: '#ffbf93' },
+  Great:    { bg: 'rgba(255,87,1,.10)',    fg: '#ffbf93' },
+  Neutral:  { bg: 'rgba(238,237,235,.10)', fg: '#d6d4d1' },
+  Ok:       { bg: 'rgba(238,237,235,.07)', fg: '#d6d4d1' },
+  Bad:      { bg: 'rgba(255,107,107,.14)', fg: '#ff6b6b' },
+  Terrible: { bg: 'rgba(255,107,107,.20)', fg: '#ff6b6b' }
 };
 
 export const ME_NAMES  = ['andres barraza', 'andrés barraza'];
