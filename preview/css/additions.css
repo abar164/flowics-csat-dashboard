@@ -401,3 +401,31 @@
   #overviewPanel { gap: 8px; }
   .footer { margin-top: 12px; padding: 10px var(--pad) 12px; }
 }
+
+/* Satisfaction tab in the Overview style (Dec 31 2026) */
+#csatPanel { padding-top: 18px; gap: 14px; }
+.csat2__verdict { margin: 0; font-size: 14px; color: var(--text2); }
+.okpis--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.okpis--fin { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cols2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.cols2 > .panel { display: flex; flex-direction: column; }
+.csat2__agents .panel__foot { margin-top: auto; padding-top: 10px; }
+#csatPanel .panel { padding: 18px 20px; }
+#csatPanel .panel__head { margin-bottom: 12px; }
+.donut { display: flex; align-items: center; gap: 28px; flex: 1; }
+.donut__svg { flex: none; }
+.donut__n { font-size: 26px; font-weight: 600; fill: var(--text); font-family: var(--font); }
+.donut__l { font-size: 11px; fill: var(--text3); font-family: var(--font); }
+.donut__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1; }
+.donut__legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 48px; gap: 10px; align-items: center; font-size: 14px; }
+.donut__legend i { width: 10px; height: 10px; border-radius: 3px; }
+.donut__legend b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.donut__legend em { font-style: normal; color: var(--text2); text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 13px; }
+.chartbox--csat { height: 200px; }
+@media (max-width: 1300px) { .okpis--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .cols2 { grid-template-columns: 1fr; } .okpis--fin { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .okpis--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .donut { flex-direction: column; align-items: stretch; gap: 16px; }
+  .donut__svg { align-self: center; }
+}
