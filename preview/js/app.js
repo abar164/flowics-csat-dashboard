@@ -1246,30 +1246,28 @@ function renderOverview() {
   el('ovStatus').innerHTML = `<div class="ovs__title"><i aria-hidden="true">${level === 'ok' ? '✓' : '!'}</i>${title}</div><p class="ovs__line">${parts.join(' ')}</p>`;
 
   // ---- live broadcast ----
-  const fmtMit = v => (v < 60 ? Math.round(v) + ' min' : Math.floor(v / 60) + 'h ' + Math.round(v % 60) + 'm');
+  const fmtSec = v => {
+    if (v == null) return '—';
+    const t = Math.round(v);
+    if (t < 3600) return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    return Math.floor(t / 3600) + 'h ' + Math.round((t % 3600) / 60) + 'm';
+  };
+  const onDay = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Bogota' });
   const onN = x && x.onairCases != null ? x.onairCases : null;
-  const onW = x && x.onairWithin5m != null ? x.onairWithin5m : null;
-  const onIn = onN && onW != null
-    ? `<div class="${onW < onN ? 'ovwarn' : ''}"><span class="ovn">${pct0(onW, onN)}%</span><span class="ovl">Answered within 5 min</span><span class="ovs2">${onW} of ${onN} On-air cases</span></div>`
-    : `<div class="ovmute"><span class="ovn">—</span><span class="ovl">Answered within 5 min</span></div>`;
-  const mitN = x && x.mitigationRecorded != null ? x.mitigationRecorded : 0;
-  const mitCell = mitN > 0 && x.mitigationMedian != null
-    ? `<div><span class="ovn">${fmtMit(x.mitigationMedian)}</span><span class="ovl">Median time to mitigation</span><span class="ovs2">${mitN} of ${onN} recorded</span></div>`
-    : `<div class="ovmute"><span class="ovn">Not tracked</span><span class="ovl">Time to mitigation</span>${onN ? `<span class="ovs2">0 of ${onN} recorded</span>` : ''}</div>`;
-  const slaT = x && x.slaHit != null && x.slaMissed != null ? x.slaHit + x.slaMissed : 0;
-  const slaCell = slaT
-    ? `<div class="${x.slaHit / slaT < 0.9 ? 'ovwarn' : ''}"><span class="ovn">${(x.slaHit / slaT * 100).toFixed(1)}%</span><span class="ovl">SLAs met (all)</span><span class="ovs2">${x.slaHit} of ${slaT}</span></div>`
-    : `<div class="ovmute"><span class="ovn">—</span><span class="ovl">SLAs met (all)</span></div>`;
+  const onList = x && Array.isArray(x.onairList) ? x.onairList : null;
+  const onMet = onList ? onList.filter(c => c.met === true).length : null;
+  const onCo = onList ? onList.some(c => c.company) : false;
+  const onRows = onList && onList.length
+    ? `<div class="ovtbl${onCo ? '' : ' ovtbl--noco'}" role="table" aria-label="On-air cases">
+        <div class="ovtbl__row ovtbl__head" role="row"><span role="columnheader">Date</span>${onCo ? '<span role="columnheader">Company</span>' : ''}<span role="columnheader">First response</span><span role="columnheader">5-min target</span></div>
+        ${onList.map(c => `<div class="ovtbl__row" role="row"><span role="cell" class="ovtbl__num">${onDay(c.created)}</span>${onCo ? `<span role="cell" class="ovtbl__co">${esc(c.company || 'No company')}</span>` : ''}<span role="cell" class="ovtbl__num">${fmtSec(c.frtSec)}</span><span role="cell">${c.met === true ? '<b class="ovtag ovtag--ok">Met</b>' : c.met === false ? '<b class="ovtag ovtag--bad">Missed</b>' : '<b class="ovtag">No reply</b>'}</span></div>`).join('')}
+      </div>`
+    : `<p class="ovtbl__empty">${onList ? 'No On-air cases this month.' : 'Case list available from Nov 2026.'}</p>`;
   el('ovLive').innerHTML = `
     <div class="ovp__title ovp__title--accent">Live broadcast performance</div>
-    <div class="ovgrid ovgrid--5">
-      <div><span class="ovn">${x && x.onairCases != null ? x.onairCases : '—'}</span><span class="ovl">On-air incidents</span></div>
-      <div><span class="ovn">${x && x.onairFrt != null ? fmtMinutes(x.onairFrt) : '—'}</span><span class="ovl">Median first response</span></div>
-      ${onIn}
-      ${mitCell}
-      ${slaCell}
-    </div>
-    <p class="ovp__foot">On-air incidents are conversations tagged On-air in Intercom, including ones the team opened (tag in use since Nov 2026). "Answered within 5 min" uses the first reply time. "SLAs met" counts every Intercom SLA (On-air and Enterprise) that was hit or missed. Time to mitigation comes from the "Minutes to mitigation" field on On-air cases.</p>`;
+    <div class="ovlive__top"><span class="ovn">${onN != null ? onN : '—'}</span><span class="ovl">On-air cases${onList && onList.length ? ` · ${onMet} of ${onList.length} answered within 5 min` : ''}</span></div>
+    ${onRows}
+    <p class="ovp__foot">Conversations tagged On-air in Intercom, including ones the team opened. The 5-minute target uses the time to the first teammate reply.${onCo ? " Company is the customer's company in Intercom." : ''}</p>`;
 
   // ---- backlog health ----
   if (ag && ag.total) {
