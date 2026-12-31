@@ -22,7 +22,7 @@ import {
   delta, deltaAs, fmtMinSec, fmtHoursShort, monthVerdict, whenChart, esc, fmtDay, backlogView
 } from './utils.js?v=5';
 import * as ui from './components.js?v=5';
-import * as charts from './charts.js?v=7';
+import * as charts from './charts.js?v=8';
 
 // ---------------- state ----------------
 const state = {
@@ -657,14 +657,17 @@ function renderTrends() {
   const daysF = v => (Math.round(v * 10) / 10) + 'd';
   const keys = K;
 
+  // Hollow points: months with fewer than 30 ratings, where one rating moves the score a lot.
+  const LOW_N = 30;
   charts.buildTrendLine('tCsat', el('tCsat'), L, [
-    { label: 'Monthly', data: m.csatScore },
+    { label: 'Monthly', data: m.csatScore, pointFill: m.convRated.map(n => (n != null && n < LOW_N ? C.bg : C.accent)), n: m.convRated },
     { label: '90-day', data: K.map(k => EXTRA.csat90?.[k]?.csat ?? null), color: C.accent400, dash: [3, 3] }
-  ], { target: GOALS.csat, fmt: pctF, min: 85, max: 100, keys });
-  el('tnCsat').textContent = `target ${GOALS.csat}%`;
+  ], { target: GOALS.csat, fmt: pctF, min: 80, max: 100, keys });
+  el('tnCsat').textContent = `target ${GOALS.csat}% · hollow point = under ${LOW_N} ratings`;
 
+  const SHOW_HIDDEN = false; // backlog, survey rate and on-air are hidden for December
   const endBacklog = K.map(k => { const b = BACKLOG[k]; if (!b || !b.daily || !b.daily.length) return null; return [...b.daily].sort((a, z) => a.date.localeCompare(z.date)).pop().total; });
-  charts.buildTrendLine('tBacklog', el('tBacklog'), L, [{ label: 'Month-end backlog', data: endBacklog }], { target: T.backlog, fmt: v => v, keys });
+  if (SHOW_HIDDEN) charts.buildTrendLine('tBacklog', el('tBacklog'), L, [{ label: 'Month-end backlog', data: endBacklog }], { target: T.backlog, fmt: v => v, keys });
   el('tnBacklog').textContent = `target ≤ ${T.backlog} · snapshots since Jul 2026`;
 
   // Median (hours) and P90 (days) differ by an order of magnitude, so each
@@ -685,7 +688,7 @@ function renderTrends() {
   charts.buildTrendLine('tReopen', el('tReopen'), L, [{ label: 'Reopen rate', data: m.reopenRate }], { target: T.reopenRate, fmt: v => Math.round(v) + '%', keys });
   el('tnReopen').textContent = `% of workload (new + reopened) · target ≤ ${T.reopenRate}%`;
 
-  charts.buildTrendLine('tSurvey', el('tSurvey'), L, [{ label: 'Response rate', data: m.responseRate }], { target: T.surveyResponse, fmt: v => Math.round(v) + '%', keys });
+  if (SHOW_HIDDEN) charts.buildTrendLine('tSurvey', el('tSurvey'), L, [{ label: 'Response rate', data: m.responseRate }], { target: T.surveyResponse, fmt: v => Math.round(v) + '%', keys });
   el('tnSurvey').textContent = `target ≥ ${T.surveyResponse}%`;
 
   // Rates, not counts, so a quiet month does not read as Fin doing worse.
@@ -700,7 +703,9 @@ function renderTrends() {
   // The On-air tag exists since Nov 2026: the chart starts there.
   const onair = ex(x => x.onairCases);
   const firstOn = onair.findIndex(v => v > 0);
-  if (firstOn === -1) {
+  if (!SHOW_HIDDEN) {
+    // hidden for December
+  } else if (firstOn === -1) {
     el('tnOnair').textContent = 'no On-air tags yet';
   } else {
     charts.buildTrendLine('tOnair', el('tOnair'), L.slice(firstOn), [
