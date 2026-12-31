@@ -429,3 +429,13 @@
   .donut { flex-direction: column; align-items: stretch; gap: 16px; }
   .donut__svg { align-self: center; }
 }
+
+/* Satisfaction: large monthly CSAT beside five cards; "cases" after Fin figures */
+.csat2__top { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.csat2__top .hero__fig { min-width: 0; max-width: none; }
+.csat2__top .hero__verdict { margin-bottom: 0; }
+.okpis--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.okpi__val small { font-size: 14px; font-weight: 500; color: var(--text2); margin-left: 6px; letter-spacing: 0; }
+@media (max-width: 1300px) { .okpis--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .csat2__top { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 640px) { .okpis--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
