@@ -592,7 +592,7 @@ function renderAgentLoad(key, x, closedTotal, newTotal) {
 // Two buckets are states, not reasons: a case that is still open has no
 // reason yet (the team sets it on closing), and Fin can close a case
 // without one. They are counted apart from the reasons.
-const NOT_A_REASON = ['Sin clasificar (abierto)', 'Resuelto por Fin', 'Sin clasificar'];
+const NOT_A_REASON = ['Sin clasificar (abierto)', 'Resuelto por Fin', 'Sin clasificar', 'Not Applicable', 'Spam'];
 const REASON_LABEL = r => (r === 'Resuelto por Fin' ? 'Resolved by Fin' : r === 'Sin clasificar (abierto)' ? 'Still open (no reason yet)' : r === 'Sin clasificar' ? 'No reason set' : r);
 
 function renderReasons(key, x) {
@@ -622,6 +622,8 @@ function renderReasons(key, x) {
   if (open) bits.push(`${open} still open (the reason is set on closing)`);
   if (fin) bits.push(`${fin} closed by Fin without a reason`);
   if (none) bits.push(`${none} closed without a reason`);
+  const notCases = (r['Not Applicable'] || 0) + (r['Spam'] || 0);
+  if (notCases) bits.push(`${notCases} not support cases (spam, tests, duplicates)`);
   el('reasonsRest').textContent = bits.length ? 'Without a reason: ' + bits.join(' · ') + '.' : '';
 }
 
