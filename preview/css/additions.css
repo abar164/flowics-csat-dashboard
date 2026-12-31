@@ -367,3 +367,8 @@
 
 /* Management priorities hidden for now (Dec 31 2026); remove this rule to show it again */
 #ovPriorities { display: none; }
+
+/* Overview fits one desktop screen (Dec 31 2026): period on the tab row, tighter spacing */
+.tabs__period { margin-left: auto; align-self: center; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--text2); white-space: nowrap; padding-left: 12px; }
+#overviewPanel { padding-top: 18px; }
+#overviewPanel .ovw { gap: 12px; }
