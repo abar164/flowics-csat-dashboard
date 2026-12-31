@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      14.28
+      14.54
     ],
     "newCases": [
       201,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      113
+      114
     ],
     "resRate": [
       1,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      72
+      73
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      33.3
+      32.9
     ],
     "csatScore": [
       91.7,
@@ -10314,7 +10314,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-31T05:51:14.486Z",
+  "generatedAt": "2026-12-31T07:00:58.982Z",
   "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
@@ -10330,7 +10330,7 @@ export const OPS_EXTRA = {
       "mitigationMedian": null,
       "mitigationRecorded": 0,
       "frtP90": 59.83,
-      "resP90": 241.25,
+      "resP90": 252.64,
       "onairCases": 3,
       "onairFrt": 0.62,
       "onairList": [
@@ -10351,14 +10351,14 @@ export const OPS_EXTRA = {
         }
       ],
       "reasons": {
+        "Configuration": 7,
         "Not working": 17,
-        "Sin clasificar (abierto)": 8,
+        "Sin clasificar (abierto)": 7,
         "Integration issue": 1,
         "How-to / Question": 44,
         "Other / Unknown": 6,
         "Bug confirmed": 5,
         "User Error": 1,
-        "Configuration": 6,
         "Resuelto por Fin": 4,
         "Feature request": 4,
         "Data discrepancy": 1,
@@ -10381,7 +10381,7 @@ export const OPS_EXTRA = {
         },
         {
           "name": "Shivani Kundra",
-          "closed": 31,
+          "closed": 32,
           "assigned": 19,
           "frtMin": 6.37
         }
@@ -10394,8 +10394,8 @@ export const OPS_EXTRA = {
         "resTime": 8.43,
         "surveys": 120
       },
-      "periodDays": 30,
-      "updatedAt": "2026-12-31T05:48:08.687Z"
+      "periodDays": 30.1,
+      "updatedAt": "2026-12-31T06:30:02.044Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -11420,13 +11420,13 @@ export const OPS_EXTRA = {
     },
     {
       "date": "2026-12-30",
-      "total": 13,
-      "open": 9,
+      "total": 12,
+      "open": 8,
       "snoozed": 4,
-      "over7": 11,
+      "over7": 10,
       "over30": 2,
       "jira": 7,
-      "medianAge": 18.8
+      "medianAge": 17.8
     }
   ],
   "csat90": {
