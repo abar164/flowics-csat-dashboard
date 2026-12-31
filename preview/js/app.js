@@ -230,8 +230,8 @@ function renderHero(d, prev) {
   el('csatVerdict').textContent = monthVerdict(d, t);
   el('csatKpis').innerHTML =
     kcard({
-      label: 'Customer satisfaction', show: d.csat + '%', st: kpiStatus(d.csat, GOALS.csat, 'ge'),
-      sub: `${t.pos} of ${d.total} rating${d.total === 1 ? '' : 's'} positive · goal ${GOALS.csat}%`,
+      label: 'CSAT', show: d.csat + '%', st: kpiStatus(d.csat, GOALS.csat, 'ge'),
+      sub: `${t.pos} of ${d.total} positive · goal ${GOALS.csat}%`,
       sub2: c90 && c90.csat != null ? `90-day CSAT ${c90.csat}% · ${c90.rated} ratings` : '',
       chg: prev ? chip(d.csat, prev.csat, pts1) : '', vs: prev ? 'vs ' + prev.label.split(' ')[0] : '',
       spk: spark(CK, CK.map(k => (DATA[k] ? DATA[k].csat : null)), { target: GOALS.csat, w: 84 })
