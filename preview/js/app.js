@@ -196,9 +196,22 @@ function renderCharts() {
 }
 
 // ---------------- 1. how are we doing ----------------
+/** One KPI card, same markup as the Overview cards. */
+function kcard({ label, show, st = null, sub = '', sub2 = '', chg = '', vs = '', spk = '', color = null }) {
+  return `
+    <article class="okpi${st ? ' okpi--' + st : ''}">
+      <div class="okpi__top"><span class="okpi__label">${label}</span>${st ? `<span class="okpi__st">${ST_LABEL[st]}</span>` : ''}</div>
+      <div class="okpi__val"${color ? ` style="color:${color}"` : ''}>${show}</div>
+      ${sub ? `<div class="okpi__sub">${sub}</div>` : ''}
+      ${sub2 ? `<div class="okpi__sub">${sub2}</div>` : ''}
+      ${chg || spk ? `<div class="okpi__foot">${chg ? `<div class="okpi__chg">${chg}<span>${vs}</span></div>` : '<span></span>'}${spk}</div>` : ''}
+    </article>`;
+}
+
 function renderHero(d, prev) {
   const t = tally(d);
   const negRate = d.total > 0 ? t.neg / d.total * 100 : 0;
+  const T = GOALS.trends;
 
   // first response comes from the ops sheet, which can lag the CSAT export
   const opsIdx = OPS_DATA.months.indexOf(currentMonth().key);
@@ -210,55 +223,31 @@ function renderHero(d, prev) {
   const pFrt = swH && swH.frt != null ? swH.frt : useOps > 0 ? OPS_DATA.metrics.frt[useOps - 1] : null;
   const frtVs = swH && swH.frt != null ? swH.label : useOps > 0 ? 'vs ' + OPS_DATA.labels[useOps - 1].split(' ')[0] : '';
   const rr = OPS_DATA.metrics.responseRate[useOps];
-
-  el('csatKicker').textContent = 'CSAT · ' + d.label;
-  el('csatBig').textContent = d.csat + '%';
-  el('csatBig').style.color = csatColor(d.csat);
   const c90 = EXTRA.csat90 && EXTRA.csat90[currentMonth().key];
-  el('csatMeta').innerHTML =
-    `<span>${t.pos} of ${d.total} rating${d.total === 1 ? '' : 's'} positive</span>` +
-    (prev ? delta(d.csat, prev.csat, ' pts', false, 1, 'vs ' + prev.label.split(' ')[0]) : '') +
-    `<span>Goal ${GOALS.csat}%</span>` +
-    (c90 && c90.csat != null
-      ? `<span title="Rolling 90 days, ${fmtDay(c90.from)} – ${fmtDay(c90.to)}">90-day CSAT <b style="color:${csatColor(c90.csat)}">${c90.csat}%</b> · ${c90.rated} ratings</span>`
-      : '');
-  el('csatVerdict').textContent = monthVerdict(d, t);
+  const CK = MONTHS.slice(0, state.monthIdx + 1).map(m => m.key);
+  const pts1 = v => v.toFixed(1) + ' pts';
 
-  el('csatFacts').innerHTML =
-    ui.fact({
-      label: 'Conversations rated',
-      value: d.total,
-      sub: `${t.pos} positive · ${t.neu} neutral · ${t.neg} negative`
+  el('csatVerdict').textContent = monthVerdict(d, t);
+  el('csatKpis').innerHTML =
+    kcard({
+      label: 'Customer satisfaction', show: d.csat + '%', st: kpiStatus(d.csat, GOALS.csat, 'ge'),
+      sub: `${t.pos} of ${d.total} rating${d.total === 1 ? '' : 's'} positive · goal ${GOALS.csat}%`,
+      sub2: c90 && c90.csat != null ? `90-day CSAT ${c90.csat}% · ${c90.rated} ratings` : '',
+      chg: prev ? chip(d.csat, prev.csat, pts1) : '', vs: prev ? 'vs ' + prev.label.split(' ')[0] : '',
+      spk: spark(CK, CK.map(k => (DATA[k] ? DATA[k].csat : null)), { target: GOALS.csat, w: 84 })
     }) +
-    ui.fact({
-      label: 'Average rating',
-      value: d.avg,
-      sub: `out of 5.0 · goal ${GOALS.avgRating}`,
-      color: d.avg >= GOALS.avgRating ? C.ok : C.warn
+    kcard({ label: 'Conversations rated', show: d.total, sub: `${t.pos} positive · ${t.neu} neutral · ${t.neg} negative` }) +
+    kcard({ label: 'Average rating', show: d.avg, st: kpiStatus(d.avg, GOALS.avgRating, 'ge'), sub: `out of 5.0 · goal ${GOALS.avgRating}` }) +
+    kcard({
+      label: 'Negative rate', show: negRate.toFixed(1) + '%', st: kpiStatus(negRate, GOALS.negRate, 'le'),
+      sub: t.neg ? `${t.neg} detractor${t.neg > 1 ? 's' : ''} · goal ≤ ${GOALS.negRate}%` : `no detractors · goal ≤ ${GOALS.negRate}%`
     }) +
-    ui.fact({
-      label: 'Negative rate',
-      value: negRate.toFixed(1) + '%',
-      sub: t.neg ? `${t.neg} detractor${t.neg > 1 ? 's' : ''}` : `no detractors · goal ≤${GOALS.negRate}%`,
-      color: negRate === 0 ? C.ok : negRate <= GOALS.negRate ? C.warn : C.bad
+    kcard({
+      label: 'First response', show: frt != null ? fmtMinutes(frt) : '—', st: kpiStatus(frt, T.frtMinutes, 'le'),
+      sub: opsIdx === -1 ? `${OPS_DATA.labels[useOps]} · ops sheet lags` : `Median · target ≤ ${T.frtMinutes} min`,
+      chg: opsIdx !== -1 && pFrt != null ? chipPct(frt, pFrt, fmtMinSec, { lowerIsBetter: true }) : '', vs: frtVs
     }) +
-    ui.fact({
-      label: 'First response',
-      value: frt != null ? fmtMinutes(frt) : '—',
-      sub: opsIdx === -1
-        ? `${OPS_DATA.labels[useOps]} · ops sheet lags`
-        : (pFrt != null
-            ? deltaAs(frt, pFrt, fmtMinSec, {
-                lowerIsBetter: true,
-                label: frtVs
-              })
-            : 'minutes · avg')
-    }) +
-    ui.fact({
-      label: 'Response rate',
-      value: rr != null ? rr + '%' : '—',
-      sub: 'surveys answered'
-    });
+    kcard({ label: 'Response rate', show: rr != null ? rr + '%' : '—', sub: 'surveys answered' });
 }
 
 // ---------------- 2. who is driving the results ----------------
@@ -271,8 +260,8 @@ function renderAgents(d) {
 }
 
 /**
- * Fin AI: always visible. Participation and outcomes come from Intercom
- * (Ops Raw); Fin CSAT comes from the ratings export.
+ * Fin AI: always visible, each figure in its own card. Participation and
+ * outcomes come from Intercom (Ops Raw); Fin CSAT comes from the ratings export.
  */
 function renderFin(key, d) {
   const x = extraFor(key);
@@ -281,44 +270,52 @@ function renderFin(key, d) {
   const csat = fc && fc.csat != null ? fc.csat : finRated ? finRated.csat : null;
   const rated = fc ? fc.rated : finRated ? finRated.total : 0;
   const pct = (n, of) => (n != null && of ? Math.round(n / of * 100) + '%' : '—');
+  const head = note => `<div class="panel__head"><h2 class="panel__title">Fin AI</h2>${note ? `<span class="panel__note">${note}</span>` : ''}</div>`;
   if (!x || !x.finParticipated) {
-    el('finPanel').innerHTML = `<div class="panel__head"><h2 class="panel__title">Fin AI</h2></div>
-      <p class="remarks-empty">Fin activity for this month is not available yet.</p>`;
+    el('finPanel').innerHTML = head('') + '<p class="remarks-empty">Fin activity for this month is not available yet.</p>';
     return;
   }
   const n = x.finParticipated, solo = x.finResolvedNoHuman ?? x.finOnlyClosed ?? 0;
-  // One definition for "resolved by Fin": Intercom marks it Assumed or
-  // Confirmed and no teammate ever replied.
   const split = x.finResolvedNoHuman != null && x.finHumanReplied != null;
-  const rows = split
-    ? `<div class="fin__row"><span>Resolved, no teammate reply</span><b>${solo}</b></div>
-       <div class="fin__row"><span>A teammate replied</span><b>${x.finHumanReplied}</b></div>
-       <div class="fin__row"><span>Handed to the team (Intercom escalation)</span><b>${x.finEscalated ?? '—'}</b></div>`
-    : `<div class="fin__row"><span>Handed to the team (Intercom escalation)</span><b>${x.finEscalated ?? '—'}</b></div>
-       <div class="fin__row"><span>Marked resolved by Intercom</span><b>${x.finResolved ?? '—'}</b></div>
-       <p class="fin__sub">Intercom also counts a case as resolved when the customer stops replying after Fin's answer, so its two labels overlap with the headline and don't add up to ${n}.</p>`;
-  el('finPanel').innerHTML = `
-    <div class="panel__head">
-      <h2 class="panel__title">Fin AI</h2>
-      <span class="panel__note">in ${pct(n, x.newCases)} of new cases</span>
+  const cards = split
+    ? kcard({ label: 'Resolved, no teammate reply', show: solo, sub: `${pct(solo, n)} of ${n} Fin conversations` }) +
+      kcard({ label: 'A teammate replied', show: x.finHumanReplied, sub: `${pct(x.finHumanReplied, n)} of ${n} Fin conversations` })
+    : kcard({ label: 'Marked resolved by Intercom', show: x.finResolved ?? '—', sub: `of ${n} Fin conversations` }) +
+      kcard({ label: 'Closed with no human reply', show: solo, sub: `of ${n} Fin conversations` });
+  el('finPanel').innerHTML = head(`in ${pct(n, x.newCases)} of new cases · ${n} Fin conversations`) + `
+    <div class="okpis okpis--fin">
+      ${cards}
+      ${kcard({ label: 'Handed to the team (Intercom escalation)', show: x.finEscalated ?? '—', sub: `${pct(x.finEscalated, n)} of ${n} Fin conversations` })}
+      ${kcard({ label: 'Fin CSAT', show: csat != null ? csat + '%' : '—', color: csat != null ? csatColor(csat) : null, sub: `${rated} rating${rated === 1 ? '' : 's'}` })}
     </div>
-    <div class="fin__head">
-      <span class="fin__big">${solo}<small> of ${n}</small></span>
-      <span class="fin__label">resolved by Fin with no human (${pct(solo, n)})</span>
-    </div>
-    <p class="fin__def">Fin conversations that Intercom marks resolved (Assumed or Confirmed) and no teammate replied to. This is the number to quote.</p>
-    <div class="fin__rows">${rows}</div>
-    <div class="fin__row"><span>Fin CSAT</span><b>${csat != null ? `<span style="color:${csatColor(csat)}">${csat}%</span>` : '—'} <span class="fact__sub">${rated} rating${rated === 1 ? '' : 's'}</span></b></div>`;
+    <p class="panel__foot">Resolved means Intercom marks the conversation resolved (Assumed or Confirmed) and no teammate replied. This is the number to quote.</p>`;
 }
 
 // ---------------- 3. rating mix ----------------
 function renderMix(d) {
-  const rmax = Math.max(1, ...Object.values(d.ratings));
-  el('mixNote').textContent = `${d.total} ratings`;
-  el('ratingBars').innerHTML = RORDER
-    .filter(r => (d.ratings[r] || 0) > 0)
-    .map(r => ui.distributionBar(r, d.ratings[r], rmax, RCOLORS[r]))
-    .join('');
+  el('mixNote').textContent = `${d.total} rating${d.total === 1 ? '' : 's'}`;
+  const items = RORDER.filter(r => (d.ratings[r] || 0) > 0).map(r => ({ r, n: d.ratings[r], c: RCOLORS[r] }));
+  const total = items.reduce((s, i) => s + i.n, 0);
+  if (!total) { el('ratingMix').innerHTML = '<p class="remarks-empty">No ratings this month.</p>'; return; }
+  const R = 52, CIRC = 2 * Math.PI * R;
+  let off = 0;
+  const arcs = items.map(i => {
+    const len = i.n / total * CIRC;
+    const gap = items.length > 1 ? Math.min(2, len / 3) : 0;
+    const a = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${i.c}" stroke-width="18" stroke-dasharray="${(len - gap).toFixed(2)} ${(CIRC - len + gap).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+    off += len;
+    return a;
+  }).join('');
+  el('ratingMix').innerHTML = `
+    <svg class="donut__svg" viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Rating mix: ${items.map(i => `${i.r} ${i.n}`).join(', ')}">
+      <circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--hairline)" stroke-width="18"/>
+      ${arcs}
+      <text x="70" y="68" text-anchor="middle" class="donut__n">${total}</text>
+      <text x="70" y="86" text-anchor="middle" class="donut__l">ratings</text>
+    </svg>
+    <ul class="donut__legend">
+      ${items.map(i => `<li><i style="background:${i.c}"></i><span>${i.r}</span><b>${i.n}</b><em>${Math.round(i.n / total * 100)}%</em></li>`).join('')}
+    </ul>`;
 }
 
 // ---------------- 4. attention needed ----------------
