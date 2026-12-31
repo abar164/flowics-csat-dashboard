@@ -1245,18 +1245,7 @@ function renderOverview() {
   el('ovStatus').className = 'ovs ovs--' + level;
   el('ovStatus').innerHTML = `<div class="ovs__title"><i aria-hidden="true">${level === 'ok' ? '✓' : '!'}</i>${title}</div><p class="ovs__line">${parts.join(' ')}</p>`;
 
-  // ---- live broadcast ----
-  el('ovLive').innerHTML = `
-    <div class="ovp__title ovp__title--accent">Live broadcast performance</div>
-    <div class="ovgrid ovgrid--4">
-      <div><span class="ovn">${x && x.onairCases != null ? x.onairCases : '—'}</span><span class="ovl">On-air incidents</span></div>
-      <div><span class="ovn">${x && x.onairFrt != null ? fmtMinutes(x.onairFrt) : '—'}</span><span class="ovl">Median first response</span></div>
-      <div class="ovmute"><span class="ovn">Not tracked</span><span class="ovl">Time to mitigation</span></div>
-      <div class="ovmute"><span class="ovn">Not available</span><span class="ovl">Critical SLA compliance</span></div>
-    </div>
-    <p class="ovp__foot">On-air incidents are conversations tagged On-air in Intercom (tag in use since Nov 2026). Mitigation and SLA are not recorded in Intercom yet.</p>`;
-
-  // ---- backlog health ----
+PLACEHOLDER health ----
   if (ag && ag.total) {
     const young = ag.total - ag.over7, mid = ag.over7 - ag.over30, older = ag.over30;
     const w = v => (v / ag.total * 100).toFixed(1) + '%';
