@@ -151,7 +151,7 @@ export const OPS_DATA = {
       11.98,
       9.18,
       7.47,
-      11.67
+      14.28
     ],
     "newCases": [
       201,
@@ -189,7 +189,7 @@ export const OPS_DATA = {
       176,
       269,
       182,
-      109
+      113
     ],
     "resRate": [
       1,
@@ -208,7 +208,7 @@ export const OPS_DATA = {
       1,
       1.1,
       1.2,
-      1
+      1.1
     ],
     "email": [
       41,
@@ -341,7 +341,7 @@ export const OPS_DATA = {
       168,
       179,
       108,
-      69
+      72
     ],
     "convRated": [
       48,
@@ -379,7 +379,7 @@ export const OPS_DATA = {
       20.2,
       27.9,
       38.9,
-      34.8
+      33.3
     ],
     "csatScore": [
       91.7,
@@ -8895,6 +8895,12 @@ export const BACKLOG = {
         "open": 14,
         "snoozed": 5,
         "total": 19
+      },
+      {
+        "date": "2026-12-30",
+        "open": 9,
+        "snoozed": 4,
+        "total": 13
       }
     ],
     "categories": {
@@ -10247,6 +10253,56 @@ export const BACKLOG = {
           2,
           0
         ]
+      ],
+      "2026-12-30": [
+        [
+          "Technical Issue / Suspected Bug",
+          6,
+          5,
+          1
+        ],
+        [
+          "How-to / Configuration",
+          1,
+          1,
+          0
+        ],
+        [
+          "Integrations / API",
+          4,
+          2,
+          2
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          0,
+          0,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          2,
+          1,
+          1
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
       ]
     }
   }
@@ -10258,8 +10314,8 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-30T07:01:09.347Z",
-  "dataThrough": "2026-12-29",
+  "generatedAt": "2026-12-31T05:15:06.733Z",
+  "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
       "finParticipated": 47,
@@ -10268,17 +10324,23 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 10,
       "finResolvedNoHuman": 10,
       "finHumanReplied": 37,
+      "onairWithin5m": 3,
+      "slaHit": 31,
+      "slaMissed": 5,
+      "mitigationMedian": null,
+      "mitigationRecorded": 0,
       "frtP90": 59.83,
       "resP90": 241.25,
-      "onairCases": 2,
-      "onairFrt": 0.65,
+      "onairCases": 3,
+      "onairFrt": 0.62,
       "reasons": {
-        "Sin clasificar (abierto)": 12,
-        "Not working": 16,
-        "How-to / Question": 43,
+        "Sin clasificar (abierto)": 8,
+        "Integration issue": 1,
+        "How-to / Question": 44,
+        "Not working": 17,
+        "Other / Unknown": 6,
         "Bug confirmed": 5,
         "User Error": 1,
-        "Other / Unknown": 5,
         "Configuration": 6,
         "Resuelto por Fin": 4,
         "Feature request": 4,
@@ -10296,27 +10358,27 @@ export const OPS_EXTRA = {
         },
         {
           "name": "Alejandro Mendoza",
-          "closed": 36,
+          "closed": 35,
           "assigned": 23,
           "frtMin": 0.88
         },
         {
           "name": "Shivani Kundra",
-          "closed": 26,
+          "closed": 31,
           "assigned": 19,
           "frtMin": 6.37
         }
       ],
       "newCases": 107,
       "prevMtd": {
-        "newCases": 147,
-        "closed": 168,
-        "frt": 2.58,
+        "newCases": 158,
+        "closed": 182,
+        "frt": 2.73,
         "resTime": 8.43,
-        "surveys": 107
+        "surveys": 120
       },
-      "periodDays": 29.1,
-      "updatedAt": "2026-12-30T06:30:02.394Z"
+      "periodDays": 30,
+      "updatedAt": "2026-12-31T05:12:52.497Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -10325,19 +10387,23 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 21,
       "finResolvedNoHuman": 17,
       "finHumanReplied": 54,
+      "onairWithin5m": 6,
+      "slaHit": 29,
+      "slaMissed": 2,
+      "mitigationMedian": null,
+      "mitigationRecorded": 0,
       "frtP90": 48.2,
       "resP90": 282.16,
       "onairCases": 11,
       "onairFrt": 2.9,
       "reasons": {
         "Data discrepancy": 6,
-        "Integration issue": 3,
         "Not working": 24,
+        "Integration issue": 3,
+        "Account / Administrative": 4,
         "Bug suspected": 10,
-        "Account / Administrative": 3,
         "Configuration": 19,
         "How-to / Question": 48,
-        "Sin clasificar (abierto)": 1,
         "Billing / Commercial": 4,
         "Access / Permissions": 9,
         "Spam": 9,
@@ -10376,7 +10442,7 @@ export const OPS_EXTRA = {
       "newCases": null,
       "prevMtd": null,
       "periodDays": 30,
-      "updatedAt": "2026-12-21T23:34:59.397Z"
+      "updatedAt": "2026-12-31T05:10:34.136Z"
     },
     "2026-07": {
       "finParticipated": 85,
@@ -10385,6 +10451,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 25,
       "finResolvedNoHuman": 24,
       "finHumanReplied": 60,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 82.67,
       "resP90": 85.13,
       "onairCases": 0,
@@ -10431,6 +10502,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 38,
       "finResolvedNoHuman": 29,
       "finHumanReplied": 117,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 22.47,
       "resP90": 62.86,
       "onairCases": 0,
@@ -10481,6 +10557,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 53,
       "finResolvedNoHuman": 49,
       "finHumanReplied": 88,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 179.78,
       "resP90": 40.22,
       "onairCases": 0,
@@ -10522,6 +10603,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 23,
       "finResolvedNoHuman": 23,
       "finHumanReplied": 99,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 25.02,
       "resP90": 29.78,
       "onairCases": 0,
@@ -10564,6 +10650,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 12,
       "finResolvedNoHuman": 11,
       "finHumanReplied": 52,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 22.42,
       "resP90": 28.83,
       "onairCases": 0,
@@ -10605,6 +10696,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 13,
       "finResolvedNoHuman": 13,
       "finHumanReplied": 81,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 39.32,
       "resP90": 46.11,
       "onairCases": 0,
@@ -10645,6 +10741,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 22,
       "finResolvedNoHuman": 20,
       "finHumanReplied": 92,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 91.57,
       "resP90": 32.72,
       "onairCases": 0,
@@ -10686,6 +10787,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 25,
       "finResolvedNoHuman": 24,
       "finHumanReplied": 105,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 37.48,
       "resP90": 30.97,
       "onairCases": 0,
@@ -10733,6 +10839,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 44,
       "finResolvedNoHuman": 41,
       "finHumanReplied": 101,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 113.53,
       "resP90": 185.42,
       "onairCases": 0,
@@ -10793,6 +10904,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 77,
       "finResolvedNoHuman": 28,
       "finHumanReplied": 60,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 70.03,
       "resP90": 127.49,
       "onairCases": 0,
@@ -10852,6 +10968,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 22,
       "finResolvedNoHuman": 22,
       "finHumanReplied": 100,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 139.32,
       "resP90": 156.74,
       "onairCases": 0,
@@ -10903,6 +11024,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 40,
       "finResolvedNoHuman": 18,
       "finHumanReplied": 75,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 55.88,
       "resP90": 59.42,
       "onairCases": 0,
@@ -10952,6 +11078,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 32,
       "finResolvedNoHuman": 32,
       "finHumanReplied": 77,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 49.68,
       "resP90": 56.05,
       "onairCases": 0,
@@ -11004,6 +11135,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 42,
       "finResolvedNoHuman": 40,
       "finHumanReplied": 79,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 132.7,
       "resP90": 78.63,
       "onairCases": 0,
@@ -11053,6 +11189,11 @@ export const OPS_EXTRA = {
       "finOnlyClosed": 14,
       "finResolvedNoHuman": 13,
       "finHumanReplied": 70,
+      "onairWithin5m": null,
+      "slaHit": null,
+      "slaMissed": null,
+      "mitigationMedian": null,
+      "mitigationRecorded": null,
       "frtP90": 50.3,
       "resP90": 25.95,
       "onairCases": 0,
@@ -11187,6 +11328,16 @@ export const OPS_EXTRA = {
       "over30": 3,
       "jira": 7,
       "medianAge": 17.8
+    },
+    {
+      "date": "2026-12-30",
+      "total": 13,
+      "open": 9,
+      "snoozed": 4,
+      "over7": 11,
+      "over30": 2,
+      "jira": 7,
+      "medianAge": 18.8
     }
   ],
   "csat90": {
@@ -11287,10 +11438,10 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-10-01",
-      "to": "2026-12-29",
-      "rated": 116,
-      "csat": 98.3
+      "from": "2026-10-02",
+      "to": "2026-12-30",
+      "rated": 114,
+      "csat": 98.2
     }
   },
   "finCsat": {
