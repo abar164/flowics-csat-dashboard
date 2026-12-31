@@ -2,7 +2,7 @@
 // utils.js — pure helper functions. No DOM access, no state.
 // ============================================================
 
-import { C, GOALS, FIN_NAMES, ME_NAMES, NEUTRAL_R, NEGATIVE_R } from './config.js';
+import { C, GOALS, FIN_NAMES, ME_NAMES, NEUTRAL_R, NEGATIVE_R } from './config.js?v=5';
 
 export const isFin = n => FIN_NAMES.includes(n.toLowerCase().trim());
 export const isMe  = n => ME_NAMES.includes(n.toLowerCase().trim());
