@@ -372,3 +372,12 @@
 .tabs__period { margin-left: auto; align-self: center; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--text2); white-space: nowrap; padding-left: 12px; }
 #overviewPanel { padding-top: 18px; }
 #overviewPanel .ovw { gap: 12px; }
+@media (min-width: 1200px) {
+  /* Live, backlog and throughput side by side so the Overview fits a desktop screen */
+  .ovrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; align-items: stretch; }
+  .ovrow .ovpair { align-items: stretch; }
+  #ovThroughput .ovgrid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ovrow .ovtbl { max-height: 232px; overflow-y: auto; }
+  .ovrow .ovtbl__head { position: sticky; top: 0; background: var(--surface2); }
+}
+@media (max-width: 1199px) { .ovrow { display: flex; flex-direction: column; gap: 12px; } }
