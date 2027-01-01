@@ -5,7 +5,7 @@
 // and one delegated change handler cover every interaction.
 // ============================================================
 
-import { C, GOALS, RORDER, RCOLORS } from './config.js?v=5';
+import { C, GOALS, RORDER, RCOLORS, NEGATIVE_R } from './config.js?v=5';
 import * as SRC from '../../js/data.js';
 const { MONTHS, DATA, OPS_DATA, BACKLOG } = SRC;
 // OPS_EXTRA is written by n8n after the first run with the new metrics;
@@ -328,17 +328,62 @@ function renderMix(d) {
 }
 
 // ---------------- 4. attention needed ----------------
+/**
+ * Detractor follow-up: each negative or neutral rating of the month, with
+ * the team's review from the Sheet tab "Detractor follow-up" when there is
+ * one. A rating with no review shows as Pending review. The rating itself
+ * never changes here: it stays in Intercom and in the official CSAT.
+ */
+const SCORE = { Terrible: 1, Bad: 2, Neutral: 3, Ok: 3, Great: 4, Amazing: 5 };
+const normName = v => String(v || '').trim().toLowerCase();
+const fullDay = iso => {
+  const [y, m, dd] = String(iso || '').split('-').map(Number);
+  return y ? new Date(y, m - 1, dd).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+};
 function renderAttention(d) {
   const sd = splitDetractors(d);
   const items = [...sd.bad, ...sd.neu];
+  const pool = (EXTRA.followups || []).filter(f => f.month === currentMonth().key);
+  const used = new Set();
+  const rows = items.map(r => {
+    const i = pool.findIndex((f, j) => !used.has(j) && normName(f.customer) === normName(r.customer) && normName(f.agent) === normName(r.agent));
+    if (i !== -1) used.add(i);
+    return { r, f: i !== -1 ? pool[i] : null };
+  });
+  const reviewed = rows.filter(x => x.f).length;
   const bits = [];
-  if (sd.bad.length) bits.push(`${sd.bad.length} detractor${sd.bad.length > 1 ? 's' : ''}`);
+  if (sd.bad.length) bits.push(`${sd.bad.length} negative rating${sd.bad.length > 1 ? 's' : ''}`);
   if (sd.neu.length) bits.push(`${sd.neu.length} neutral`);
+  if (items.length) bits.push(`${reviewed} reviewed`);
   el('attnNote').textContent = bits.join(' · ');
 
-  el('attnList').innerHTML = items.length
-    ? items.map(ui.attentionItem).join('')
-    : `<div class="attn attn--clear">No issues requiring attention this month.</div>`;
+  const check = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  el('attnList').innerHTML = rows.length ? rows.map(({ r, f }) => {
+    const bad = NEGATIVE_R.has(r.rating);
+    const score = f && f.score != null ? f.score : SCORE[r.rating];
+    const done = f && /^completed$/i.test(f.status || '');
+    const tag = f ? (f.label || f.status || 'Reviewed') : 'Pending review';
+    const who = [r.customer, r.company].filter(Boolean).map(esc).join(' · ') || '—';
+    const meta = [f && f.date ? fullDay(f.date) : '', r.agent ? `Rated agent: ${esc(r.agent)}` : ''].filter(Boolean).join(' · ');
+    const remark = (r.remark || '').trim();
+    const status = f ? [f.status, f.note].filter(Boolean).map(esc).join(' · ') : 'Pending review';
+    return `
+      <article class="dfu">
+        <div class="dfu__top">
+          <span class="dfu__score dfu__score--${bad ? 'bad' : 'warn'}">${score != null ? `${score}/5 · ` : ''}${esc(r.rating)}</span>
+          <span class="dfu__tag dfu__tag--${done ? 'ok' : 'warn'}">${esc(tag)}</span>
+        </div>
+        <div class="dfu__who">${who}</div>
+        ${meta ? `<div class="dfu__meta">${meta}</div>` : ''}
+        ${remark ? `<div class="dfu__quote">“${esc(remark)}”</div>` : ''}
+        <div class="dfu__body">
+          ${f && f.outcome ? `<h3 class="dfu__h">Investigation outcome</h3><p class="dfu__p">${esc(f.outcome)}</p>` : ''}
+          <h3 class="dfu__h">Follow-up status</h3>
+          <p class="dfu__status dfu__status--${done ? 'ok' : 'warn'}">${done ? check : ''}${status}</p>
+        </div>
+        ${f ? `<p class="dfu__foot">The original rating remains unchanged in Intercom and is included in the official CSAT of ${d.csat}%.</p>` : ''}
+      </article>`;
+  }).join('') : '<div class="attn attn--clear">No negative or neutral ratings this month.</div>';
 }
 
 // ---------------- 5. customer remarks ----------------
