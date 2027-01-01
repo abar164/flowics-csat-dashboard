@@ -40,7 +40,8 @@ const state = {
   remarksPage: 0,
   remarksPerPage: 4,
   remarksAgent: 'all',
-  backlog: null
+  backlog: null,
+  reasonsView: 'issue'
 };
 
 const el = id => document.getElementById(id);
@@ -138,6 +139,7 @@ function onClick(e) {
   if (act === 'tab-trends') return switchTab('trends');
   if (act === 'rprev') return turnPage(-1);
   if (act === 'rnext') return turnPage(1);
+  if (act === 'rview-issue' || act === 'rview-area') { state.reasonsView = act.slice(6); return renderReasons(state.reasonsKey, state.reasonsX); }
 }
 
 function onChange(e) {
@@ -616,20 +618,38 @@ function renderAgentLoad(key, x, closedTotal, newTotal) {
 const NOT_A_REASON = ['Sin clasificar (abierto)', 'Resuelto por Fin', 'Sin clasificar', 'Not Applicable', 'Spam'];
 const REASON_LABEL = r => (r === 'Resuelto por Fin' ? 'Resolved by Fin' : r === 'Sin clasificar (abierto)' ? 'Still open (no reason yet)' : r === 'Sin clasificar' ? 'No reason set' : r);
 
+// Product Area is set on closing too, and only from October 2026 on.
+// "Not a Support Case" plays the part that Spam plays for Issue Type.
+const NOT_AN_AREA = ['Sin clasificar (abierto)', 'Resuelto por Fin', 'Sin clasificar', 'Not a Support Case'];
+const PA_FROM = '2026-10';
+const REASON_VIEWS = {
+  issue: { field: 'reasons', skip: NOT_A_REASON, noun: 'a reason', notCases: r => (r['Not Applicable'] || 0) + (r['Spam'] || 0),
+    foot: 'New cases by Issue Type Support, which the team sets when it closes a case. Shares are of the cases that have a reason.' },
+  area: { field: 'productAreas', skip: NOT_AN_AREA, noun: 'a product area', notCases: r => r['Not a Support Case'] || 0,
+    foot: 'New cases by Product Area, which the team sets when it closes a case, so open cases have none yet. Shares are of the cases that have one.' }
+};
+
 function renderReasons(key, x) {
-  const r = (x && x.reasons) || null;
-  if (!r) {
+  state.reasonsKey = key; state.reasonsX = x;
+  const view = state.reasonsView === 'area' ? 'area' : 'issue';
+  document.querySelectorAll('[data-act^="rview-"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.act === 'rview-' + view)));
+  const V = REASON_VIEWS[view];
+  el('reasonsFoot').textContent = V.foot;
+  el('causeUnknownFoot').hidden = view !== 'issue';
+  const r = (x && x[V.field]) || null;
+  const empty = msg => {
     el('reasonsNote').textContent = '';
-    el('reasonsList').innerHTML = '<p class="remarks-empty">No contact reasons for this month yet.</p>';
+    el('reasonsList').innerHTML = `<p class="remarks-empty">${msg}</p>`;
     el('reasonsRest').textContent = '';
-    return;
-  }
+  };
+  if (view === 'area' && key < PA_FROM) return empty('Product Area is recorded from October 2026.');
+  if (!r) return empty(view === 'area' ? 'No product areas for this month yet.' : 'No contact reasons for this month yet.');
   const all = Object.values(r).reduce((s, n) => s + n, 0);
-  const rows = Object.entries(r).filter(([name]) => !NOT_A_REASON.includes(name))
+  const rows = Object.entries(r).filter(([name]) => !V.skip.includes(name))
     .map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n);
   const total = rows.reduce((s, z) => s + z.n, 0);
   const max = rows.reduce((mx, z) => Math.max(mx, z.n), 1);
-  el('reasonsNote').textContent = `${total} of ${all} new cases have a reason`;
+  el('reasonsNote').textContent = `${total} of ${all} new cases have ${V.noun}`;
   el('reasonsList').innerHTML = rows.length ? rows.map(z => `
     <div class="bcat">
       <span class="bcat__name" title="${esc(z.name)}">${esc(z.name)}</span>
@@ -637,15 +657,15 @@ function renderReasons(key, x) {
       <span class="bcat__n">${z.n}</span>
       <span class="bcat__pct">${(z.n / total * 100).toFixed(1)}%</span>
       <span class="bcat__split"></span>
-    </div>`).join('') : '<p class="remarks-empty">No case has a reason yet this month.</p>';
+    </div>`).join('') : `<p class="remarks-empty">No case has ${V.noun} yet this month.</p>`;
   const open = r['Sin clasificar (abierto)'] || 0, fin = r['Resuelto por Fin'] || 0, none = r['Sin clasificar'] || 0;
   const bits = [];
-  if (open) bits.push(`${open} still open (the reason is set on closing)`);
-  if (fin) bits.push(`${fin} closed by Fin without a reason`);
-  if (none) bits.push(`${none} closed without a reason`);
-  const notCases = (r['Not Applicable'] || 0) + (r['Spam'] || 0);
+  if (open) bits.push(`${open} still open (it is set on closing)`);
+  if (fin) bits.push(`${fin} closed by Fin without one`);
+  if (none) bits.push(`${none} closed without one`);
+  const notCases = V.notCases(r);
   if (notCases) bits.push(`${notCases} not support cases (spam, tests, duplicates)`);
-  el('reasonsRest').textContent = bits.length ? 'Without a reason: ' + bits.join(' · ') + '.' : '';
+  el('reasonsRest').textContent = bits.length ? `Without ${V.noun}: ` + bits.join(' · ') + '.' : '';
 }
 
 function renderReasonsChart() {
