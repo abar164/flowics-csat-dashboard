@@ -30,8 +30,8 @@ import {
   isFin, tally, splitDetractors, csatColor, fmtMinutes, fmtHours,
   delta, deltaAs, fmtMinSec, fmtHoursShort, monthVerdict, whenChart, esc, fmtDay, backlogView
 } from './utils.js?v=5';
-import * as ui from './components.js?v=5';
-import * as charts from './charts.js?v=8';
+import * as ui from './components.js?v=6';
+import * as charts from './charts.js?v=9';
 
 // ---------------- state ----------------
 const state = {
@@ -240,7 +240,7 @@ function renderHero(d, prev) {
   el('csatBig').style.color = csatColor(d.csat);
   el('csatMeta').innerHTML =
     `<span>${t.pos} of ${d.total} rating${d.total === 1 ? '' : 's'} positive</span>` +
-    (prev ? delta(d.csat, prev.csat, ' pts', false, 1, 'vs ' + prev.label.split(' ')[0]) : '') +
+    (prev ? statusDelta(d.csat, prev.csat, v => v.toFixed(1) + ' pts', 'vs ' + prev.label.split(' ')[0], kpiStatus(d.csat, GOALS.csat, 'ge')) : '') +
     `<span>Goal ${GOALS.csat}%</span>` +
     (c90 && c90.csat != null
       ? `<span title="Rolling 90 days, ${fmtDay(c90.from)} – ${fmtDay(c90.to)}">90-day CSAT <b style="color:${csatColor(c90.csat)}">${c90.csat}%</b> · ${c90.rated} ratings</span>`
@@ -256,7 +256,7 @@ function renderHero(d, prev) {
     kcard({
       label: 'First response', show: frt != null ? fmtMinutes(frt) : '—', st: kpiStatus(frt, T.frtMinutes, 'le'),
       sub: opsIdx === -1 ? `${OPS_DATA.labels[useOps]} · ops sheet lags` : `Median · target ≤ ${T.frtMinutes} min`,
-      chg: opsIdx !== -1 && pFrt != null ? chipPct(frt, pFrt, fmtMinSec, { lowerIsBetter: true }) : '', vs: frtVs
+      chg: opsIdx !== -1 && pFrt != null ? chipPct(frt, pFrt, fmtMinSec, { status: kpiStatus(frt, T.frtMinutes, 'le') }) : '', vs: frtVs
     }) +
     (() => {
       // Survey coverage lives here now (moved from Operations): the response
@@ -265,7 +265,7 @@ function renderHero(d, prev) {
       const prr = useOps > 0 ? OPS_DATA.metrics.responseRate[useOps - 1] : null;
       return kcard({ label: 'Response rate', show: rr != null ? rr + '%' : '—', st: kpiStatus(rr, T.surveyResponse, 'ge'),
         sub: (cr != null && sv != null ? `${cr} of ${sv} surveys answered · ` : '') + `target ≥ ${T.surveyResponse}%`,
-        chg: prr != null ? chip(rr, prr, v => v.toFixed(1) + ' pts') : '', vs: useOps > 0 ? 'vs ' + OPS_DATA.labels[useOps - 1].split(' ')[0] : '' });
+        chg: prr != null ? chip(rr, prr, v => v.toFixed(1) + ' pts', { status: kpiStatus(rr, T.surveyResponse, 'ge') }) : '', vs: useOps > 0 ? 'vs ' + OPS_DATA.labels[useOps - 1].split(' ')[0] : '' });
     })();
 }
 
@@ -515,21 +515,21 @@ function renderOps() {
       sub: wl != null && ro != null ? `Total workload ${wl} · ${ro} reopened` : '',
       chg: chip(nc, pnc, whole2, { neutral: true }), vs: vsN }) +
     kcard({ label: 'Closed', show: cc ?? '—',
-      chg: chip(cc, pcc, whole2), vs: vsN,
+      chg: chip(cc, pcc, whole2, { neutral: true }), vs: vsN,
       sub: ratio != null ? `${ratio.toFixed(2)} closed for every new case` : '' }) +
     kcard({ label: 'Reopened', show: ro ?? '—',
       info: 'Reopen rate: reopened ÷ (new cases + reopened). Reopens may include follow-ups or new issues reported through an existing live chat conversation, not failed resolutions.',
       st: kpiStatus(rr, T.reopenRate, 'le'),
       sub: rr != null ? `${rr.toFixed(1)}% of workload · target ≤ ${T.reopenRate}%` : '',
-      chg: chip(rr, prr, v => v.toFixed(1) + ' pts', { lowerIsBetter: true }), vs: 'rate ' + vs }) +
+      chg: chip(rr, prr, v => v.toFixed(1) + ' pts', { status: kpiStatus(rr, T.reopenRate, 'le') }), vs: 'rate ' + vs }) +
     kcard({ label: 'First response', show: fmtMinutes(frt),
       info: 'Median: the typical case. Half of the cases got a first reply faster than this and half slower.',
       st: kpiStatus(frt, T.frtMinutes, 'le'), sub: `Median · target ≤ ${T.frtMinutes} min`,
-      chg: chip(frt, pfrt, fmtMinSec, { lowerIsBetter: true }), vs: vsN }) +
+      chg: chip(frt, pfrt, fmtMinSec, { status: kpiStatus(frt, T.frtMinutes, 'le') }), vs: vsN }) +
     kcard({ label: 'Resolution time', show: fmtHours(res),
       info: 'Median: the typical case. Half of the closed cases were resolved faster than this and half slower.',
       st: kpiStatus(res, T.resolutionHours, 'le'), sub: `Median · target ≤ ${T.resolutionHours}h`,
-      chg: chip(res, pres, fmtHoursShort, { lowerIsBetter: true }), vs: vsN }) +
+      chg: chip(res, pres, fmtHoursShort, { status: kpiStatus(res, T.resolutionHours, 'le') }), vs: vsN }) +
     kcard({ label: 'On-air cases', show: x && x.onairCases != null ? x.onairCases : '—',
       info: 'Conversations tagged On-air in Intercom: live broadcasts.',
       sub: onList.length ? `${onMet} of ${onList.length} answered within 5 min` : 'Cases tagged On-air in Intercom',
@@ -604,7 +604,7 @@ function renderAgentLoad(key, x, closedTotal, newTotal) {
           : penCell(a.pending);
         return `<tr><td>${esc(a.name)}</td><td>${a.assigned}</td><td>${a.closed}</td><td>${repCell(a.replied)}</td><td>${pend}</td>
           <td>${a.frtMin != null ? fmtMinutes(a.frtMin) : '—'}</td>
-          <td>${c ? `<span style="color:${csatColor(c.csat)}">${c.csat}%</span> <span class="wtable__n">· ${c.total}</span>` : '—'}</td></tr>`;
+          <td>${c ? `<span>${c.csat}%</span> <span class="wtable__n">· ${c.total}</span>` : '—'}</td></tr>`;
       }).join('')}${rest}${total}</tbody>
     </table></div>
     ${missing.length ? `<p class="wtable__note">${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} recorded from January 2027.</p>` : ''}
@@ -927,7 +927,7 @@ function renderBacklogCards(bl) {
     kcard({ label: 'Backlog', show: e.total, st: worstOf(countSt, ageSt),
       info: 'The status looks at both size and age: the backlog is on target only when it is at or under the target and no more than 35% of it is older than 7 days.',
       sub: `open + snoozed · target ≤ ${T.backlog}` + (e.aged && e.over7 != null ? ` · ${Math.round(e.over7 / e.total * 100)}% older than 7 days` : ''),
-      chg: pe ? chip(e.total, pe.total, n => String(n), { lowerIsBetter: true }) : '', vs: pe ? 'vs ' + prevL + ' end' : '' }) +
+      chg: pe ? chip(e.total, pe.total, n => String(n), { neutral: true }) : '', vs: pe ? 'vs ' + prevL + ' end' : '' }) +
     kcard({ label: 'Open', show: e.open ?? '—', sub: share(e.open) }) +
     kcard({ label: 'Snoozed', show: e.snoozed ?? '—', sub: share(e.snoozed) }) +
     kcard({ label: 'Older than 7 days', show: e.aged ? e.over7 ?? '—' : '—', st: ageSt, sub: e.aged ? share(e.over7) : 'tracked from Dec 20, 2026' }) +
@@ -1034,12 +1034,24 @@ function spark(keys, vals, { target = null, w = 112, h = 36 } = {}) {
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${tl}<g class="spark__l">${seg.join('')}</g><circle cx="${X(last).toFixed(1)}" cy="${Y(pts[last].v).toFixed(1)}" r="2.6"/></svg>`;
 }
 
-/** Change chip: arrow and amount, green when better, red when worse. */
-function chip(curr, prev, fmt, { lowerIsBetter = false, neutral = false } = {}) {
+/**
+ * Change chip: arrow and amount. The status badge on the card carries the
+ * judgment, so the chip is grey unless the metric itself is off target (red)
+ * or close to target (amber). Volume figures never pass a status.
+ */
+/** Inline change text with the same colour rule as the chip. */
+function statusDelta(curr, prev, fmt, label, status) {
+  if (curr == null || prev == null) return '';
+  const d = curr - prev;
+  const color = status === 'off' ? C.bad : status === 'close' ? C.warn : C.text2;
+  return `<span class="delta" style="color:${color}">${Math.abs(d) < 1e-9 ? '→' : d > 0 ? '↑' : '↓'} ${fmt(Math.abs(d))} ${label}</span>`;
+}
+const chipClass = status => (status === 'off' ? 'chip--bad' : status === 'close' ? 'chip--warn' : 'chip--flat');
+function chip(curr, prev, fmt, { neutral = false, status = null } = {}) {
   if (curr == null || prev == null) return '';
   const d = curr - prev;
   const flat = Math.abs(d) < 1e-9;
-  const cls = flat || neutral ? 'chip--flat' : (lowerIsBetter ? d < 0 : d > 0) ? 'chip--good' : 'chip--bad';
+  const cls = flat || neutral ? 'chip--flat' : chipClass(status);
   return `<span class="chip ${cls}">${flat ? '→' : d > 0 ? '↑' : '↓'} ${fmt(Math.abs(d))}</span>`;
 }
 
@@ -1382,20 +1394,20 @@ function renderOverview() {
     { key: 'csat', label: 'Customer satisfaction', v: d ? d.csat : null, show: d ? d.csat + '%' : '—', target: GOALS.csat, dir: 'ge',
       sub: `Target ≥ ${GOALS.csat}%${d ? ` · ${d.total} rating${d.total === 1 ? '' : 's'} this month` : ''}`,
       sub2: c90 && c90.csat != null ? `90-day CSAT ${c90.csat}% · ${c90.rated} ratings` : '',
-      chg: d && prevD ? chip(d.csat, prevD.csat, pts1) : '', vs: prevD ? 'vs ' + prevD.label.split(' ')[0] : '',
+      chg: d && prevD ? chip(d.csat, prevD.csat, pts1, { status: kpiStatus(d.csat, GOALS.csat, 'ge') }) : '', vs: prevD ? 'vs ' + prevD.label.split(' ')[0] : '',
       spark: spark(CK, CK.map(k => (DATA[k] ? DATA[k].csat : null)), { target: GOALS.csat }) },
     { key: 'frt', label: 'First response', v: ops('frt'), show: fmtMinutes(ops('frt')), target: T.frtMinutes, dir: 'le',
       sub: `Median · target ≤ ${T.frtMinutes} min`,
-      chg: chipPct(ops('frt'), sw && sw.frt != null ? sw.frt : opsPrev('frt'), fmtMinSec, { lowerIsBetter: true }), vs: sw && sw.frt != null ? sw.label : vsPrev,
+      chg: chipPct(ops('frt'), sw && sw.frt != null ? sw.frt : opsPrev('frt'), fmtMinSec, { status: kpiStatus(ops('frt'), T.frtMinutes, 'le') }), vs: sw && sw.frt != null ? sw.label : vsPrev,
       spark: spark(OK, opsSeries('frt'), { target: T.frtMinutes }) },
     { key: 'res', label: 'Resolution time', v: ops('resTime'), show: fmtHours(ops('resTime')), target: T.resolutionHours, dir: 'le',
       sub: `Median · target ≤ ${T.resolutionHours}h`,
-      chg: chipPct(ops('resTime'), sw && sw.resTime != null ? sw.resTime : opsPrev('resTime'), fmtHoursShort, { lowerIsBetter: true }), vs: sw && sw.resTime != null ? sw.label : vsPrev,
+      chg: chipPct(ops('resTime'), sw && sw.resTime != null ? sw.resTime : opsPrev('resTime'), fmtHoursShort, { status: kpiStatus(ops('resTime'), T.resolutionHours, 'le') }), vs: sw && sw.resTime != null ? sw.label : vsPrev,
       spark: spark(OK, opsSeries('resTime'), { target: T.resolutionHours }) },
     { key: 'reopen', label: 'Reopen rate', v: ops('reopenRate'), show: ops('reopenRate') != null ? ops('reopenRate').toFixed(1) + '%' : '—', target: T.reopenRate, dir: 'le',
       sub: `Target ≤ ${T.reopenRate}%${wl ? ` · ${ops('reopened')} of ${wl} conversations` : ''}`,
       info: 'Reopened conversations ÷ (new cases + reopened conversations) in the month. A reopen can also be a follow-up in an existing chat, not only a failed resolution.',
-      chg: chip(ops('reopenRate'), opsPrev('reopenRate'), pts1, { lowerIsBetter: true }), vs: vsPrev,
+      chg: chip(ops('reopenRate'), opsPrev('reopenRate'), pts1, { status: kpiStatus(ops('reopenRate'), T.reopenRate, 'le') }), vs: vsPrev,
       spark: spark(OK, opsSeries('reopenRate'), { target: T.reopenRate }) }
   ];
   for (const k of kpis) k.st = kpiStatus(k.v, k.target, k.dir);
