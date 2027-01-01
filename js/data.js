@@ -10314,7 +10314,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2026-12-31T23:56:22.509Z",
+  "generatedAt": "2027-01-01T02:46:00.797Z",
   "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
@@ -11765,6 +11765,20 @@ export const OPS_EXTRA = {
       "human": 3,
       "escalated": 3,
       "complete": false
+    }
+  ],
+  "followups": [
+    {
+      "month": "2026-12",
+      "date": "2026-12-26",
+      "customer": "Guillem Barquin",
+      "agent": "Alejandro Mendoza",
+      "score": 2,
+      "rating": "Bad",
+      "label": "Accidental rating confirmed",
+      "outcome": "The customer confirmed that the rating was submitted accidentally while scrolling. He expressed appreciation for the team's assistance and confirmed that he was very satisfied with the support received, with no outstanding concerns.",
+      "status": "Completed",
+      "note": "No further action required"
     }
   ]
 };
