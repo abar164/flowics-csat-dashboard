@@ -500,3 +500,19 @@
 .wtable__n { color: var(--text3); font-size: 12px; }
 .wtable__na { color: var(--text3); cursor: help; }
 .wtable__note { margin: 10px 0 0; font-size: 12px; color: var(--text3); }
+
+/* Operational insights (Operations), Jan 2027 */
+.ops2__top > .insights { margin: 0; }
+.insights__title { color: var(--accent); }
+.ins { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+.ins:first-child { border-top: 0; padding-top: 2px; }
+.ins__icon { flex: none; margin-top: 2px; line-height: 0; }
+.ins--off .ins__icon { color: var(--bad); }
+.ins--close .ins__icon { color: var(--warn); }
+.ins--ok .ins__icon { color: var(--ok); }
+.ins__title { font-size: 14px; font-weight: 600; }
+.ins__text { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--text2); text-wrap: pretty; }
+.ops2__bottom--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1300px) { .ops2__bottom--2 > .panel:last-child { grid-column: auto; } }
+@media (max-width: 1100px) { .ops2__bottom--2 { grid-template-columns: 1fr; } }
+.wtable__tip { cursor: help; border-bottom: 1px dotted var(--text3); }
