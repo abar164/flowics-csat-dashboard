@@ -417,7 +417,7 @@ export const OPS_DATA = {
       1143,
       825,
       1342,
-      null
+      647
     ],
     "activeUsers": [
       null,
@@ -436,7 +436,7 @@ export const OPS_DATA = {
       1247,
       1035,
       1101,
-      null
+      897
     ]
   }
 };
@@ -10370,7 +10370,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2027-01-01T07:01:06.597Z",
+  "generatedAt": "2027-01-01T20:31:46.421Z",
   "dataThrough": "2026-12-31",
   "months": {
     "2026-12": {
@@ -10428,19 +10428,22 @@ export const OPS_EXTRA = {
           "name": "Emilio Ferraez",
           "closed": 43,
           "assigned": 49,
-          "frtMin": 3.3
+          "frtMin": 3.3,
+          "replied": 59
         },
         {
           "name": "Alejandro Mendoza",
           "closed": 35,
           "assigned": 23,
-          "frtMin": 0.88
+          "frtMin": 0.88,
+          "replied": 43
         },
         {
           "name": "Shivani Kundra",
           "closed": 32,
           "assigned": 19,
-          "frtMin": 6.37
+          "frtMin": 6.37,
+          "replied": 43
         }
       ],
       "newCases": 107,
@@ -10549,25 +10552,29 @@ export const OPS_EXTRA = {
           "name": "Emilio Ferraez",
           "closed": 77,
           "assigned": 61,
-          "frtMin": 2.52
+          "frtMin": 2.52,
+          "replied": 80
         },
         {
           "name": "Alejandro Mendoza",
           "closed": 68,
           "assigned": 44,
-          "frtMin": 1.63
+          "frtMin": 1.63,
+          "replied": 59
         },
         {
           "name": "Shivani Kundra",
           "closed": 18,
           "assigned": 10,
-          "frtMin": 11.52
+          "frtMin": 11.52,
+          "replied": 43
         },
         {
           "name": "Andrés Barraza",
           "closed": 13,
           "assigned": 16,
-          "frtMin": 2.67
+          "frtMin": 2.67,
+          "replied": 23
         }
       ],
       "newCases": null,
@@ -11382,7 +11389,8 @@ export const OPS_EXTRA = {
       "over7": 13,
       "over30": 2,
       "jira": 5,
-      "medianAge": 7.3
+      "medianAge": 7.3,
+      "byAgent": null
     },
     {
       "date": "2026-12-21",
@@ -11392,7 +11400,8 @@ export const OPS_EXTRA = {
       "over7": 13,
       "over30": 2,
       "jira": 5,
-      "medianAge": 7.7
+      "medianAge": 7.7,
+      "byAgent": null
     },
     {
       "date": "2026-12-22",
@@ -11402,7 +11411,8 @@ export const OPS_EXTRA = {
       "over7": 12,
       "over30": 2,
       "jira": 7,
-      "medianAge": 10.8
+      "medianAge": 10.8,
+      "byAgent": null
     },
     {
       "date": "2026-12-23",
@@ -11412,7 +11422,8 @@ export const OPS_EXTRA = {
       "over7": 11,
       "over30": 2,
       "jira": 6,
-      "medianAge": 11.8
+      "medianAge": 11.8,
+      "byAgent": null
     },
     {
       "date": "2026-12-24",
@@ -11422,7 +11433,8 @@ export const OPS_EXTRA = {
       "over7": 11,
       "over30": 2,
       "jira": 6,
-      "medianAge": 13.3
+      "medianAge": 13.3,
+      "byAgent": null
     },
     {
       "date": "2026-12-25",
@@ -11432,7 +11444,8 @@ export const OPS_EXTRA = {
       "over7": 12,
       "over30": 2,
       "jira": 6,
-      "medianAge": 14.3
+      "medianAge": 14.3,
+      "byAgent": null
     },
     {
       "date": "2026-12-26",
@@ -11442,7 +11455,8 @@ export const OPS_EXTRA = {
       "over7": 12,
       "over30": 2,
       "jira": 6,
-      "medianAge": 14.8
+      "medianAge": 14.8,
+      "byAgent": null
     },
     {
       "date": "2026-12-27",
@@ -11452,7 +11466,8 @@ export const OPS_EXTRA = {
       "over7": 14,
       "over30": 2,
       "jira": 6,
-      "medianAge": 16.7
+      "medianAge": 16.7,
+      "byAgent": null
     },
     {
       "date": "2026-12-28",
@@ -11462,7 +11477,8 @@ export const OPS_EXTRA = {
       "over7": 13,
       "over30": 2,
       "jira": 7,
-      "medianAge": 17.3
+      "medianAge": 17.3,
+      "byAgent": null
     },
     {
       "date": "2026-12-29",
@@ -11472,7 +11488,8 @@ export const OPS_EXTRA = {
       "over7": 14,
       "over30": 3,
       "jira": 7,
-      "medianAge": 17.8
+      "medianAge": 17.8,
+      "byAgent": null
     },
     {
       "date": "2026-12-30",
@@ -11482,7 +11499,8 @@ export const OPS_EXTRA = {
       "over7": 10,
       "over30": 2,
       "jira": 7,
-      "medianAge": 17.8
+      "medianAge": 17.8,
+      "byAgent": null
     },
     {
       "date": "2026-12-31",
@@ -11492,7 +11510,8 @@ export const OPS_EXTRA = {
       "over7": 11,
       "over30": 3,
       "jira": 8,
-      "medianAge": 18.8
+      "medianAge": 18.8,
+      "byAgent": null
     }
   ],
   "csat90": {
