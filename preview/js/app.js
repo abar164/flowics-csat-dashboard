@@ -256,7 +256,15 @@ function renderHero(d, prev) {
       sub: opsIdx === -1 ? `${OPS_DATA.labels[useOps]} · ops sheet lags` : `Median · target ≤ ${T.frtMinutes} min`,
       chg: opsIdx !== -1 && pFrt != null ? chipPct(frt, pFrt, fmtMinSec, { lowerIsBetter: true }) : '', vs: frtVs
     }) +
-    kcard({ label: 'Response rate', show: rr != null ? rr + '%' : '—', sub: 'surveys answered' });
+    (() => {
+      // Survey coverage lives here now (moved from Operations): the response
+      // rate with its target, the surveys behind it and the change.
+      const sv = OPS_DATA.metrics.surveysSent[useOps], cr = OPS_DATA.metrics.convRated[useOps];
+      const prr = useOps > 0 ? OPS_DATA.metrics.responseRate[useOps - 1] : null;
+      return kcard({ label: 'Response rate', show: rr != null ? rr + '%' : '—', st: kpiStatus(rr, T.surveyResponse, 'ge'),
+        sub: (cr != null && sv != null ? `${cr} of ${sv} surveys answered · ` : '') + `target ≥ ${T.surveyResponse}%`,
+        chg: prr != null ? chip(rr, prr, v => v.toFixed(1) + ' pts') : '', vs: useOps > 0 ? 'vs ' + OPS_DATA.labels[useOps - 1].split(' ')[0] : '' });
+    })();
 }
 
 // ---------------- 2. who is driving the results ----------------
@@ -465,14 +473,6 @@ function renderOps() {
   const vsN = sw ? sw.label : vs;
   const nc = get('newCases', i);
   const pnc = sw ? sw.newCases : get('newCases', p);
-  el('opsKicker').textContent = 'New cases · ' + OPS_DATA.labels[i];
-  el('opsBig').textContent = nc ?? '—';
-  // Demand, not performance: the hero delta stays neutral so it agrees
-  // with the New cases tile a few rows below it.
-  el('opsMeta').innerHTML = (nc != null && pnc != null)
-    ? deltaAs(nc / pnc * 100, 100, n => n.toFixed(0) + '%', { neutral: true, label: vsN }) +
-      `<span>${pnc} → ${nc}</span>`
-    : '';
 
   // Backlog follows the SELECTED month, not the ops sheet's lagged index.
   const bl = backlogView(
@@ -483,50 +483,9 @@ function renderOps() {
   state.backlog = bl;
   renderBacklog(bl);
 
-  const bullets = [];
   const frt = get('frt', i), pfrt = sw && sw.frt != null ? sw.frt : get('frt', p);
   const res = get('resTime', i), pres = sw && sw.resTime != null ? sw.resTime : get('resTime', p);
-  if (frt != null && pfrt != null) {
-    const dir = frt < pfrt ? 'improved to' : frt > pfrt ? 'increased to' : 'held at';
-    const rs = (res != null && pres != null)
-      ? ` Resolution time ${res < pres ? 'improved' : res > pres ? 'grew' : 'held'} to ${fmtHours(res)}.` : '';
-    bullets.push(`First response time ${dir} ${fmtMinutes(frt)} (was ${fmtMinutes(pfrt)}${sw ? ` on ${sw.label.slice(3)}` : ''}).${rs}`);
-  }
-  const kb = get('kbViews', i), pkb = get('kbViews', p);
-  if (kb != null && pkb != null) {
-    bullets.push(`Knowledge Base views ${kb >= pkb ? 'grew' : 'dropped'} to ${kb.toLocaleString()} (was ${pkb.toLocaleString()}).`);
-  }
   const cc = get('closedConv', i), pcc = sw ? sw.closed : get('closedConv', p);
-  if (cc != null && pcc != null) {
-    bullets.push(`${cc} conversations closed, ${Math.abs(cc - pcc)} ${cc >= pcc ? 'more' : 'fewer'} than ${sw ? 'the same days of last month' : 'last month'}.`);
-  }
-
-  // Workload is activity, not performance — the bullet states the move and
-  // its composition, and draws no conclusion from it. It only earns a line
-  // when the shift is large enough to change how the month felt.
-  const wlNow = get('workload', i), wlPrev = get('workload', p);
-  if (!sw && wlNow != null && wlPrev != null) {
-    const dw = wlNow - wlPrev, aw = Math.abs(dw);
-    const pw = wlPrev ? aw / wlPrev * 100 : 0;
-    if (aw >= GOALS.workloadMoveAbs && pw >= GOALS.workloadMovePct) {
-      const roNow = get('reopened', i);
-      const pKey = OPS_DATA.months[p];
-      const pFull = new Date(+pKey.slice(0, 4), +pKey.slice(5, 7) - 1, 1)
-        .toLocaleDateString('en-US', { month: 'long' });
-      bullets.splice(1, 0,
-        `Total support workload ${dw > 0 ? 'increased' : 'decreased'} to ${wlNow}, ` +
-        `${dw > 0 ? 'up' : 'down'} ${aw} from ${pFull}` +
-        (roNow != null && nc != null
-          ? `, driven by ${nc} new cases and ${roNow} reopened conversations.` : '.'));
-    }
-  }
-
-  const blBullet = backlogBullet(bl);
-  if (blBullet) bullets.unshift(blBullet);
-
-  el('opsBullets').innerHTML = bullets.length
-    ? bullets.slice(0, 4).map(b => `<li><span>${b}</span></li>`).join('')
-    : `<li><span>${OPS_DATA.labels[i]} is the earliest month on record — nothing to compare it against yet.</span></li>`;
 
   const pct = k => (get(k, i) != null ? get(k, i) + '%' : '—');
 
@@ -549,6 +508,10 @@ function renderOps() {
   const onList = (x && x.onairList) || [];
   const onMet = onList.filter(c => c.met).length;
   el('opsTiles').innerHTML =
+    kcard({ label: 'New cases', show: nc ?? '—',
+      info: 'New incoming cases this month. Demand, not performance. Total workload adds the reopened conversations.',
+      sub: wl != null && ro != null ? `Total workload ${wl} · ${ro} reopened` : '',
+      chg: chip(nc, pnc, whole2, { neutral: true }), vs: vsN }) +
     kcard({ label: 'Closed', show: cc ?? '—',
       chg: chip(cc, pcc, whole2), vs: vsN,
       sub: ratio != null ? `${ratio.toFixed(2)} closed for every new case` : '' }) +
@@ -557,10 +520,6 @@ function renderOps() {
       st: kpiStatus(rr, T.reopenRate, 'le'),
       sub: rr != null ? `${rr.toFixed(1)}% of workload · target ≤ ${T.reopenRate}%` : '',
       chg: chip(rr, prr, v => v.toFixed(1) + ' pts', { lowerIsBetter: true }), vs: 'rate ' + vs }) +
-    kcard({ label: 'Total workload', show: wl ?? '—',
-      info: 'New incoming cases + reopened conversations. Activity, not unique conversations.',
-      sub: (nc != null && ro != null ? `${nc} new + ${ro} reopened` : '') + (sw ? ' · month in progress' : ''),
-      chg: sw ? '' : chip(wl, pwl, whole2, { neutral: true }), vs: sw ? '' : vs }) +
     kcard({ label: 'First response', show: fmtMinutes(frt),
       info: 'Median: the typical case. Half of the cases got a first reply faster than this and half slower.',
       st: kpiStatus(frt, T.frtMinutes, 'le'), sub: `Median · target ≤ ${T.frtMinutes} min`,
@@ -574,6 +533,8 @@ function renderOps() {
       sub: onList.length ? `${onMet} of ${onList.length} answered within 5 min` : 'Cases tagged On-air in Intercom',
       sub2: x && x.onairFrt != null ? `First response ${fmtMinutes(x.onairFrt)} median` : '' });
 
+  renderInsights({ key: opsKey, bl, frt, res, rr, onList, onMet, prevLabel: p >= 0 ? OPS_DATA.labels[p].split(' ')[0] : null, pres, pfrt, sw });
+
   // Channel mix for the month: a donut, like the rating mix.
   const chat = get('chat', i), email = get('email', i);
   const chItems = [{ name: 'Chat', n: chat || 0, c: C.accent }, { name: 'Email', n: email || 0, c: C.n400 }].filter(z => z.n > 0);
@@ -582,18 +543,6 @@ function renderOps() {
     ? `chat ${Math.round(get('chatPct', i))}%` + (pcp != null ? ` · ${OPS_DATA.labels[p].split(' ')[0]} ${Math.round(pcp)}%` : '') : '';
   el('chanDonut').innerHTML = chItems.length ? donutHtml(chItems, 'new cases', 'New cases by channel')
     : '<p class="remarks-empty">No channel data for this month yet.</p>';
-
-  // Survey coverage: four cards.
-  const sv = get('surveysSent', i), psv = sw && sw.surveys != null ? sw.surveys : get('surveysSent', p);
-  const cr = get('convRated', i), resp = get('responseRate', i), cs = get('csatScore', i);
-  el('qaNote').textContent = OPS_DATA.labels[i];
-  el('qaCards').innerHTML =
-    kcard({ label: 'Surveys sent', show: sv ?? '—', chg: chip(sv, psv, whole2, { neutral: true }), vs: sw && sw.surveys != null ? vsN : vs }) +
-    kcard({ label: 'Conversations rated', show: cr ?? '—', chg: sw ? '' : chip(cr, get('convRated', p), whole2, { neutral: true }), vs: sw ? '' : vs }) +
-    kcard({ label: 'Response rate', show: resp != null ? resp + '%' : '—', st: kpiStatus(resp, T.surveyResponse, 'ge'),
-      sub: `target ≥ ${T.surveyResponse}%`, chg: chip(resp, get('responseRate', p), v => v.toFixed(1) + ' pts'), vs }) +
-    kcard({ label: 'CSAT score', show: cs != null ? cs + '%' : '—', st: kpiStatus(cs, GOALS.csat, 'ge'),
-      sub: `goal ${GOALS.csat}%`, chg: chip(cs, get('csatScore', p), v => v.toFixed(1) + ' pts'), vs });
 
   // KB views and active users are filled by hand when a month closes, so
   // a month in progress shows the last closed month, named, not a dash.
@@ -615,9 +564,9 @@ function renderOps() {
 }
 
 // ---------------- workload by agent ----------------
-// One row per teammate. Replied and Pending are recorded from January 2027
-// (n8n writes a.replied and a.pending); earlier months show them as not
-// recorded. Response has no colour: there is no per-agent target, and the
+// One row per teammate. Replied comes from Ops Raw (filled back to Nov 2026);
+// Pending comes from the nightly backlog check, from January 2027. A month
+// without the figure shows it as not recorded. Response has no colour: there is no per-agent target, and the
 // teammates cover different shifts.
 const WL_FROM = '2027-01';
 function renderAgentLoad(key, x, closedTotal, newTotal) {
@@ -625,9 +574,12 @@ function renderAgentLoad(key, x, closedTotal, newTotal) {
   const csatBy = {};
   for (const a of (DATA[key]?.agents || [])) csatBy[a.name.toLowerCase()] = a;
   el('agentLoadNote').textContent = OPS_DATA.labels[OPS_DATA.months.indexOf(key)] || '';
-  const tracked = key >= WL_FROM || agents.some(a => a.replied != null || a.pending != null);
+  const hasReplied = agents.some(a => a.replied != null);
+  const hasPending = agents.some(a => a.pending != null) || !!(x && x.pendingAsOf);
   const na = '<span class="wtable__na" title="Recorded from January 2027">—</span>';
-  const cell = v => (v != null ? v : (tracked ? '—' : na));
+  const repCell = v => (v != null ? v : (hasReplied || key >= WL_FROM ? '—' : na));
+  const penCell = v => (v != null ? v : (hasPending || key >= WL_FROM ? '—' : na));
+  const missing = [!hasReplied && key < WL_FROM ? 'Replied' : '', !hasPending && key < WL_FROM ? 'Pending' : ''].filter(Boolean);
   // What no current teammate closed or was assigned: closed by Fin, by a
   // rule or by someone who has left; new cases left with Fin, a team inbox
   // or nobody. Shown so each column adds up to the totals above.
@@ -644,12 +596,17 @@ function renderAgentLoad(key, x, closedTotal, newTotal) {
       <thead><tr><th>Agent</th><th>Assigned</th><th>Closed</th><th title="Conversations the teammate replied to this month">Replied</th><th title="Open and snoozed cases assigned to the teammate at the end of the period">Pending</th><th title="Median first response on their assigned cases">Response</th><th>CSAT</th></tr></thead>
       <tbody>${agents.map(a => {
         const c = csatBy[String(a.name).toLowerCase()];
-        return `<tr><td>${esc(a.name)}</td><td>${a.assigned}</td><td>${a.closed}</td><td>${cell(a.replied)}</td><td>${cell(a.pending)}</td>
+        const pd = a.pendingDetail;
+        const pend = a.pending != null && pd
+          ? `<span class="wtable__tip" title="${pd.open} open · ${pd.snoozed} snoozed · ${pd.over7} older than 7 days · ${pd.jira} linked to Jira">${a.pending}</span>`
+          : penCell(a.pending);
+        return `<tr><td>${esc(a.name)}</td><td>${a.assigned}</td><td>${a.closed}</td><td>${repCell(a.replied)}</td><td>${pend}</td>
           <td>${a.frtMin != null ? fmtMinutes(a.frtMin) : '—'}</td>
           <td>${c ? `<span style="color:${csatColor(c.csat)}">${c.csat}%</span> <span class="wtable__n">· ${c.total}</span>` : '—'}</td></tr>`;
       }).join('')}${rest}${total}</tbody>
     </table></div>
-    ${tracked ? '' : '<p class="wtable__note">Replied and Pending are recorded from January 2027.</p>'}` : '<p class="remarks-empty">No workload data for this month yet.</p>';
+    ${missing.length ? `<p class="wtable__note">${missing.join(' and ')} ${missing.length > 1 ? 'are' : 'is'} recorded from January 2027.</p>` : ''}
+    ${x && x.pendingAsOf ? `<p class="wtable__note">Pending as of the end of ${fmtDay(x.pendingAsOf)}${x.pendingUnassigned ? ` · ${x.pendingUnassigned} pending case${x.pendingUnassigned > 1 ? 's have' : ' has'} no assigned teammate` : ''}${(x.pendingOther || 0) + (x.pendingNotListed || 0) ? ` · ${(x.pendingOther || 0) + (x.pendingNotListed || 0)} sit with someone not in this table` : ''}.</p>` : ''}` : '<p class="remarks-empty">No workload data for this month yet.</p>';
 }
 
 // ---------------- contact reasons ----------------
@@ -784,6 +741,53 @@ function renderTrends() {
   }
 }
 
+// ---------------- operational insights ----------------
+/**
+ * Fact-only statements that put two figures side by side. Fixed rules on
+ * the data: no recommendations and no cause and effect between measures
+ * the dashboard does not link. Most pressing first, four at most.
+ */
+const INS_ICON = {
+  off: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.2 14.2 13H1.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.3v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  close: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  ok: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function renderInsights({ key, frt, res, rr, onList, onMet, prevLabel, pres, sw }) {
+  const T = GOALS.trends;
+  const list = [];
+  const e = backlogEnd(key);
+  if (e && e.aged && e.total) {
+    const within = e.total <= T.backlog;
+    const st = worstOf(kpiStatus(e.total, T.backlog, 'le'), agingStatus(e));
+    list.push({ st, title: 'Backlog size and age',
+      text: `${e.over7} of ${e.total} pending cases are older than 7 days, while backlog volume is ${within ? 'within' : 'above'} the target of ${T.backlog}.` +
+        (e.jira ? ` ${e.jira} of the ${e.total} are linked to Jira.` : '') });
+  }
+  if (frt != null && res != null) {
+    const fSt = kpiStatus(frt, T.frtMinutes, 'le'), rSt = kpiStatus(res, T.resolutionHours, 'le');
+    const was = pres != null && prevLabel && !sw ? ` (${prevLabel}: ${fmtHours(pres)})` : '';
+    list.push({ st: worstOf(fSt, rSt), title: 'First response and resolution',
+      text: `Median first response was ${fmtMinutes(frt)}, against a target of ${T.frtMinutes} minutes. Median resolution time was ${fmtHours(res)}${was}, against a target of ${T.resolutionHours} hours.` });
+  }
+  if (onList && onList.length) {
+    const all = onMet === onList.length;
+    list.push({ st: all ? 'ok' : 'off', title: 'Live broadcasts',
+      text: all ? `All ${onList.length} on-air case${onList.length > 1 ? 's' : ''} got a teammate reply within 5 minutes.`
+        : `${onMet} of ${onList.length} on-air cases got a teammate reply within 5 minutes.` });
+  }
+  if (rr != null) {
+    list.push({ st: kpiStatus(rr, T.reopenRate, 'le'), title: 'Reopen rate',
+      text: `${rr.toFixed(1)}% of the month's workload was reopened conversations, against a target of ${T.reopenRate}% or less.` });
+  }
+  const order = { off: 0, close: 1, ok: 2 };
+  list.sort((a, b) => (order[a.st] ?? 3) - (order[b.st] ?? 3));
+  el('opsInsights').innerHTML = list.length ? list.slice(0, 4).map(x => `
+    <div class="ins ins--${x.st || 'ok'}">
+      <span class="ins__icon">${INS_ICON[x.st] || INS_ICON.ok}</span>
+      <div><div class="ins__title">${x.title}</div><p class="ins__text">${x.text}</p></div>
+    </div>`).join('') : '<p class="remarks-empty">No data for this month yet.</p>';
+}
+
 // ---------------- backlog health ----------------
 /** Percentage in prose: 40% rather than 40.0%, one decimal when it earns it. */
 const pctText = n => (Math.abs(n - Math.round(n)) < 0.05 ? Math.round(n) : n.toFixed(1)) + '%';
@@ -831,7 +835,6 @@ function renderBacklog(bl) {
     ui.tile('Open', e.open, '', share(e.open)) +
     ui.tile('Snoozed', e.snoozed, '', share(e.snoozed));
 
-  el('backlogAsOf').textContent = 'Ending snapshot · ' + fmtDay(e.date);
   renderAging(bl.monthKey, bl.ending);
   renderBacklogCards(bl);
   el('backlogTrendNote').textContent = `Daily snapshots · ${bl.monthLabel}`;
@@ -868,25 +871,49 @@ function renderBacklog(bl) {
 }
 
 // ---------------- backlog health cards + backlog by month ----------------
+/**
+ * One source and one cut-off for every backlog figure on the tab: the
+ * nightly age check (read straight from Intercom) when the month has one,
+ * otherwise the month-end backlog snapshot.
+ */
+function backlogEnd(key) {
+  const ag = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === key).pop();
+  if (ag && ag.total != null) return { ...ag, aged: true };
+  const daily = BACKLOG[key]?.daily;
+  if (!daily || !daily.length) return null;
+  const end = [...daily].sort((a, z) => a.date.localeCompare(z.date)).pop();
+  return { date: end.date, total: end.total, open: end.open, snoozed: end.snoozed, over7: null, over30: null, jira: null, aged: false };
+}
+/** Share of the backlog older than 7 days: ok up to 35%, close up to 50%, off above. */
+function agingStatus(e) {
+  if (!e || !e.aged || !e.total || e.over7 == null) return null;
+  const r = e.over7 / e.total;
+  return r > 0.5 ? 'off' : r > 0.35 ? 'close' : 'ok';
+}
+const WORST = ['ok', 'close', 'off'];
+const worstOf = (...st) => st.filter(Boolean).reduce((a, b) => (WORST.indexOf(b) > WORST.indexOf(a) ? b : a), null);
+
 /** Six cards in a 3 x 2 grid: size of the backlog, then its age. */
 function renderBacklogCards(bl) {
-  const e = bl.ending, pe = bl.prevEnding;
   const T = GOALS.trends;
-  const snaps = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === bl.monthKey);
-  const a = snaps[snaps.length - 1];
-  const share = n => (e.total ? `${Math.round(n / e.total * 100)}% of backlog` : '');
-  const ashare = n => (a && a.total ? `${Math.round(n / a.total * 100)}% of ${a.total} cases` : '');
+  const e = backlogEnd(bl.monthKey) || bl.ending;
+  const pe = MONTHS[state.monthIdx - 1] ? backlogEnd(MONTHS[state.monthIdx - 1].key) : null;
+  const share = n => (e.total && n != null ? `${Math.round(n / e.total * 100)}% of ${e.total} cases` : '');
   const prevL = (bl.prevMonthLabel || '').split(' ')[0];
+  const countSt = kpiStatus(e.total, T.backlog, 'le');
+  const ageSt = agingStatus(e);
+  el('backlogAsOf').textContent = 'Snapshot · end of ' + fmtDay(e.date);
   el('backlogCards').innerHTML =
-    kcard({ label: 'Backlog', show: e.total, st: kpiStatus(e.total, T.backlog, 'le'),
-      sub: `open + snoozed · target ≤ ${T.backlog}`,
+    kcard({ label: 'Backlog', show: e.total, st: worstOf(countSt, ageSt),
+      info: 'The status looks at both size and age: the backlog is on target only when it is at or under the target and no more than 35% of it is older than 7 days.',
+      sub: `open + snoozed · target ≤ ${T.backlog}` + (e.aged && e.over7 != null ? ` · ${Math.round(e.over7 / e.total * 100)}% older than 7 days` : ''),
       chg: pe ? chip(e.total, pe.total, n => String(n), { lowerIsBetter: true }) : '', vs: pe ? 'vs ' + prevL + ' end' : '' }) +
-    kcard({ label: 'Open', show: e.open, sub: share(e.open) }) +
-    kcard({ label: 'Snoozed', show: e.snoozed, sub: share(e.snoozed) }) +
-    kcard({ label: 'Older than 7 days', show: a ? a.over7 ?? '—' : '—', sub: a ? ashare(a.over7) : 'tracked from Dec 20, 2026' }) +
-    kcard({ label: 'Older than 30 days', show: a ? a.over30 ?? '—' : '—', sub: a ? ashare(a.over30) : 'tracked from Dec 20, 2026' }) +
-    kcard({ label: 'With a Jira ticket', show: a ? a.jira ?? '—' : '—', sub: a ? 'likely waiting on R&D' : 'tracked from Dec 20, 2026',
-      info: 'Open or snoozed cases with a DEV ticket link in the Jira ticket field.' });
+    kcard({ label: 'Open', show: e.open ?? '—', sub: share(e.open) }) +
+    kcard({ label: 'Snoozed', show: e.snoozed ?? '—', sub: share(e.snoozed) }) +
+    kcard({ label: 'Older than 7 days', show: e.aged ? e.over7 ?? '—' : '—', st: ageSt, sub: e.aged ? share(e.over7) : 'tracked from Dec 20, 2026' }) +
+    kcard({ label: 'Older than 30 days', show: e.aged ? e.over30 ?? '—' : '—', sub: e.aged ? share(e.over30) : 'tracked from Dec 20, 2026' }) +
+    kcard({ label: 'Linked to Jira', show: e.aged ? e.jira ?? '—' : '—', sub: e.aged ? share(e.jira) : 'tracked from Dec 20, 2026',
+      info: 'Open or snoozed cases with a link in the Jira ticket field. The dashboard cannot read the ticket status in Jira, so this does not mean the case is blocked by R&D.' });
 }
 
 /**
@@ -898,10 +925,8 @@ function renderBacklogCards(bl) {
 function backlogByMonth() {
   const keys = Object.keys(BACKLOG).filter(k => BACKLOG[k]?.daily?.length).sort();
   const rows = keys.map(k => {
-    const end = [...BACKLOG[k].daily].sort((a, z) => a.date.localeCompare(z.date)).pop();
-    const ag = (EXTRA.aging || []).filter(a => a.date.slice(0, 7) === k).pop();
-    const jira = ag && ag.jira != null ? Math.min(ag.jira, end.total) : null;
-    return { key: k, total: end.total, date: end.date, jira };
+    const e = backlogEnd(k);
+    return { key: k, total: e.total, date: e.date, jira: e.aged && e.jira != null ? Math.min(e.jira, e.total) : null };
   });
   return rows;
 }
@@ -912,16 +937,16 @@ function renderBacklogMonthChart() {
   const label = k => shortMonth(k);
   const split = rows.some(r => r.jira != null);
   const stacks = [
-    { label: 'Without R&D', data: rows.map(r => (r.jira != null ? r.total - r.jira : null)), color: C.accent },
-    { label: 'With R&D (Jira ticket)', data: rows.map(r => r.jira), color: C.accent300 },
-    { label: 'Total (R&D split not recorded)', data: rows.map(r => (r.jira == null ? r.total : null)), color: C.n700 }
+    { label: 'No Jira link', data: rows.map(r => (r.jira != null ? r.total - r.jira : null)), color: C.accent },
+    { label: 'Linked to Jira', data: rows.map(r => r.jira), color: C.accent300 },
+    { label: 'Total (Jira link not recorded)', data: rows.map(r => (r.jira == null ? r.total : null)), color: C.n700 }
   ].filter(st => st.data.some(v => v != null));
   charts.buildStackBars('blMonth', el('blMonthChart'), rows.map(r => label(r.key)), stacks,
     { keys: rows.map(r => r.key), totals: rows.map(r => r.total) });
   const last = rows[rows.length - 1];
   el('blMonthNote').textContent = `cases at month end · ${label(rows[0].key)}–${label(last.key)}`;
   el('blMonthFoot').textContent = (split
-    ? 'Open and snoozed cases on the last day of each month. The R&D split comes from the nightly age check, which starts Dec 20, 2026, so earlier months show the total only.'
+    ? 'Open and snoozed cases at the end of each month. The Jira split comes from the nightly age check, which starts Dec 20, 2026, so earlier months show the total only. A Jira link does not say whether the ticket is still open in Jira.'
     : 'Open and snoozed cases on the last day of each month.') +
     (last.date.slice(8) !== String(new Date(+last.key.slice(0, 4), +last.key.slice(5, 7), 0).getDate())
       ? ` ${label(last.key)} is as of ${fmtDay(last.date)}.` : '');
@@ -942,12 +967,10 @@ function renderAging(key, ending) {
   el('agingTiles').innerHTML =
     ui.tile('Older than 7 days', a.over7 ?? '—', '', share(a.over7)) +
     ui.tile('Older than 30 days', a.over30 ?? '—', '', share(a.over30)) +
-    ui.tile('With a Jira ticket', a.jira ?? '—', '', 'likely waiting on R&D', 'Open or snoozed cases with a DEV ticket link in the Jira ticket field.');
+    ui.tile('Linked to Jira', a.jira ?? '—', '', 'Jira status not checked', 'Open or snoozed cases with a link in the Jira ticket field.');
   // The age check and the backlog snapshot come from two nightly runs at
   // different times, so a case can open or close in between.
-  const gap = ending && ending.total !== a.total
-    ? ` The Backlog card counts ${ending.total}: the two checks run at different times of the night, so a case can open or close in between.` : '';
-  el('agingNote').textContent = `Age of the ${a.total} open and snoozed cases in Intercom at the end of ${fmtDay(a.date)} (median ${a.medianAge} days).${gap}`;
+  el('agingNote').textContent = `Every figure here comes from one check of Intercom at the end of ${fmtDay(a.date)}: ${a.total} open and snoozed cases, median age ${a.medianAge} days.`;
 }
 
 // ---------------- overview ----------------
