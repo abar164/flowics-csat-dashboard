@@ -10370,7 +10370,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2027-01-01T20:31:46.421Z",
+  "generatedAt": "2027-01-01T20:57:17.534Z",
   "dataThrough": "2026-12-31",
   "months": {
     "2026-12": {
@@ -10422,6 +10422,20 @@ export const OPS_EXTRA = {
         "Feature request": 5,
         "Bug suspected": 3,
         "Incident / Outage": 2
+      },
+      "productAreas": {
+        "Outputs": 12,
+        "Viz Social": 10,
+        "Graphics Editor": 26,
+        "Newsroom & Vizrt": 5,
+        "Data & Integrations": 15,
+        "Second Screen": 4,
+        "Billing": 5,
+        "Not a Support Case": 11,
+        "Account & Access": 8,
+        "Platform": 7,
+        "Remote Control": 3,
+        "Resuelto por Fin": 1
       },
       "agents": [
         {
@@ -10547,6 +10561,19 @@ export const OPS_EXTRA = {
         "Performance / Latency": 3,
         "Incident / Outage": 9
       },
+      "productAreas": {
+        "Data & Integrations": 23,
+        "Graphics Editor": 48,
+        "Account & Access": 17,
+        "Newsroom & Vizrt": 5,
+        "Billing": 10,
+        "Not a Support Case": 21,
+        "Second Screen": 3,
+        "Viz Social": 13,
+        "Outputs": 8,
+        "Remote Control": 7,
+        "Platform": 3
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -10600,6 +10627,10 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
+        "Sin clasificar": 143,
+        "Resuelto por Fin": 25
+      },
+      "productAreas": {
         "Sin clasificar": 143,
         "Resuelto por Fin": 25
       },
@@ -10659,6 +10690,13 @@ export const OPS_EXTRA = {
         "Sin clasificar": 232,
         "Resuelto por Fin": 38
       },
+      "productAreas": {
+        "Viz Social": 3,
+        "Graphics Editor": 1,
+        "Data & Integrations": 1,
+        "Sin clasificar": 232,
+        "Resuelto por Fin": 38
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -10712,6 +10750,11 @@ export const OPS_EXTRA = {
         "Resuelto por Fin": 52,
         "Cause Unknown": 1
       },
+      "productAreas": {
+        "Graphics Editor": 1,
+        "Sin clasificar": 161,
+        "Resuelto por Fin": 52
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -10760,6 +10803,12 @@ export const OPS_EXTRA = {
         "Performance / Latency": 1,
         "Bug suspected": 1
       },
+      "productAreas": {
+        "Graphics Editor": 1,
+        "Remote Control": 1,
+        "Sin clasificar": 215,
+        "Resuelto por Fin": 23
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -10807,6 +10856,11 @@ export const OPS_EXTRA = {
         "Resuelto por Fin": 12,
         "How-to / Question": 1
       },
+      "productAreas": {
+        "Viz Social": 1,
+        "Sin clasificar": 109,
+        "Resuelto por Fin": 12
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -10850,6 +10904,10 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
+        "Sin clasificar": 155,
+        "Resuelto por Fin": 13
+      },
+      "productAreas": {
         "Sin clasificar": 155,
         "Resuelto por Fin": 13
       },
@@ -10900,6 +10958,11 @@ export const OPS_EXTRA = {
         "Resuelto por Fin": 22,
         "Cause Unknown": 1
       },
+      "productAreas": {
+        "Outputs": 1,
+        "Sin clasificar": 175,
+        "Resuelto por Fin": 22
+      },
       "agents": [
         {
           "name": "Alejandro Mendoza",
@@ -10944,6 +11007,11 @@ export const OPS_EXTRA = {
       "onairList": null,
       "reasons": {
         "Feature request": 1,
+        "Sin clasificar": 189,
+        "Resuelto por Fin": 25
+      },
+      "productAreas": {
+        "Graphics Editor": 1,
         "Sin clasificar": 189,
         "Resuelto por Fin": 25
       },
@@ -11012,6 +11080,19 @@ export const OPS_EXTRA = {
         "Performance / Latency": 4,
         "Access / Permissions": 4
       },
+      "productAreas": {
+        "Data & Integrations": 43,
+        "Graphics Editor": 71,
+        "Viz Social": 17,
+        "Remote Control": 12,
+        "Account & Access": 15,
+        "Second Screen": 8,
+        "Not a Support Case": 26,
+        "Outputs": 21,
+        "Billing": 9,
+        "Platform": 19,
+        "Newsroom & Vizrt": 1
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -11078,6 +11159,21 @@ export const OPS_EXTRA = {
         "Incident / Outage": 2,
         "Sin clasificar": 75
       },
+      "productAreas": {
+        "Data & Integrations": 14,
+        "Account & Access": 11,
+        "Newsroom & Vizrt": 3,
+        "Billing": 6,
+        "Outputs": 5,
+        "Not a Support Case": 51,
+        "Graphics Editor": 15,
+        "Viz Social": 6,
+        "Remote Control": 3,
+        "Second Screen": 2,
+        "Platform": 1,
+        "Sin clasificar": 75,
+        "Resuelto por Fin": 25
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -11132,6 +11228,15 @@ export const OPS_EXTRA = {
         "Bug confirmed": 2,
         "Sin clasificar": 184,
         "Billing / Commercial": 1,
+        "Resuelto por Fin": 22
+      },
+      "productAreas": {
+        "Newsroom & Vizrt": 1,
+        "Data & Integrations": 3,
+        "Billing": 1,
+        "Platform": 1,
+        "Viz Social": 1,
+        "Sin clasificar": 184,
         "Resuelto por Fin": 22
       },
       "agents": [
@@ -11189,6 +11294,13 @@ export const OPS_EXTRA = {
         "Bug suspected": 1,
         "External Cause": 1
       },
+      "productAreas": {
+        "Billing": 1,
+        "Account & Access": 1,
+        "Remote Control": 1,
+        "Sin clasificar": 145,
+        "Resuelto por Fin": 40
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -11238,6 +11350,10 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
+        "Sin clasificar": 184,
+        "Resuelto por Fin": 32
+      },
+      "productAreas": {
         "Sin clasificar": 184,
         "Resuelto por Fin": 32
       },
@@ -11302,6 +11418,14 @@ export const OPS_EXTRA = {
         "Resuelto por Fin": 42,
         "External Cause": 1
       },
+      "productAreas": {
+        "Data & Integrations": 1,
+        "Outputs": 1,
+        "Viz Social": 2,
+        "Graphics Editor": 1,
+        "Sin clasificar": 178,
+        "Resuelto por Fin": 42
+      },
       "agents": [
         {
           "name": "Emilio Ferraez",
@@ -11351,6 +11475,10 @@ export const OPS_EXTRA = {
       "onairFrt": null,
       "onairList": null,
       "reasons": {
+        "Sin clasificar": 153,
+        "Resuelto por Fin": 14
+      },
+      "productAreas": {
         "Sin clasificar": 153,
         "Resuelto por Fin": 14
       },
