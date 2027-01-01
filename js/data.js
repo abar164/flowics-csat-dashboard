@@ -10314,7 +10314,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2027-01-01T02:46:00.797Z",
+  "generatedAt": "2027-01-01T02:54:59.602Z",
   "dataThrough": "2026-12-30",
   "months": {
     "2026-12": {
@@ -11779,6 +11779,18 @@ export const OPS_EXTRA = {
       "outcome": "The customer confirmed that the rating was submitted accidentally while scrolling. He expressed appreciation for the team's assistance and confirmed that he was very satisfied with the support received, with no outstanding concerns.",
       "status": "Completed",
       "note": "No further action required"
+    },
+    {
+      "month": "2026-11",
+      "date": "2026-11-05",
+      "customer": "Flowics 2",
+      "agent": "Andrés Barraza",
+      "score": 3,
+      "rating": "Neutral",
+      "label": "No response from customer",
+      "outcome": "A follow-up was sent to the customer after the rating, but no reply was received.",
+      "status": "Completed",
+      "note": "Follow-up sent, no reply"
     }
   ]
 };
