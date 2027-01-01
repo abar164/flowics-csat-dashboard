@@ -615,11 +615,19 @@ function renderOps() {
 }
 
 // ---------------- workload by agent ----------------
+// One row per teammate. Replied and Pending are recorded from January 2027
+// (n8n writes a.replied and a.pending); earlier months show them as not
+// recorded. Response has no colour: there is no per-agent target, and the
+// teammates cover different shifts.
+const WL_FROM = '2027-01';
 function renderAgentLoad(key, x, closedTotal, newTotal) {
   const agents = (x && x.agents) || [];
   const csatBy = {};
   for (const a of (DATA[key]?.agents || [])) csatBy[a.name.toLowerCase()] = a;
   el('agentLoadNote').textContent = OPS_DATA.labels[OPS_DATA.months.indexOf(key)] || '';
+  const tracked = key >= WL_FROM || agents.some(a => a.replied != null || a.pending != null);
+  const na = '<span class="wtable__na" title="Recorded from January 2027">—</span>';
+  const cell = v => (v != null ? v : (tracked ? '—' : na));
   // What no current teammate closed or was assigned: closed by Fin, by a
   // rule or by someone who has left; new cases left with Fin, a team inbox
   // or nobody. Shown so each column adds up to the totals above.
@@ -628,18 +636,20 @@ function renderAgentLoad(key, x, closedTotal, newTotal) {
   const restC = closedTotal != null ? Math.max(0, closedTotal - sumC) : null;
   const restA = newTotal != null ? Math.max(0, newTotal - sumA) : null;
   const rest = (restC || restA)
-    ? `<tr class="wtable__rest"><td>Fin, rules, unassigned</td><td>${restC ?? '—'}</td><td>${restA ?? '—'}</td><td>—</td><td>—</td></tr>` : '';
+    ? `<tr class="wtable__rest"><td>Fin, rules, unassigned</td><td>${restA ?? '—'}</td><td>${restC ?? '—'}</td><td></td><td></td><td></td><td></td></tr>` : '';
   const total = (closedTotal != null && newTotal != null)
-    ? `<tr class="wtable__total"><td>Total</td><td>${closedTotal}</td><td>${newTotal}</td><td></td><td></td></tr>` : '';
+    ? `<tr class="wtable__total"><td>Total</td><td>${newTotal}</td><td>${closedTotal}</td><td></td><td></td><td></td><td></td></tr>` : '';
   el('agentLoad').innerHTML = agents.length ? `
-    <table class="wtable">
-      <thead><tr><th>Agent</th><th>Closed</th><th>Assigned</th><th>First response</th><th>CSAT</th></tr></thead>
+    <div class="wtable__wrap"><table class="wtable wtable--agents">
+      <thead><tr><th>Agent</th><th>Assigned</th><th>Closed</th><th title="Conversations the teammate replied to this month">Replied</th><th title="Open and snoozed cases assigned to the teammate at the end of the period">Pending</th><th title="Median first response on their assigned cases">Response</th><th>CSAT</th></tr></thead>
       <tbody>${agents.map(a => {
         const c = csatBy[String(a.name).toLowerCase()];
-        return `<tr><td>${esc(a.name)}</td><td>${a.closed}</td><td>${a.assigned}</td><td>${a.frtMin != null ? fmtMinutes(a.frtMin) : '—'}</td>
-          <td>${c ? `<span style="color:${csatColor(c.csat)}">${c.csat}%</span> <span class="fact__sub">(${c.total})</span>` : '—'}</td></tr>`;
+        return `<tr><td>${esc(a.name)}</td><td>${a.assigned}</td><td>${a.closed}</td><td>${cell(a.replied)}</td><td>${cell(a.pending)}</td>
+          <td>${a.frtMin != null ? fmtMinutes(a.frtMin) : '—'}</td>
+          <td>${c ? `<span style="color:${csatColor(c.csat)}">${c.csat}%</span> <span class="wtable__n">· ${c.total}</span>` : '—'}</td></tr>`;
       }).join('')}${rest}${total}</tbody>
-    </table>` : '<p class="remarks-empty">No workload data for this month yet.</p>';
+    </table></div>
+    ${tracked ? '' : '<p class="wtable__note">Replied and Pending are recorded from January 2027.</p>'}` : '<p class="remarks-empty">No workload data for this month yet.</p>';
 }
 
 // ---------------- contact reasons ----------------
