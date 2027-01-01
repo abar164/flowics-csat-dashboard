@@ -519,7 +519,7 @@
 .ops2__top { align-items: stretch; }
 .ops2__top > .okpis { grid-auto-rows: 1fr; }
 /* Contact reasons: Issue type / Product area switch (Jan 1 2027) */
-.rview { display: inline-flex; gap: 2px; padding: 2px; margin: 0 0 12px; border: 1px solid var(--hairline); border-radius: 8px; }
+.rview { display: inline-flex; align-self: flex-start; width: max-content; gap: 2px; padding: 2px; margin: 0 0 12px; border: 1px solid var(--hairline); border-radius: 8px; }
 .rview__btn { font: inherit; font-size: 12px; color: var(--text2); background: transparent; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .rview__btn[aria-pressed="true"] { color: var(--text); background: var(--hairline); }
 .rview__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
