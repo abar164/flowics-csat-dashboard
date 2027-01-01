@@ -470,3 +470,24 @@
 #trendsPanel .panel__head { margin-bottom: 8px; }
 #trendsPanel .chartbox--sm { height: 300px; }
 @media (max-width: 900px) { .trends.trends--3 { grid-template-columns: 1fr; } }
+
+/* Detractor follow-up (Satisfaction), Jan 2027 */
+.dfu { background: var(--surface2); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; }
+.dfu:last-child { margin-bottom: 0; }
+.dfu__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dfu__score, .dfu__tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.dfu__score--bad { color: var(--bad); background: rgba(255, 107, 107, .14); }
+.dfu__score--warn { color: var(--warn); background: rgba(255, 191, 147, .12); }
+.dfu__tag--ok { color: var(--ok); background: rgba(1, 204, 59, .14); }
+.dfu__tag--warn { color: var(--warn); background: rgba(255, 191, 147, .12); }
+.dfu__who { margin-top: 12px; font-size: 15px; font-weight: 600; }
+.dfu__meta { margin-top: 4px; font-size: 13px; color: var(--text2); }
+.dfu__quote { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+.dfu__body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.dfu__h { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.dfu__h + .dfu__p { margin-top: 0; }
+.dfu__p { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: var(--text2); text-wrap: pretty; }
+.dfu__status { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.dfu__status--ok { color: var(--ok); }
+.dfu__status--warn { color: var(--warn); }
+.dfu__foot { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--text3); }
