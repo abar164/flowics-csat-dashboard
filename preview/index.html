@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-std.min.css">
   <link rel="stylesheet" href="css/styles.css?v=6">
-  <link rel="stylesheet" href="css/additions.css?v=26">
+  <link rel="stylesheet" href="css/additions.css?v=28">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </head>
 <body>
@@ -128,12 +128,12 @@
     <div id="opsNote" class="note"></div>
 
     <section class="csat2__top ops2__top">
-      <div class="hero__fig">
-        <div class="kicker" id="opsKicker">New cases</div>
-        <div class="hero__num" id="opsBig">—</div>
-        <div class="hero__meta" id="opsMeta"></div>
-        <div class="kicker ops2__moved">What moved</div>
-        <ul class="bullets ops2__bullets" id="opsBullets"></ul>
+      <div class="panel insights">
+        <div class="panel__head">
+          <h2 class="panel__title insights__title">Operational insights</h2>
+        </div>
+        <div id="opsInsights"></div>
+        <p class="panel__foot">Each line compares figures from this tab against their targets. It states what the data shows, not why.</p>
       </div>
       <div class="okpis okpis--3" id="opsTiles"></div>
     </section>
@@ -178,20 +178,13 @@
       </div>
     </section>
 
-    <section class="ops2__bottom">
+    <section class="ops2__bottom ops2__bottom--2">
       <div class="panel">
         <div class="panel__head">
           <h2 class="panel__title">Volume by channel</h2>
           <span class="panel__note" id="chanNote"></span>
         </div>
         <div class="donut" id="chanDonut"></div>
-      </div>
-      <div class="panel">
-        <div class="panel__head">
-          <h2 class="panel__title">Survey coverage</h2>
-          <span class="panel__note" id="qaNote"></span>
-        </div>
-        <div class="okpis okpis--2" id="qaCards"></div>
       </div>
       <div class="panel">
         <div class="panel__head">
@@ -213,6 +206,7 @@
       <div class="chartbox"><canvas id="reasonsChart"></canvas></div>
       <div class="chartbox chartbox--sm"><canvas id="opsTrendChart"></canvas></div>
       <span id="frtTrendNote"></span>
+      <div id="opsKicker"></div><div id="opsBig"></div><div id="opsMeta"></div><ul id="opsBullets"></ul><span id="qaNote"></span><div id="qaCards"></div>
     </div>
   </main>
 
@@ -241,6 +235,6 @@
     <span id="footerTs"></span>
   </footer>
 
-  <script type="module" src="js/app.js?v=25"></script>
+  <script type="module" src="js/app.js?v=27"></script>
 </body>
 </html>
