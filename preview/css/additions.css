@@ -491,3 +491,12 @@
 .dfu__status--ok { color: var(--ok); }
 .dfu__status--warn { color: var(--warn); }
 .dfu__foot { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--text3); }
+
+/* Workload by agent table (Operations), Jan 2027 */
+#opsPanel .cols.cols--top { align-items: start; }
+.wtable__wrap { overflow-x: auto; }
+.wtable--agents th, .wtable--agents td { padding-left: 12px; white-space: nowrap; }
+.wtable--agents th:first-child, .wtable--agents td:first-child { padding-left: 0; }
+.wtable__n { color: var(--text3); font-size: 12px; }
+.wtable__na { color: var(--text3); cursor: help; }
+.wtable__note { margin: 10px 0 0; font-size: 12px; color: var(--text3); }
