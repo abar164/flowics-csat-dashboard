@@ -68,7 +68,7 @@ export function agentBar(agent, max) {
     <span class="abar__track">
       <span class="abar__fill${isFin(agent.name) ? ' abar__fill--fin' : ''}" style="width:${w}"></span>
     </span>
-    <span class="abar__csat" style="color:${csatColor(agent.csat)}">${agent.csat}%</span>
+    <span class="abar__csat">${agent.csat}%</span>
     <span class="abar__avg">${agent.avg}</span>
     <span class="abar__n">${agent.total}</span>
   </div>`;
