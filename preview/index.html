@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-std.min.css">
   <link rel="stylesheet" href="css/styles.css?v=6">
-  <link rel="stylesheet" href="css/additions.css?v=25">
+  <link rel="stylesheet" href="css/additions.css?v=26">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 </head>
 <body>
@@ -157,14 +157,14 @@
       </div>
     </section>
 
-    <section class="cols">
+    <section class="cols cols--top">
       <div class="panel">
         <div class="panel__head">
           <h2 class="panel__title">Workload by agent</h2>
           <span class="panel__note" id="agentLoadNote"></span>
         </div>
         <div id="agentLoad"></div>
-        <p class="panel__foot">Closed = conversations the teammate closed this month · Assigned = new cases assigned to them · First response = median for their assigned cases. The last row holds what no current teammate closed or was assigned, so each column adds up to the totals above.</p>
+        <p class="panel__foot">Assigned = new cases assigned to them · Closed = conversations they closed · Replied = conversations they replied to · Pending = open and snoozed cases assigned to them at month end · Response = median first response on their assigned cases · CSAT with the number of ratings. The last row holds what no current teammate was assigned or closed, so those columns add up to the totals above.</p>
       </div>
       <div class="panel">
         <div class="panel__head">
@@ -241,6 +241,6 @@
     <span id="footerTs"></span>
   </footer>
 
-  <script type="module" src="js/app.js?v=24"></script>
+  <script type="module" src="js/app.js?v=25"></script>
 </body>
 </html>
