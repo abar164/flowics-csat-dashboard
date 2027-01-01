@@ -8901,6 +8901,12 @@ export const BACKLOG = {
         "open": 9,
         "snoozed": 4,
         "total": 13
+      },
+      {
+        "date": "2026-12-31",
+        "open": 8,
+        "snoozed": 4,
+        "total": 12
       }
     ],
     "categories": {
@@ -10303,6 +10309,56 @@ export const BACKLOG = {
           0,
           0
         ]
+      ],
+      "2026-12-31": [
+        [
+          "Technical Issue / Suspected Bug",
+          2,
+          1,
+          1
+        ],
+        [
+          "How-to / Configuration",
+          4,
+          4,
+          0
+        ],
+        [
+          "Integrations / API",
+          3,
+          1,
+          2
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          2,
+          1,
+          1
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
       ]
     }
   }
@@ -10314,8 +10370,8 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2027-01-01T02:54:59.602Z",
-  "dataThrough": "2026-12-30",
+  "generatedAt": "2027-01-01T07:01:06.597Z",
+  "dataThrough": "2026-12-31",
   "months": {
     "2026-12": {
       "finParticipated": 47,
@@ -10351,12 +10407,12 @@ export const OPS_EXTRA = {
         }
       ],
       "reasons": {
+        "Bug confirmed": 4,
         "Sin clasificar (abierto)": 3,
-        "Bug confirmed": 3,
         "Service Request": 12,
         "How-to / Question": 36,
         "Billing / Commercial": 5,
-        "Configuration": 11,
+        "Configuration": 10,
         "Not Applicable": 11,
         "Cause Unknown": 3,
         "Access / Permissions": 2,
@@ -10395,8 +10451,8 @@ export const OPS_EXTRA = {
         "resTime": 8.43,
         "surveys": 120
       },
-      "periodDays": 30.1,
-      "updatedAt": "2026-12-31T06:30:02.044Z"
+      "periodDays": 31,
+      "updatedAt": "2027-01-01T06:30:01.998Z"
     },
     "2026-11": {
       "finParticipated": 75,
@@ -11427,6 +11483,16 @@ export const OPS_EXTRA = {
       "over30": 2,
       "jira": 7,
       "medianAge": 17.8
+    },
+    {
+      "date": "2026-12-31",
+      "total": 12,
+      "open": 8,
+      "snoozed": 4,
+      "over7": 11,
+      "over30": 3,
+      "jira": 8,
+      "medianAge": 18.8
     }
   ],
   "csat90": {
@@ -11527,9 +11593,9 @@ export const OPS_EXTRA = {
       "csat": 99.2
     },
     "2026-12": {
-      "from": "2026-10-02",
-      "to": "2026-12-30",
-      "rated": 114,
+      "from": "2026-10-03",
+      "to": "2026-12-31",
+      "rated": 112,
       "csat": 98.2
     }
   },
