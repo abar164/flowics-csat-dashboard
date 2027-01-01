@@ -57,7 +57,10 @@ const mtdSegment = keys => {
 };
 
 // ---- shared style fragments ----
-const ticks = () => ({ font: { size: 11, family: C.font }, color: C.text3 });
+// Axis and legend text one step larger and lighter than the base palette (Jan 2027).
+const AXIS_TEXT = 'rgba(238,237,235,.74)';
+const LEGEND_TEXT = 'rgba(238,237,235,.84)';
+const ticks = () => ({ font: { size: 12, family: C.font }, color: AXIS_TEXT });
 const grid = () => ({ color: C.grid, drawTicks: false });
 const tooltip = () => ({
   backgroundColor: C.surface,
@@ -72,8 +75,8 @@ const tooltip = () => ({
 });
 const legend = () => ({
   labels: {
-    font: { size: 11, family: C.font },
-    color: C.text2,
+    font: { size: 12, family: C.font },
+    color: LEGEND_TEXT,
     boxWidth: 10,
     boxHeight: 10,
     usePointStyle: false
