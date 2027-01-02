@@ -10361,6 +10361,68 @@ export const BACKLOG = {
         ]
       ]
     }
+  },
+  "2027-01": {
+    "daily": [
+      {
+        "date": "2027-01-01",
+        "open": 9,
+        "snoozed": 4,
+        "total": 13
+      }
+    ],
+    "categories": {
+      "2027-01-01": [
+        [
+          "Technical Issue / Suspected Bug",
+          3,
+          2,
+          1
+        ],
+        [
+          "How-to / Configuration",
+          4,
+          4,
+          0
+        ],
+        [
+          "Integrations / API",
+          5,
+          2,
+          3
+        ],
+        [
+          "Account / Access",
+          0,
+          0,
+          0
+        ],
+        [
+          "Billing / Subscription",
+          1,
+          1,
+          0
+        ],
+        [
+          "Feature Request",
+          0,
+          0,
+          0
+        ],
+        [
+          "Graphics / Graphic Package",
+          0,
+          0,
+          0
+        ],
+        [
+          "Other",
+          0,
+          0,
+          0
+        ]
+      ]
+    }
   }
 };
 
@@ -10370,7 +10432,7 @@ export const BACKLOG = {
 // rolling 90-day CSAT and Fin CSAT (Historical).
 // ============================================================
 export const OPS_EXTRA = {
-  "generatedAt": "2027-01-01T20:57:17.534Z",
+  "generatedAt": "2027-01-02T07:01:07.593Z",
   "dataThrough": "2026-12-31",
   "months": {
     "2026-12": {
@@ -11506,6 +11568,61 @@ export const OPS_EXTRA = {
       "prevMtd": null,
       "periodDays": 31,
       "updatedAt": "2026-12-21T23:44:12.382Z"
+    },
+    "2027-01": {
+      "finParticipated": 1,
+      "finResolved": 1,
+      "finEscalated": 0,
+      "finOnlyClosed": 0,
+      "finResolvedNoHuman": 0,
+      "finHumanReplied": 1,
+      "onairWithin5m": 0,
+      "slaHit": 0,
+      "slaMissed": 0,
+      "mitigationMedian": null,
+      "mitigationRecorded": 0,
+      "frtP90": 9.58,
+      "resP90": 8.14,
+      "onairCases": 0,
+      "onairFrt": null,
+      "onairList": [],
+      "reasons": {
+        "How-to / Question": 1
+      },
+      "productAreas": {
+        "Graphics Editor": 1
+      },
+      "agents": [
+        {
+          "name": "Emilio Ferraez",
+          "closed": 1,
+          "assigned": 1,
+          "frtMin": 9.58,
+          "replied": 2,
+          "pending": 11,
+          "pendingDetail": {
+            "total": 11,
+            "open": 7,
+            "snoozed": 4,
+            "over7": 10,
+            "jira": 7
+          }
+        }
+      ],
+      "newCases": 1,
+      "prevMtd": {
+        "newCases": 8,
+        "closed": 5,
+        "frt": 120.95,
+        "resTime": 3.53,
+        "surveys": 1
+      },
+      "periodDays": 1.1,
+      "updatedAt": "2027-01-02T06:30:02.022Z",
+      "pendingNotListed": 2,
+      "pendingUnassigned": 0,
+      "pendingOther": 0,
+      "pendingAsOf": "2027-01-01"
     }
   },
   "aging": [
@@ -11640,6 +11757,32 @@ export const OPS_EXTRA = {
       "jira": 8,
       "medianAge": 18.8,
       "byAgent": null
+    },
+    {
+      "date": "2027-01-01",
+      "total": 13,
+      "open": 9,
+      "snoozed": 4,
+      "over7": 12,
+      "over30": 3,
+      "jira": 9,
+      "medianAge": 18.7,
+      "byAgent": {
+        "Alejandro Mendoza": {
+          "total": 2,
+          "open": 2,
+          "snoozed": 0,
+          "over7": 2,
+          "jira": 2
+        },
+        "Emilio Ferraez": {
+          "total": 11,
+          "open": 7,
+          "snoozed": 4,
+          "over7": 10,
+          "jira": 7
+        }
+      }
     }
   ],
   "csat90": {
@@ -11973,9 +12116,9 @@ export const OPS_EXTRA = {
     {
       "week": "2026-12-28",
       "end": "2027-01-03",
-      "n": 3,
+      "n": 4,
       "resolved": 0,
-      "human": 3,
+      "human": 4,
       "escalated": 3,
       "complete": false
     }
